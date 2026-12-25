@@ -263,7 +263,8 @@ function accessCard() {
   const base = me.base_url || location.origin;
   if (!me.login) {
     card.append(h('p', { class: 'muted' }, 'Sign-in is off, so this garage only answers on this computer. Run ',
-      h('code', {}, `${S.data.app.cli} auth init`), ' to set a user name and password before hosting it.'));
+      h('code', {}, `${S.data.app.cli} auth init`), ' to set a user name and password before hosting it.'),
+      h('p', { class: 'muted' }, 'To use an AI app on this computer with your garage, run ', h('code', {}, `${S.data.app.cli} connect`), ' and choose the app.'));
     return card;
   }
   const list = h('div', { class: 'access-list' });

@@ -1,6 +1,9 @@
 """Checks a pack must pass before it is used."""
 import json
+import shutil
+import tempfile
 import unittest
+from pathlib import Path
 
 from garage import makepack, packs
 from tests.support import F30, HONDA, LEAF, GarageCase, change, create, pack_files
@@ -18,6 +21,15 @@ class Bundled(unittest.TestCase):
         for pack_id in ids:
             with self.subTest(pack_id):
                 self.assertEqual(errors(pack_files(pack_id), pack_id), "")
+
+    def test_files_saved_on_windows_are_read_the_same(self):
+        """Notepad and git on Windows change line endings; Notepad can also add a byte-order mark."""
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "pack"
+            shutil.copytree(packs.BUNDLED / HONDA, copy)
+            for path in [*copy.rglob("*.md"), *copy.rglob("*.json")]:
+                path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+            self.assertEqual(packs.read_folder(copy), packs.read_folder(packs.BUNDLED / HONDA))
 
     def test_bundled_packs_hold_nothing_that_looks_personal(self):
         for pack_id in (F30, LEAF, HONDA):

@@ -14,6 +14,7 @@ While it is off the server answers only on this computer.
 from __future__ import annotations
 
 import base64
+import errno
 import hashlib
 import hmac
 import html
@@ -908,7 +909,13 @@ def serve(port: int | None = None, host: str | None = None):
     if not is_loopback(host) and not auth.enabled():
         sys.exit(f"Refusing to listen on {host}: other computers could open your garage without signing in.\n"
                  f"Run `{brand.CLI} auth init` and set the three values it prints, or leave out --host.")
-    server = _server_class(host)((host, port), Handler)
+    try:
+        server = _server_class(host)((host, port), Handler)
+    except OSError as exc:
+        if exc.errno != errno.EADDRINUSE:
+            raise
+        sys.exit(f"Port {port} is already in use. {brand.NAME} may be running in another window: open http://127.0.0.1:{port} to see. "
+                 f"To use another port: {brand.CLI} serve --port {port + 1}")
     shown = "127.0.0.1" if host in ("0.0.0.0", "::") else f"[{host}]" if ":" in host else host
     print(f"{brand.NAME} → http://{shown}:{server.server_address[1]}"
           + ("  (sign-in on)" if auth.enabled() else "") + "  (Ctrl+C to stop)", flush=True)

@@ -1,4 +1,4 @@
-"""MCP server for the garage (Streamable HTTP, JSON responses, stateless).
+"""MCP server for the garage: Streamable HTTP (JSON responses, stateless), or stdio with `opengarage mcp`.
 
 Mounted by the web server at /mcp. Each tool runs the same command the CLI would, in this
 process, so validation, ids and derived status are identical. Sign-in is checked by the server
@@ -493,3 +493,33 @@ def handle(body):
         return (200, out) if out else (202, None)
     res = handle_message(body)
     return (200, res) if res is not None else (202, None)
+
+
+def serve_stdio(hosted=None):
+    """MCP over standard input and output, one JSON message a line, for an AI app that starts `opengarage mcp` itself.
+    With `hosted` (after `login`), each message goes to that garage instead of the one on this computer."""
+    import sys
+    source, sink = sys.stdin.buffer, sys.stdout.buffer
+    sys.stdout = sys.stderr              # only messages may reach the app; anything else would break the connection
+    for line in source:
+        if not line.strip():
+            continue
+        try:
+            body = json.loads(line.decode("utf-8"))
+        except (ValueError, RecursionError):
+            res = _error(None, -32700, "That is not valid JSON.")
+        else:
+            res = _forward(body, hosted) if hosted else handle(body)[1]
+        if res is not None:
+            sink.write(json.dumps(res, ensure_ascii=False).encode("utf-8") + b"\n")
+            sink.flush()
+
+
+def _forward(body, hosted):
+    from . import remote
+    try:
+        _, _, raw = remote.request("POST", "/mcp", body=body, conf=hosted)
+        return json.loads(raw) if raw.strip() else None
+    except (remote.RemoteError, ValueError) as exc:
+        rid = body.get("id") if isinstance(body, dict) else None
+        return _error(rid, -32000, str(exc)) if rid is not None else None
