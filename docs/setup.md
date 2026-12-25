@@ -71,7 +71,7 @@ See [Connect your AI](connect-ai.md).
 | `python` or `python3` is not found | Close the terminal and open it again. On Windows, also try `py` instead of `python`. |
 | Python opens the Microsoft Store | Python isn't installed yet. Do step 1. |
 | "No such file or directory" | You are not in the right folder. Type the `cd` line again, and check the folder is called `opengarage`. |
-| "Address already in use" | It is already running, perhaps in another window. Open the page. If another program uses the number, add `--port 3191` and open that address. |
+| "Port 3190 is already in use" | It is already running, perhaps in another window. Open the page. If another program uses the number, add `--port 3191` and open that address. |
 | The page doesn't open | Check that the terminal window is still open and shows no error. |
 
 Still stuck? [Open an issue](https://github.com/leafmonkeylabs/opengarage/issues) and paste the message you got. Leave out your number plate and other private details.

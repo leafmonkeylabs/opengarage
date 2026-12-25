@@ -21,25 +21,38 @@ It is made for one owner: there is one login, not an account per person.
 You don't have to be technical. Open an AI app that can run commands on your computer, such as Claude Code, Codex, Cursor or Gemini CLI, and paste this. Any other AI chat can use it too: it will tell you what to click and type, one step at a time.
 
 ```text
-Please set up OpenGarage on this computer for me. I am not technical, so use plain words and do one step at a time.
+Please set up OpenGarage on this computer for me. I am not technical, so use plain
+words and do one step at a time.
 
-OpenGarage is a free, open-source logbook for my vehicles: https://github.com/leafmonkeylabs/opengarage
-Follow its guides, and don't guess: docs/setup.md to install it and docs/connect-ai.md to connect an AI app.
+OpenGarage is a free, open-source logbook for my vehicles:
+https://github.com/leafmonkeylabs/opengarage
+Follow its guides, and don't guess: docs/setup.md to install it and docs/connect-ai.md
+to connect an AI app.
 
-If you can run commands here, do the steps yourself and tell me briefly what you did. If you can't, guide me and wait for my answer after each step.
+If you can run commands here, do the steps yourself and tell me briefly what you did.
+If you can't, guide me and wait for my answer after each step.
 
 1. Find out if I have Windows, a Mac or Linux.
-2. Check for Python 3.10 or newer. If it is missing, ask me before you install it, and get it only from the place setup.md names.
-3. Put OpenGarage in a folder called "opengarage" in my home folder. If that folder already exists, stop and ask me: my records may be in it.
-4. Start it, check that http://127.0.0.1:3190 answers, and open that page for me.
-5. Ask me what vehicle I have: make, model, year, fuel, country and the reading on the odometer. Look for a ready-made pack with "pack search", then add my vehicle.
-6. Ask which AI app I want to use with it, and connect that app with the "connect" command. Tell me if I have to restart it.
-7. Show me that it works, then tell me in a few lines how to start it again tomorrow and how to back up my data folder.
+2. Check for Python 3.10 or newer. If it is missing, ask me before you install it, and
+   get it only from the place setup.md names.
+3. Put OpenGarage in a folder called "opengarage" in my home folder. If that folder
+   is already there before you start, stop and ask me: my records may be in it.
+4. Start it, check that http://127.0.0.1:3190 answers, and open that page for me or
+   tell me to.
+5. Ask me what vehicle I have: make, model, year, fuel, country and the reading on the
+   odometer. Look for a ready-made pack with "pack search". If there is none, make one
+   from a template with "vehicle add --new" ("vehicle add --help" lists the options).
+6. Ask which AI app I want to use with it, and connect that app with the "connect"
+   command. Tell me if I have to restart it.
+7. Show me that it works, then tell me in a few lines how to start it again tomorrow
+   and how to back up my data folder.
 
 Rules:
 - Never ask me to type a password or a token in this chat.
-- Keep it on this computer only. Don't put it on the internet or change my firewall or router.
-- Don't change or delete anything else on my computer. If something fails, show me the message and explain it.
+- Keep it on this computer only. Don't put it on the internet or change my firewall or
+  router.
+- Don't change or delete anything else on my computer. If something fails, show me the
+  message and explain it.
 ```
 
 Prefer to do it yourself? Follow the [step-by-step guide for Windows, Mac and Linux](docs/setup.md), then [connect your AI](docs/connect-ai.md): Claude, ChatGPT, Codex, Gemini, Cursor, VS Code, LM Studio and others.

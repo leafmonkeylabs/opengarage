@@ -1,13 +1,15 @@
 """Connecting an AI app on this computer: the stdio server, and the settings written for each app."""
 import json
 import os
+import socket
 import subprocess
 import sys
 import tempfile
+import unittest
 from pathlib import Path
 from unittest import mock
 
-from garage import connect, store
+from garage import connect, server, store
 from tests.support import HONDA, LEAF, ROOT, GarageCase
 
 
@@ -94,3 +96,14 @@ class Settings(GarageCase):
         for words in (["connect"], ["connect", "claude-desktop", "--write"], ["mcp"], ["--json", "connect", "cursor", "--write"]):
             self.assertIn("only runs on your own computer", self.cli(*words, ok=False))
         self.assertFalse(self.file.exists())
+
+
+class Start(GarageCase):
+    @unittest.skipIf(os.name == "nt", "Windows lets two programs share a port")
+    def test_a_port_that_is_taken_is_explained(self):
+        with socket.socket() as held:
+            held.bind(("127.0.0.1", 0))
+            held.listen()
+            with self.assertRaises(SystemExit) as stop:
+                server.serve(held.getsockname()[1])
+        self.assertIn("already in use", str(stop.exception.code))
