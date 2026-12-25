@@ -1,0 +1,855 @@
+{
+ "systems": [
+  {
+   "id": "engine",
+   "name": "Cooling"
+  },
+  {
+   "id": "motor",
+   "name": "Battery & motors"
+  },
+  {
+   "id": "drivetrain",
+   "name": "Drivetrain"
+  },
+  {
+   "id": "suspension",
+   "name": "Suspension & steering"
+  },
+  {
+   "id": "brakes",
+   "name": "Brakes, wheels & tyres"
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical & lighting"
+  },
+  {
+   "id": "body",
+   "name": "Body & glass"
+  },
+  {
+   "id": "interior",
+   "name": "Interior & controls"
+  }
+ ],
+ "parts": [
+  {
+   "id": "traction_battery",
+   "name": "Drive battery",
+   "system": "motor",
+   "internal": true,
+   "summary": "The large battery under the floor that stores the energy to drive.",
+   "learn": "Hundreds of cells are grouped in modules and watched by a control unit. They last longest between about 20 and 80 percent and away from heat.",
+   "watch": "Range that drops suddenly, a battery or cooling warning, damage to its casing.",
+   "service": "No home service. Ask for a state-of-health reading now and then. Never open or drill near it.",
+   "kb": [
+    "ev-basics"
+   ],
+   "schedule": [
+    "hv_check"
+   ]
+  },
+  {
+   "id": "drive_unit_front",
+   "name": "Front drive unit",
+   "system": "motor",
+   "internal": true,
+   "summary": "Electric motor, reduction gear and differential for the front wheels.",
+   "watch": "Whine that changes, clicks on taking up drive, oil under it.",
+   "service": "Some have oil that is changed on a schedule; see the handbook.",
+   "kb": [
+    "ev-basics"
+   ]
+  },
+  {
+   "id": "drive_unit_rear",
+   "name": "Rear drive unit",
+   "system": "motor",
+   "internal": true,
+   "summary": "Electric motor, reduction gear and differential for the rear wheels.",
+   "watch": "Whine that changes, clicks on taking up drive, oil under it.",
+   "service": "Some have oil that is changed on a schedule; see the handbook.",
+   "kb": [
+    "ev-basics"
+   ]
+  },
+  {
+   "id": "inverter",
+   "name": "Inverter",
+   "system": "motor",
+   "internal": true,
+   "summary": "Turns battery current into the current the motor needs, and back again when slowing down.",
+   "watch": "A drive system warning, reduced power.",
+   "service": "None. High voltage: workshop only.",
+   "kb": [
+    "ev-basics"
+   ]
+  },
+  {
+   "id": "onboard_charger",
+   "name": "On-board charger",
+   "system": "motor",
+   "internal": true,
+   "summary": "Turns mains current into battery current. Fast chargers bypass it.",
+   "watch": "Charging that stops early or is slower than usual on more than one charger.",
+   "service": "None. High voltage: workshop only.",
+   "kb": [
+    "ev-basics"
+   ]
+  },
+  {
+   "id": "charge_port",
+   "name": "Charge port",
+   "system": "motor",
+   "internal": false,
+   "summary": "Where the cable plugs in.",
+   "watch": "Bent or burnt pins, water, a flap that sticks.",
+   "service": "Keep it clean and dry; check the cable for damage.",
+   "kb": [
+    "ev-basics"
+   ]
+  },
+  {
+   "id": "hv_cables",
+   "name": "High-voltage cables",
+   "system": "motor",
+   "internal": true,
+   "summary": "Orange cables between battery, inverter and charger.",
+   "watch": "Any damage: do not touch, call a workshop.",
+   "service": "None. Never cut or unplug an orange cable.",
+   "kb": [
+    "ev-basics"
+   ]
+  },
+  {
+   "id": "cooling",
+   "name": "Radiator & cooling pack",
+   "system": "engine",
+   "internal": true,
+   "summary": "Cools the motor, electronics and often the battery, and holds the air-conditioning condenser.",
+   "learn": "Electric drive makes less heat than an engine, but the electronics must stay cool.",
+   "watch": "A cooling warning, dried crust, a fan that never runs.",
+   "service": "Keep the fins clear of leaves and mud.",
+   "schedule": [
+    "coolant"
+   ]
+  },
+  {
+   "id": "coolant_tank",
+   "name": "Coolant expansion tank",
+   "system": "engine",
+   "internal": true,
+   "summary": "Shows the coolant level and gives it room to expand.",
+   "learn": "Many electric cars have one or two coolant circuits for the motor and battery.",
+   "watch": "A level that keeps falling: there is a leak somewhere.",
+   "service": "Check only with a cold engine, and never open the cap hot. Top up with the type in the handbook.",
+   "kb": [
+    "regular-checks",
+    "fluids"
+   ],
+   "schedule": [
+    "coolant"
+   ]
+  },
+  {
+   "id": "ac_compressor",
+   "name": "Air-conditioning compressor",
+   "system": "engine",
+   "internal": true,
+   "summary": "An electric pump for the refrigerant. It often cools the battery too.",
+   "watch": "Weak cooling, a clutch that clicks on and off, oily marks on the pipes.",
+   "service": "Run the air conditioning now and then, also in winter.",
+   "schedule": [
+    "ac_service"
+   ]
+  },
+  {
+   "id": "driveshaft_fl",
+   "name": "Front left driveshaft",
+   "system": "drivetrain",
+   "internal": true,
+   "summary": "Drives the front left wheel while it steers and moves up and down.",
+   "watch": "Clicking on full lock, a split boot, grease on the wheel.",
+   "service": "Replace a torn boot early, before dirt ruins the joint."
+  },
+  {
+   "id": "driveshaft_fr",
+   "name": "Front right driveshaft",
+   "system": "drivetrain",
+   "internal": true,
+   "summary": "Drives the front right wheel while it steers and moves up and down.",
+   "watch": "Clicking on full lock, a split boot, grease on the wheel.",
+   "service": "Replace a torn boot early, before dirt ruins the joint."
+  },
+  {
+   "id": "halfshaft_l",
+   "name": "Left rear axle shaft",
+   "system": "drivetrain",
+   "internal": true,
+   "summary": "Drives the left rear wheel.",
+   "watch": "A split rubber boot, clicking in turns, grease thrown on the wheel.",
+   "service": "Replace a torn boot early, before dirt ruins the joint."
+  },
+  {
+   "id": "halfshaft_r",
+   "name": "Right rear axle shaft",
+   "system": "drivetrain",
+   "internal": true,
+   "summary": "Drives the right rear wheel.",
+   "watch": "A split rubber boot, clicking in turns, grease thrown on the wheel.",
+   "service": "Replace a torn boot early, before dirt ruins the joint."
+  },
+  {
+   "id": "strut_fl",
+   "name": "Front left strut",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Spring and damper in one leg; it also locates the wheel.",
+   "learn": "The spring carries the weight. The damper stops it bouncing.",
+   "watch": "Oil on the damper, a knock over bumps, uneven tyre wear.",
+   "service": "Replace in pairs across an axle."
+  },
+  {
+   "id": "arms_fl",
+   "name": "Front left control arm",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Holds the wheel in place through rubber bushes and a ball joint.",
+   "watch": "Knocks, wandering, tyres wearing on one edge.",
+   "service": "Check bushes and joints at services; align the wheels after work here.",
+   "schedule": [
+    "alignment"
+   ]
+  },
+  {
+   "id": "strut_fr",
+   "name": "Front right strut",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Spring and damper in one leg; it also locates the wheel.",
+   "learn": "The spring carries the weight. The damper stops it bouncing.",
+   "watch": "Oil on the damper, a knock over bumps, uneven tyre wear.",
+   "service": "Replace in pairs across an axle."
+  },
+  {
+   "id": "arms_fr",
+   "name": "Front right control arm",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Holds the wheel in place through rubber bushes and a ball joint.",
+   "watch": "Knocks, wandering, tyres wearing on one edge.",
+   "service": "Check bushes and joints at services; align the wheels after work here.",
+   "schedule": [
+    "alignment"
+   ]
+  },
+  {
+   "id": "arb_front",
+   "name": "Front anti-roll bar",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Links the two front wheels to reduce lean in bends.",
+   "watch": "A rattle over small bumps, usually the small drop links.",
+   "service": "Drop links are cheap wear items."
+  },
+  {
+   "id": "steering_rack",
+   "name": "Steering rack",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Turns the steering wheel into movement of the front wheels.",
+   "learn": "Most modern racks have an electric motor for assistance; older ones use hydraulic fluid.",
+   "watch": "Play, heavy steering, a steering warning, leaks on hydraulic systems.",
+   "service": "Check for play and split boots at services."
+  },
+  {
+   "id": "subframe_front",
+   "name": "Front subframe",
+   "system": "suspension",
+   "internal": true,
+   "summary": "A strong frame that carries the engine, arms and steering.",
+   "watch": "Rust, damage from a kerb or a hole in the road.",
+   "service": "None."
+  },
+  {
+   "id": "damper_rl",
+   "name": "Rear left spring & damper",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Carries the rear corner and controls its movement.",
+   "watch": "Oil on the damper, bouncing after a bump, a sagging corner.",
+   "service": "Replace in pairs across an axle."
+  },
+  {
+   "id": "arms_rl",
+   "name": "Rear left suspension links",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Locate the rear wheel.",
+   "watch": "Knocks, uneven tyre wear, a rear that feels loose.",
+   "service": "Align the wheels after any work here.",
+   "schedule": [
+    "alignment"
+   ]
+  },
+  {
+   "id": "damper_rr",
+   "name": "Rear right spring & damper",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Carries the rear corner and controls its movement.",
+   "watch": "Oil on the damper, bouncing after a bump, a sagging corner.",
+   "service": "Replace in pairs across an axle."
+  },
+  {
+   "id": "arms_rr",
+   "name": "Rear right suspension links",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Locate the rear wheel.",
+   "watch": "Knocks, uneven tyre wear, a rear that feels loose.",
+   "service": "Align the wheels after any work here.",
+   "schedule": [
+    "alignment"
+   ]
+  },
+  {
+   "id": "arb_rear",
+   "name": "Rear anti-roll bar",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Links the two rear wheels to reduce lean.",
+   "watch": "A rattle over small bumps.",
+   "service": "Drop links are cheap wear items."
+  },
+  {
+   "id": "subframe_rear",
+   "name": "Rear axle or subframe",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Carries the rear suspension.",
+   "learn": "Many smaller cars use a simple twist beam here instead of separate links.",
+   "watch": "Rust, worn bushes, a rear that steers itself.",
+   "service": "None."
+  },
+  {
+   "id": "brake_fl",
+   "name": "Front left brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Slows this wheel by clamping pads on a disc, or shoes in a drum.",
+   "watch": "Squeal, grinding, vibration in the pedal, pulling to one side.",
+   "service": "Pads and discs are wear items: measure them at every service.",
+   "schedule": [
+    "front_pads"
+   ],
+   "learn": "Slowing down with the motor does most of the work in daily driving."
+  },
+  {
+   "id": "wheel_fl",
+   "name": "Front left wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "The only contact with the road at this corner.",
+   "watch": "Low tread, cracks, bulges, uneven wear.",
+   "service": "Check pressure monthly with cold tyres, using the placard on the vehicle.",
+   "kb": [
+    "regular-checks"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "brake_fr",
+   "name": "Front right brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Slows this wheel by clamping pads on a disc, or shoes in a drum.",
+   "watch": "Squeal, grinding, vibration in the pedal, pulling to one side.",
+   "service": "Pads and discs are wear items: measure them at every service.",
+   "schedule": [
+    "front_pads"
+   ],
+   "learn": "Slowing down with the motor does most of the work in daily driving."
+  },
+  {
+   "id": "wheel_fr",
+   "name": "Front right wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "The only contact with the road at this corner.",
+   "watch": "Low tread, cracks, bulges, uneven wear.",
+   "service": "Check pressure monthly with cold tyres, using the placard on the vehicle.",
+   "kb": [
+    "regular-checks"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "brake_rl",
+   "name": "Rear left brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Slows this wheel by clamping pads on a disc, or shoes in a drum.",
+   "watch": "Squeal, grinding, vibration in the pedal, pulling to one side.",
+   "service": "Pads and discs are wear items: measure them at every service.",
+   "schedule": [
+    "rear_pads"
+   ]
+  },
+  {
+   "id": "wheel_rl",
+   "name": "Rear left wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "The only contact with the road at this corner.",
+   "watch": "Low tread, cracks, bulges, uneven wear.",
+   "service": "Check pressure monthly with cold tyres, using the placard on the vehicle.",
+   "kb": [
+    "regular-checks"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "brake_rr",
+   "name": "Rear right brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Slows this wheel by clamping pads on a disc, or shoes in a drum.",
+   "watch": "Squeal, grinding, vibration in the pedal, pulling to one side.",
+   "service": "Pads and discs are wear items: measure them at every service.",
+   "schedule": [
+    "rear_pads"
+   ]
+  },
+  {
+   "id": "wheel_rr",
+   "name": "Rear right wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "The only contact with the road at this corner.",
+   "watch": "Low tread, cracks, bulges, uneven wear.",
+   "service": "Check pressure monthly with cold tyres, using the placard on the vehicle.",
+   "kb": [
+    "regular-checks"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "handbrake",
+   "name": "Parking brake",
+   "system": "brakes",
+   "internal": true,
+   "summary": "Holds the vehicle when parked.",
+   "learn": "It works on the rear wheels in most cars, by cable or by an electric motor.",
+   "watch": "A long lever travel, a car that rolls, a brake that stays on.",
+   "service": "Use it regularly so it does not seize."
+  },
+  {
+   "id": "brake_hydraulics",
+   "name": "Brake pedal hydraulics & fluid",
+   "system": "brakes",
+   "internal": true,
+   "summary": "Turns your foot on the pedal into pressure at each wheel.",
+   "watch": "A soft or sinking pedal, a falling fluid level. Do not drive with either.",
+   "service": "Replace the fluid on time: it takes up water with age.",
+   "kb": [
+    "fluids"
+   ],
+   "schedule": [
+    "brake_fluid"
+   ]
+  },
+  {
+   "id": "abs_unit",
+   "name": "ABS & stability unit",
+   "system": "brakes",
+   "internal": true,
+   "summary": "Releases and applies single brakes many times a second to keep grip.",
+   "watch": "An ABS or stability lamp. Normal braking still works, but without the help.",
+   "service": "Often it is only a dirty or broken wheel sensor.",
+   "kb": [
+    "warning-lights"
+   ]
+  },
+  {
+   "id": "battery",
+   "name": "12-volt battery",
+   "system": "electrical",
+   "internal": true,
+   "summary": "Starts the vehicle and feeds the electronics.",
+   "watch": "Slow starting, dim lights, a battery more than about five years old.",
+   "service": "Test it yearly. Some cars must be told about a new battery with a scan tool.",
+   "kb": [
+    "regular-checks"
+   ],
+   "schedule": [
+    "battery_check"
+   ]
+  },
+  {
+   "id": "fusebox_front",
+   "name": "Fuse box",
+   "system": "electrical",
+   "internal": true,
+   "summary": "Protects each circuit; a fuse melts before the wire does.",
+   "watch": "One thing that suddenly stops working.",
+   "service": "Replace a fuse only with the same rating, and find out why it blew."
+  },
+  {
+   "id": "obd_port",
+   "name": "Diagnostic port",
+   "system": "electrical",
+   "internal": true,
+   "summary": "Where a scan tool plugs in to read fault codes.",
+   "watch": "Cheap adapters left plugged in can drain the battery.",
+   "service": "None.",
+   "kb": [
+    "warning-lights"
+   ]
+  },
+  {
+   "id": "headlight_l",
+   "name": "Left headlight",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Lights the road ahead.",
+   "watch": "Condensation, a dim or yellow lens, a wrong aim.",
+   "service": "Check all lights monthly."
+  },
+  {
+   "id": "taillight_l",
+   "name": "Left tail light",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Tail, brake and turn signals at the back.",
+   "watch": "A cracked lens, water inside, a dead lamp.",
+   "service": "Check the brake lights with a wall behind you, or a friend."
+  },
+  {
+   "id": "headlight_r",
+   "name": "Right headlight",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Lights the road ahead.",
+   "watch": "Condensation, a dim or yellow lens, a wrong aim.",
+   "service": "Check all lights monthly."
+  },
+  {
+   "id": "taillight_r",
+   "name": "Right tail light",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Tail, brake and turn signals at the back.",
+   "watch": "A cracked lens, water inside, a dead lamp.",
+   "service": "Check the brake lights with a wall behind you, or a friend."
+  },
+  {
+   "id": "bonnet",
+   "name": "Bonnet",
+   "system": "body",
+   "internal": false,
+   "summary": "Covers the front compartment.",
+   "watch": "A latch that does not catch, stone chips.",
+   "service": "Grease the latch and the safety catch."
+  },
+  {
+   "id": "boot",
+   "name": "Boot lid",
+   "system": "body",
+   "internal": false,
+   "summary": "Closes the luggage space.",
+   "watch": "Weak gas struts, water in the spare-wheel well.",
+   "service": "Keep the seal clean."
+  },
+  {
+   "id": "door_fl",
+   "name": "Front left door",
+   "system": "body",
+   "internal": false,
+   "summary": "With its window, lock and seals.",
+   "watch": "A slow window, a lock that does not follow the others, damp carpet.",
+   "service": "Keep the drain holes at the bottom open and the seals clean."
+  },
+  {
+   "id": "door_fr",
+   "name": "Front right door",
+   "system": "body",
+   "internal": false,
+   "summary": "With its window, lock and seals.",
+   "watch": "A slow window, a lock that does not follow the others, damp carpet.",
+   "service": "Keep the drain holes at the bottom open and the seals clean."
+  },
+  {
+   "id": "door_rl",
+   "name": "Rear left door",
+   "system": "body",
+   "internal": false,
+   "summary": "With its window, lock and seals.",
+   "watch": "A slow window, a lock that does not follow the others, damp carpet.",
+   "service": "Keep the drain holes at the bottom open and the seals clean."
+  },
+  {
+   "id": "door_rr",
+   "name": "Rear right door",
+   "system": "body",
+   "internal": false,
+   "summary": "With its window, lock and seals.",
+   "watch": "A slow window, a lock that does not follow the others, damp carpet.",
+   "service": "Keep the drain holes at the bottom open and the seals clean."
+  },
+  {
+   "id": "fender_l",
+   "name": "Left front wing",
+   "system": "body",
+   "internal": false,
+   "summary": "The panel around the front wheel.",
+   "watch": "Rust at the arch lip, stone chips.",
+   "service": "None."
+  },
+  {
+   "id": "quarter_l",
+   "name": "Left rear quarter panel",
+   "system": "body",
+   "internal": false,
+   "summary": "The panel around the rear wheel. It is welded to the body.",
+   "watch": "Rust at the arch lip and sill.",
+   "service": "None."
+  },
+  {
+   "id": "mirror_l",
+   "name": "Left door mirror",
+   "system": "body",
+   "internal": false,
+   "summary": "Shows what is beside and behind.",
+   "watch": "Loose glass, a folding motor that clicks.",
+   "service": "None."
+  },
+  {
+   "id": "fender_r",
+   "name": "Right front wing",
+   "system": "body",
+   "internal": false,
+   "summary": "The panel around the front wheel.",
+   "watch": "Rust at the arch lip, stone chips.",
+   "service": "None."
+  },
+  {
+   "id": "quarter_r",
+   "name": "Right rear quarter panel",
+   "system": "body",
+   "internal": false,
+   "summary": "The panel around the rear wheel. It is welded to the body.",
+   "watch": "Rust at the arch lip and sill.",
+   "service": "None."
+  },
+  {
+   "id": "mirror_r",
+   "name": "Right door mirror",
+   "system": "body",
+   "internal": false,
+   "summary": "Shows what is beside and behind.",
+   "watch": "Loose glass, a folding motor that clicks.",
+   "service": "None."
+  },
+  {
+   "id": "roof",
+   "name": "Roof",
+   "system": "body",
+   "internal": false,
+   "summary": "The top panel, with a glass panel on some versions.",
+   "watch": "Blocked sunroof drains, chips along the front edge.",
+   "service": "None."
+  },
+  {
+   "id": "windscreen",
+   "name": "Windscreen",
+   "system": "body",
+   "internal": false,
+   "summary": "Bonded glass that is part of the body strength.",
+   "watch": "Chips and cracks: a small chip can often be repaired if you are quick.",
+   "service": "Cameras behind the glass may need calibration after replacement."
+  },
+  {
+   "id": "rear_window",
+   "name": "Rear window",
+   "system": "body",
+   "internal": false,
+   "summary": "With its heating lines.",
+   "watch": "A heating line that no longer clears.",
+   "service": "Clean along the lines, not across them."
+  },
+  {
+   "id": "bumper_front",
+   "name": "Front bumper",
+   "system": "body",
+   "internal": false,
+   "summary": "A plastic cover over a crash beam.",
+   "watch": "Loose edges, broken clips, a hanging undertray.",
+   "service": "None."
+  },
+  {
+   "id": "bumper_rear",
+   "name": "Rear bumper",
+   "system": "body",
+   "internal": false,
+   "summary": "A plastic cover over a crash beam.",
+   "watch": "Cracks, loose corners after a knock.",
+   "service": "None."
+  },
+  {
+   "id": "grille",
+   "name": "Grille",
+   "system": "body",
+   "internal": false,
+   "summary": "Lets cooling air in.",
+   "watch": "Broken slats, leaves packed behind it.",
+   "service": "None."
+  },
+  {
+   "id": "wipers",
+   "name": "Wipers",
+   "system": "body",
+   "internal": false,
+   "summary": "Clear the windscreen.",
+   "watch": "Smears, chatter, split rubber.",
+   "service": "Replace the blades about once a year.",
+   "schedule": [
+    "wipers"
+   ]
+  },
+  {
+   "id": "washer_tank",
+   "name": "Washer fluid tank",
+   "system": "body",
+   "internal": true,
+   "summary": "Feeds the washer jets.",
+   "watch": "A pump that runs without spray: empty, frozen or blocked.",
+   "service": "Use washer fluid with frost protection where winters are cold."
+  },
+  {
+   "id": "underbody",
+   "name": "Underbody & sills",
+   "system": "body",
+   "internal": false,
+   "summary": "The floor, sills and covers underneath.",
+   "watch": "Rust, hanging covers, fresh drips.",
+   "service": "Have a look every time it is lifted.",
+   "kb": [
+    "inspection-reports"
+   ],
+   "schedule": [
+    "vehicle_check"
+   ]
+  },
+  {
+   "id": "cluster",
+   "name": "Instrument cluster",
+   "system": "interior",
+   "internal": true,
+   "summary": "Speed, warnings and messages.",
+   "learn": "Red means stop, yellow means soon, and green or blue is information.",
+   "watch": "A lamp that does not light at start-up may have failed.",
+   "service": "None.",
+   "kb": [
+    "warning-lights"
+   ]
+  },
+  {
+   "id": "infotainment",
+   "name": "Screen & controls",
+   "system": "interior",
+   "internal": true,
+   "summary": "Media, phone, camera and settings.",
+   "watch": "Freezing, dead touch areas.",
+   "service": "Software updates, if the maker offers them."
+  },
+  {
+   "id": "steering_wheel",
+   "name": "Steering wheel",
+   "system": "interior",
+   "internal": true,
+   "summary": "With the driver airbag and controls.",
+   "watch": "Off centre when driving straight: check the alignment.",
+   "service": "None."
+  },
+  {
+   "id": "gear_selector",
+   "name": "Gear selector",
+   "system": "interior",
+   "internal": true,
+   "summary": "Chooses the gear or drive mode.",
+   "watch": "Play, a stiff gate.",
+   "service": "None."
+  },
+  {
+   "id": "seat_driver",
+   "name": "Driver's seat",
+   "system": "interior",
+   "internal": true,
+   "summary": "With belt, airbag and adjusters.",
+   "watch": "Worn bolster, a rail that sticks.",
+   "service": "None."
+  },
+  {
+   "id": "seat_passenger",
+   "name": "Front passenger seat",
+   "system": "interior",
+   "internal": true,
+   "summary": "With belt, airbag and an occupant sensor.",
+   "watch": "An airbag lamp after something was pushed under the seat.",
+   "service": "None."
+  },
+  {
+   "id": "seat_rear",
+   "name": "Rear seats",
+   "system": "interior",
+   "internal": true,
+   "summary": "With belts and child-seat anchors.",
+   "watch": "A belt that does not roll back.",
+   "service": "None."
+  },
+  {
+   "id": "hvac",
+   "name": "Heating & air conditioning",
+   "system": "interior",
+   "internal": true,
+   "summary": "Warms, cools and dries the cabin air.",
+   "watch": "A musty smell, a wet carpet, one side warmer than the other.",
+   "service": "Change the cabin filter.",
+   "schedule": [
+    "cabin_filter",
+    "ac_service"
+   ]
+  },
+  {
+   "id": "cabin_filter",
+   "name": "Cabin filter",
+   "system": "interior",
+   "internal": true,
+   "summary": "Cleans the air you breathe.",
+   "watch": "Weak airflow, misted windows, a smell.",
+   "service": "Replace on time; it is usually a home job.",
+   "schedule": [
+    "cabin_filter"
+   ]
+  },
+  {
+   "id": "airbags",
+   "name": "Airbags & belts",
+   "system": "interior",
+   "internal": true,
+   "summary": "Protect people in a crash.",
+   "watch": "An airbag lamp: some of the system is switched off.",
+   "service": "Never probe these connectors. Leave them to a workshop."
+  }
+ ]
+}

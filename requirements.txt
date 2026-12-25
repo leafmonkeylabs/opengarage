@@ -1,0 +1,3 @@
+# Optional. Only used to read the text of uploaded PDF documents.
+# The app itself runs on the Python standard library.
+pypdf>=5

@@ -1,0 +1,9 @@
+# Never upload local data, secrets or files the site does not need.
+data/
+tests/
+docs/
+scripts/
+.github/
+**/__pycache__/
+.DS_Store
+.env*

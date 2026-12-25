@@ -1,0 +1,17 @@
+# 1. cp .env.example .env
+# 2. docker compose build && docker compose run --rm garage python opengarage auth init
+#    and paste the three values it prints into .env
+# 3. docker compose up -d
+services:
+  garage:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      # Only this computer. Put a reverse proxy with HTTPS in front to reach it from elsewhere.
+      - "127.0.0.1:3190:3190"
+    volumes:
+      - garage-data:/data
+
+volumes:
+  garage-data:

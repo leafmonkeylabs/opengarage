@@ -1,0 +1,141 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "web",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{web/**,tests/**,docs/**,scripts/**,data/**,.vercel/**,.github/**,*.md}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/manifest.webmanifest",
+      "destination": "/api/index?__p=/manifest.webmanifest"
+    },
+    {
+      "source": "/calendar.ics",
+      "destination": "/api/index?__p=/calendar.ics"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/index?__p=/mcp"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?__p=/api/:path*"
+    },
+    {
+      "source": "/auth/:path*",
+      "destination": "/api/index?__p=/auth/:path*"
+    },
+    {
+      "source": "/oauth/:path*",
+      "destination": "/api/index?__p=/oauth/:path*"
+    },
+    {
+      "source": "/.well-known/:path*",
+      "destination": "/api/index?__p=/.well-known/:path*"
+    },
+    {
+      "source": "/files/:path*",
+      "destination": "/api/index?__p=/files/:path*"
+    },
+    {
+      "source": "/manuals/:path*",
+      "destination": "/api/index?__p=/manuals/:path*"
+    },
+    {
+      "source": "/pack/:path*",
+      "destination": "/api/index?__p=/pack/:path*"
+    },
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/icons/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/vendor/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/((?!files/|manuals/).*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/(files|manuals)/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/(|index\\.html|login|login\\.html)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-epjW1t9CM6hEef51Txq/G9vZ3iVvJPfmrtGO2yMuOA8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: https://*.blob.vercel-storage.com https://vercel.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/notify",
+      "schedule": "0 6 * * *"
+    }
+  ]
+}

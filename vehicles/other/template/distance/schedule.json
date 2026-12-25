@@ -1,0 +1,80 @@
+{
+ "note": "General guidance for this kind of vehicle, not figures from a maker. ⚠ verify every interval against the owner's handbook and set your own.",
+ "items": [
+  {
+   "id": "oil_service",
+   "name": "Engine oil and filter",
+   "part": "oil_system",
+   "interval_km": 10000,
+   "interval_months": 12
+  },
+  {
+   "id": "general_check",
+   "name": "General inspection",
+   "part": "frame",
+   "interval_km": 20000,
+   "interval_months": 12
+  },
+  {
+   "id": "air_filter",
+   "name": "Air filter",
+   "part": "air_filter",
+   "interval_km": 20000,
+   "interval_months": 24,
+   "note": "Sooner in dust."
+  },
+  {
+   "id": "fuel_filter",
+   "name": "Fuel filter",
+   "part": "fuel_system",
+   "interval_km": 30000,
+   "interval_months": 24
+  },
+  {
+   "id": "cooling_check",
+   "name": "Cooling system check",
+   "part": "cooling",
+   "interval_months": 12
+  },
+  {
+   "id": "drive_oil",
+   "name": "Gearbox and drive oil",
+   "part": "drive",
+   "interval_km": 60000,
+   "interval_months": 48
+  },
+  {
+   "id": "grease",
+   "name": "Grease points",
+   "part": "drive",
+   "interval_km": 5000,
+   "interval_months": 6
+  },
+  {
+   "id": "brake_check",
+   "name": "Brake check",
+   "part": "brakes",
+   "interval_km": 10000,
+   "interval_months": 12
+  },
+  {
+   "id": "tyres_check",
+   "name": "Tyres",
+   "part": "wheels",
+   "interval_km": 10000,
+   "interval_months": 6
+  },
+  {
+   "id": "battery_check",
+   "name": "Battery test",
+   "part": "battery",
+   "interval_months": 12
+  },
+  {
+   "id": "safety_check",
+   "name": "Safety equipment check",
+   "part": "safety",
+   "interval_months": 12
+  }
+ ]
+}

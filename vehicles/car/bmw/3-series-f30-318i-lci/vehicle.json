@@ -1,0 +1,153 @@
+{
+ "schema": 1,
+ "id": "car/bmw/3-series-f30-318i-lci",
+ "type": "car",
+ "version": "1.0.0",
+ "status": "full",
+ "name": "BMW 318i sedan (F30 LCI)",
+ "make": "BMW",
+ "model": "3 Series 318i",
+ "generation": "F30 LCI",
+ "years": {
+  "from": 2015,
+  "to": 2018
+ },
+ "markets": [
+  "Australia",
+  "Europe"
+ ],
+ "body": {
+  "style": "sedan",
+  "doors": 4,
+  "seats": 5,
+  "grille": "twin"
+ },
+ "steering": [
+  "right",
+  "left"
+ ],
+ "fuel": "petrol",
+ "engine": {
+  "layout": "longitudinal",
+  "arrangement": "inline-three",
+  "code": "B38B15",
+  "description": "1.5 L three-cylinder turbo petrol",
+  "aspiration": "turbo",
+  "cooling": "liquid",
+  "cylinders": 3,
+  "displacement_cc": 1499,
+  "power_kw": 100,
+  "torque_nm": 220
+ },
+ "drivetrain": {
+  "drive": "rwd",
+  "transmission": "8-speed automatic (ZF 8HP50)"
+ },
+ "layout": {
+  "fuel_filler_side": "right",
+  "tailpipe_side": "left",
+  "battery_12v": "boot"
+ },
+ "dimensions": {
+  "length": 4633,
+  "width": 1811,
+  "height": 1429,
+  "wheelbase": 2810,
+  "track_front": 1543,
+  "track_rear": 1583,
+  "ground_clearance": 140,
+  "front_overhang": 776,
+  "front_disc": 300,
+  "rear_disc": 300
+ },
+ "tyres": {
+  "front": "225/45 R18",
+  "rear": "255/40 R18"
+ },
+ "colours": [
+  {
+   "name": "Alpine White",
+   "hex": "#eef0f2"
+  },
+  {
+   "name": "Mineral White",
+   "hex": "#dedad2"
+  },
+  {
+   "name": "Glacier Silver",
+   "hex": "#b9bfc6"
+  },
+  {
+   "name": "Mineral Grey",
+   "hex": "#5a5f67"
+  },
+  {
+   "name": "Black Sapphire",
+   "hex": "#14171c"
+  },
+  {
+   "name": "Jet Black",
+   "hex": "#0a0a0b"
+  },
+  {
+   "name": "Estoril Blue",
+   "hex": "#1f5fae"
+  },
+  {
+   "name": "Mediterranean Blue",
+   "hex": "#1d3c70"
+  },
+  {
+   "name": "Imperial Blue",
+   "hex": "#17254a"
+  },
+  {
+   "name": "Melbourne Red",
+   "hex": "#9c1620"
+  },
+  {
+   "name": "Sunset Orange",
+   "hex": "#b9501f"
+  }
+ ],
+ "contributors": [
+  {
+   "name": "OpenGarage contributors"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "auto-data.net: BMW 3 Series sedan F30 LCI 318i Steptronic",
+   "url": "https://www.auto-data.net/en/bmw-3-series-sedan-f30-lci-facelift-2015-318i-136hp-steptronic-22974",
+   "read": "2026-12-20",
+   "for": "dimensions, weights, engine"
+  },
+  {
+   "title": "carsales: 2017 BMW 318i M Sport",
+   "url": "https://www.carsales.com.au/research/bmw/3-series/2017/318i-m-sport",
+   "read": "2026-12-20",
+   "for": "track widths and wheels"
+  },
+  {
+   "title": "GoAuto: 318i road test, March 2016",
+   "url": "https://goauto.com.au/car-reviews/bmw/3-series/318i/2016-03-11/45904.html",
+   "read": "2026-12-20",
+   "for": "engine figures"
+  },
+  {
+   "title": "Wikipedia: BMW B38 engine",
+   "url": "https://en.wikipedia.org/wiki/BMW_B38_engine",
+   "read": "2026-12-20",
+   "for": "engine design and outputs"
+  }
+ ],
+ "verify": [
+  "dimensions.front_overhang",
+  "tyres.front",
+  "tyres.rear",
+  "colours"
+ ],
+ "notes": "Written for the facelift 318i sedan with the M Sport package and the automatic gearbox. Articles describe a right-hand-drive car and Australian prices and recalls. Tyre sizes are the 18-inch M Sport fitment; read the placard on the door pillar for yours. Colour swatches are approximate.",
+ "updated": "2026-12-25"
+}

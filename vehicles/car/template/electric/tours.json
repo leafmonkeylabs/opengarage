@@ -1,0 +1,62 @@
+{
+ "tours": [
+  {
+   "title": "How power reaches the road",
+   "steps": [
+    {
+     "part": "charge_port",
+     "note": "Energy comes in here."
+    },
+    {
+     "part": "onboard_charger",
+     "note": "Mains current is turned into battery current. Fast chargers bypass this."
+    },
+    {
+     "part": "traction_battery",
+     "note": "The drive battery stores it under the floor."
+    },
+    {
+     "part": "inverter",
+     "note": "The inverter shapes the current for the motor."
+    },
+    {
+     "part": "drive_unit_front",
+     "note": "Motor and gearing in one unit."
+    },
+    {
+     "part": "drive_unit_rear",
+     "note": "Motor and gearing in one unit."
+    }
+   ]
+  },
+  {
+   "title": "Stopping and steering",
+   "steps": [
+    {
+     "part": "brake_hydraulics",
+     "note": "Your foot builds pressure in the brake fluid."
+    },
+    {
+     "part": "abs_unit",
+     "note": "This unit can release or apply a single brake."
+    },
+    {
+     "part": "brake_fl",
+     "note": "Pads clamp the disc. The front brakes do most of the work."
+    },
+    {
+     "part": "brake_rl",
+     "note": "The rear brakes help and keep the car stable."
+    },
+    {
+     "part": "steering_rack",
+     "note": "The rack turns the front wheels."
+    },
+    {
+     "part": "strut_fl",
+     "note": "The spring carries the weight and the damper controls it."
+    }
+   ]
+  }
+ ]
+}

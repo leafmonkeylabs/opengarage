@@ -1,0 +1,62 @@
+{
+ "tours": [
+  {
+   "title": "Before you ride",
+   "steps": [
+    {
+     "part": "wheel_front",
+     "note": "Look for cuts and check the pressure cold."
+    },
+    {
+     "part": "brake_front",
+     "note": "The lever should be firm and the pads thick enough."
+    },
+    {
+     "part": "final_drive",
+     "note": "The chain should be clean, oiled and at the right slack."
+    },
+    {
+     "part": "oil_system",
+     "note": "Oil level, with the bike upright."
+    },
+    {
+     "part": "taillight",
+     "note": "Test the brake light with the lever and with the pedal."
+    },
+    {
+     "part": "stand",
+     "note": "The stand should spring back fully."
+    }
+   ]
+  },
+  {
+   "title": "How power reaches the road",
+   "steps": [
+    {
+     "part": "air_filter",
+     "note": "Air comes in through the filter."
+    },
+    {
+     "part": "engine",
+     "note": "The engine burns fuel and turns the crankshaft."
+    },
+    {
+     "part": "clutch",
+     "note": "The clutch connects it to the gearbox."
+    },
+    {
+     "part": "gearbox",
+     "note": "You choose the gear with your foot."
+    },
+    {
+     "part": "final_drive",
+     "note": "The final drive takes it to the back wheel."
+    },
+    {
+     "part": "wheel_rear",
+     "note": "And the rear tyre pushes you along."
+    }
+   ]
+  }
+ ]
+}

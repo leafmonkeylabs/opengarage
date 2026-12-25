@@ -1,0 +1,223 @@
+{
+ "systems": [
+  {
+   "id": "engine",
+   "name": "Engine & drive"
+  },
+  {
+   "id": "fuel",
+   "name": "Fuel"
+  },
+  {
+   "id": "structure",
+   "name": "Structure & body"
+  },
+  {
+   "id": "steering",
+   "name": "Steering, brakes & running gear"
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical"
+  },
+  {
+   "id": "safety",
+   "name": "Safety gear"
+  }
+ ],
+ "parts": [
+  {
+   "id": "engine",
+   "name": "Engine or motor",
+   "system": "engine",
+   "internal": true,
+   "summary": "Moves the vehicle.",
+   "watch": "New noises, smoke, heat, loss of power.",
+   "service": "Oil and filter on time, if it has them.",
+   "kb": [
+    "regular-checks"
+   ],
+   "schedule": [
+    "oil_service"
+   ]
+  },
+  {
+   "id": "oil_system",
+   "name": "Oil & filter",
+   "system": "engine",
+   "internal": true,
+   "summary": "Keeps the engine alive.",
+   "watch": "A falling level, water or fuel in the oil.",
+   "service": "Check before each day of use.",
+   "kb": [
+    "fluids"
+   ],
+   "schedule": [
+    "oil_service"
+   ]
+  },
+  {
+   "id": "cooling",
+   "name": "Cooling system",
+   "system": "engine",
+   "internal": true,
+   "summary": "Takes heat away, with air, coolant or sea water.",
+   "watch": "A temperature warning, a weak water jet, blocked fins.",
+   "service": "Clean the intake, screens or fins.",
+   "schedule": [
+    "cooling_check"
+   ]
+  },
+  {
+   "id": "drive",
+   "name": "Gearbox & drive",
+   "system": "engine",
+   "internal": true,
+   "summary": "Takes the power to the wheels, tracks or propeller.",
+   "watch": "Slip, noise, oil or grease where it should not be.",
+   "service": "Oil and grease on schedule.",
+   "schedule": [
+    "drive_oil",
+    "grease"
+   ]
+  },
+  {
+   "id": "air_filter",
+   "name": "Air filter",
+   "system": "engine",
+   "internal": true,
+   "summary": "Keeps dust out.",
+   "watch": "Black smoke, weak power.",
+   "service": "Dusty work needs it far sooner.",
+   "schedule": [
+    "air_filter"
+   ]
+  },
+  {
+   "id": "fuel_system",
+   "name": "Fuel tank, filter & lines",
+   "system": "fuel",
+   "internal": true,
+   "summary": "Stores fuel and keeps it clean.",
+   "watch": "Water in the filter, a fuel smell.",
+   "service": "Drain water and change the filter.",
+   "schedule": [
+    "fuel_filter"
+   ]
+  },
+  {
+   "id": "frame",
+   "name": "Frame, hull or chassis",
+   "system": "structure",
+   "internal": false,
+   "summary": "Holds everything together.",
+   "watch": "Cracks, rust, soft spots, water where it should be dry.",
+   "service": "Look it over once a year.",
+   "schedule": [
+    "general_check"
+   ]
+  },
+  {
+   "id": "body",
+   "name": "Body, cab or deck",
+   "system": "structure",
+   "internal": false,
+   "summary": "Covers, seats and doors, as fitted.",
+   "watch": "Leaks, loose fixings.",
+   "service": "Wash off salt, mud and fertiliser."
+  },
+  {
+   "id": "steering",
+   "name": "Steering",
+   "system": "steering",
+   "internal": true,
+   "summary": "Sets the direction.",
+   "watch": "Play, stiffness, leaks.",
+   "service": "Grease and check for play.",
+   "schedule": [
+    "grease"
+   ]
+  },
+  {
+   "id": "controls",
+   "name": "Controls & instruments",
+   "system": "steering",
+   "internal": false,
+   "summary": "Throttle, levers, gauges.",
+   "watch": "A gauge that does not move, a stiff cable.",
+   "service": "None.",
+   "kb": [
+    "warning-lights"
+   ]
+  },
+  {
+   "id": "brakes",
+   "name": "Brakes",
+   "system": "steering",
+   "internal": false,
+   "summary": "Slow it down and hold it.",
+   "watch": "Long travel, noise, pulling to one side.",
+   "service": "Measure the linings; replace the fluid by age.",
+   "schedule": [
+    "brake_check"
+   ]
+  },
+  {
+   "id": "wheels",
+   "name": "Wheels & tyres",
+   "system": "steering",
+   "internal": false,
+   "summary": "Carry the load.",
+   "watch": "Cuts, cracks, loose nuts.",
+   "service": "Pressures cold, against the placard.",
+   "kb": [
+    "regular-checks"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "battery",
+   "name": "Battery",
+   "system": "electrical",
+   "internal": true,
+   "summary": "Starts the engine and feeds the electrics.",
+   "watch": "Slow starting, white crust on the terminals.",
+   "service": "Keep it charged when it stands.",
+   "schedule": [
+    "battery_check"
+   ]
+  },
+  {
+   "id": "charging",
+   "name": "Alternator & wiring",
+   "system": "electrical",
+   "internal": true,
+   "summary": "Charges the battery.",
+   "watch": "A charge lamp, green corrosion.",
+   "service": "Keep connections dry and tight."
+  },
+  {
+   "id": "lights",
+   "name": "Lights & signals",
+   "system": "electrical",
+   "internal": false,
+   "summary": "So others can see you.",
+   "watch": "Dead lamps, corroded holders.",
+   "service": "Test before each trip."
+  },
+  {
+   "id": "safety",
+   "name": "Safety equipment",
+   "system": "safety",
+   "internal": false,
+   "summary": "What the law and good sense ask you to carry.",
+   "watch": "Dates that have passed on extinguishers, flares or first-aid kits.",
+   "service": "Check it at the start of each season.",
+   "schedule": [
+    "safety_check"
+   ]
+  }
+ ]
+}

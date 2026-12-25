@@ -1,0 +1,122 @@
+{
+ "note": "General guidance for this kind of vehicle, not figures from a maker. ⚠ verify every interval against the owner's handbook and set your own.",
+ "items": [
+  {
+   "id": "oil_service",
+   "name": "Engine oil and filter",
+   "part": "oil_system",
+   "interval_km": 10000,
+   "interval_months": 12,
+   "note": "Some engines allow longer; short trips need it sooner."
+  },
+  {
+   "id": "vehicle_check",
+   "name": "General inspection",
+   "part": "underbody",
+   "interval_km": 20000,
+   "interval_months": 12,
+   "note": "Brakes, steering, suspension, leaks, lights and tyres."
+  },
+  {
+   "id": "brake_fluid",
+   "name": "Brake fluid",
+   "part": "brake_hydraulics",
+   "interval_months": 24,
+   "note": "By age, not distance."
+  },
+  {
+   "id": "cabin_filter",
+   "name": "Cabin filter",
+   "part": "cabin_filter",
+   "interval_km": 20000,
+   "interval_months": 12,
+   "note": "Sooner in dust or smoke."
+  },
+  {
+   "id": "air_filter",
+   "name": "Engine air filter",
+   "part": "intake",
+   "interval_km": 30000,
+   "interval_months": 36,
+   "note": "Sooner on unsealed roads."
+  },
+  {
+   "id": "spark_plugs",
+   "name": "Spark plugs",
+   "part": "ignition",
+   "interval_km": 60000,
+   "interval_months": 72,
+   "note": "Intervals differ a lot between engines."
+  },
+  {
+   "id": "front_pads",
+   "name": "Front brake pads (and discs if worn)",
+   "part": "brake_fl",
+   "note": "By wear. Log each replacement."
+  },
+  {
+   "id": "rear_pads",
+   "name": "Rear brake pads or shoes",
+   "part": "brake_rl",
+   "note": "By wear. Log each replacement."
+  },
+  {
+   "id": "trans_fluid",
+   "name": "Gearbox fluid",
+   "part": "transmission",
+   "interval_km": 90000,
+   "interval_months": 96,
+   "note": "Some makers give no interval; ask a gearbox specialist."
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant",
+   "part": "cooling",
+   "interval_months": 60,
+   "note": "Use the type in the handbook. Do not mix types."
+  },
+  {
+   "id": "drive_belt",
+   "name": "Auxiliary belt check",
+   "part": "belt_drive",
+   "interval_km": 60000,
+   "interval_months": 60,
+   "note": "Replace on condition. If the engine has a timing belt, add its interval from the handbook as your own item: it matters."
+  },
+  {
+   "id": "wipers",
+   "name": "Wiper blades",
+   "part": "wipers",
+   "interval_months": 12
+  },
+  {
+   "id": "battery_check",
+   "name": "12-volt battery test",
+   "part": "battery",
+   "interval_months": 12
+  },
+  {
+   "id": "tyres_check",
+   "name": "Tyre tread, age and pressure",
+   "part": "wheel_fl",
+   "interval_km": 10000,
+   "interval_months": 6,
+   "note": "Rotate front to rear if the sizes are the same."
+  },
+  {
+   "id": "alignment",
+   "name": "Wheel alignment",
+   "part": "arms_fl",
+   "interval_km": 30000,
+   "interval_months": 24,
+   "note": "Also after new tyres or a hard kerb strike."
+  },
+  {
+   "id": "ac_service",
+   "name": "Air-conditioning check",
+   "part": "hvac",
+   "interval_months": 36,
+   "note": "Only if cooling has dropped."
+  }
+ ]
+}

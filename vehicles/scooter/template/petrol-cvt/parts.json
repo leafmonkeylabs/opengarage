@@ -1,0 +1,429 @@
+{
+ "systems": [
+  {
+   "id": "engine",
+   "name": "Engine & cooling"
+  },
+  {
+   "id": "fuel",
+   "name": "Fuel & exhaust"
+  },
+  {
+   "id": "drivetrain",
+   "name": "Drivetrain"
+  },
+  {
+   "id": "chassis",
+   "name": "Frame, fork & suspension"
+  },
+  {
+   "id": "brakes",
+   "name": "Brakes, wheels & tyres"
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical & lighting"
+  },
+  {
+   "id": "body",
+   "name": "Seat & bodywork"
+  },
+  {
+   "id": "controls",
+   "name": "Controls & instruments"
+  }
+ ],
+ "parts": [
+  {
+   "id": "engine",
+   "name": "Engine",
+   "system": "engine",
+   "internal": false,
+   "summary": "Burns fuel and air and turns the crankshaft.",
+   "learn": "On most scooters the engine and drive swing together with the rear wheel.",
+   "watch": "Rattles, smoke, oil mist on the cases, loss of power.",
+   "service": "Clean oil on time matters more than anything else, because there is little of it.",
+   "kb": [
+    "motorcycle-checks"
+   ],
+   "schedule": [
+    "oil_service",
+    "valve_check"
+   ]
+  },
+  {
+   "id": "oil_system",
+   "name": "Oil filler, filter & drain",
+   "system": "engine",
+   "internal": false,
+   "summary": "Holds and filters the engine oil.",
+   "learn": "Check the level with the bike upright and level, through the window or on the dipstick.",
+   "watch": "A low level, a milky colour, drips.",
+   "service": "Use motorcycle oil of the grade in the handbook: car oil can make a wet clutch slip.",
+   "kb": [
+    "motorcycle-checks",
+    "fluids"
+   ],
+   "schedule": [
+    "oil_service"
+   ]
+  },
+  {
+   "id": "air_filter",
+   "name": "Air filter",
+   "system": "engine",
+   "internal": true,
+   "summary": "Keeps grit out of the engine.",
+   "watch": "Weak power, higher fuel use.",
+   "service": "Clean or replace, sooner in dust.",
+   "schedule": [
+    "air_filter"
+   ]
+  },
+  {
+   "id": "ignition",
+   "name": "Spark plug & coil",
+   "system": "engine",
+   "internal": false,
+   "summary": "Lights the mixture.",
+   "watch": "Hard starting, misfires, a fouled plug.",
+   "service": "Replace at the interval in the handbook.",
+   "schedule": [
+    "spark_plugs"
+   ]
+  },
+  {
+   "id": "radiator",
+   "name": "Radiator",
+   "system": "engine",
+   "internal": false,
+   "summary": "Cools the coolant with passing air.",
+   "learn": "It sits right behind the front wheel, so stones and mud reach it.",
+   "watch": "Bent fins, damp hoses, a temperature warning.",
+   "service": "Rinse gently from behind; never use a pressure washer on it.",
+   "schedule": [
+    "coolant"
+   ]
+  },
+  {
+   "id": "coolant_tank",
+   "name": "Coolant tank",
+   "system": "engine",
+   "internal": true,
+   "summary": "Shows the coolant level.",
+   "watch": "A falling level.",
+   "service": "Check cold. Never open the radiator cap hot.",
+   "kb": [
+    "fluids"
+   ],
+   "schedule": [
+    "coolant"
+   ]
+  },
+  {
+   "id": "ecu",
+   "name": "Engine computer",
+   "system": "engine",
+   "internal": true,
+   "summary": "Controls fuel and spark.",
+   "watch": "An engine lamp.",
+   "service": "None.",
+   "kb": [
+    "warning-lights"
+   ]
+  },
+  {
+   "id": "fuel_tank",
+   "name": "Fuel tank",
+   "system": "fuel",
+   "internal": false,
+   "summary": "Holds the fuel, under the floor or the seat.",
+   "watch": "Rust inside, a fuel smell, a blocked cap vent.",
+   "service": "Fill it before a long lay-up, and use fuel stabiliser if the maker allows it."
+  },
+  {
+   "id": "fuel_system",
+   "name": "Injection or carburettor",
+   "system": "fuel",
+   "internal": true,
+   "summary": "Mixes fuel with air.",
+   "watch": "Stalling, surging, hard starts after a lay-up.",
+   "service": "Old fuel is the usual cause of trouble."
+  },
+  {
+   "id": "exhaust",
+   "name": "Exhaust & silencer",
+   "system": "fuel",
+   "internal": false,
+   "summary": "Carries the gas away and quiets it.",
+   "watch": "Leaks at the joints, rust, a loose hanger. It stays hot after a ride.",
+   "service": "Check the fixings."
+  },
+  {
+   "id": "cvt",
+   "name": "Belt drive (CVT)",
+   "system": "drivetrain",
+   "internal": false,
+   "summary": "A belt between two pulleys that change size: the gearbox and clutch of most scooters.",
+   "learn": "As speed rises, one pulley closes and the other opens, so the ratio changes without steps.",
+   "watch": "Judder when pulling away, a drop in top speed, a squeal.",
+   "service": "Replace the belt on time. A broken belt leaves you at the roadside.",
+   "schedule": [
+    "cvt_belt"
+   ]
+  },
+  {
+   "id": "final_gear",
+   "name": "Final gear case",
+   "system": "drivetrain",
+   "internal": false,
+   "summary": "A small gearbox at the rear wheel with its own oil.",
+   "watch": "Oil at the wheel, a whine.",
+   "service": "Change its small amount of oil on schedule.",
+   "schedule": [
+    "gear_oil"
+   ]
+  },
+  {
+   "id": "frame",
+   "name": "Frame",
+   "system": "chassis",
+   "internal": false,
+   "summary": "The backbone that holds everything in line.",
+   "watch": "Cracks near welds, damage after a fall.",
+   "service": "Touch up chips before they rust."
+  },
+  {
+   "id": "steering_head",
+   "name": "Steering head bearings",
+   "system": "chassis",
+   "internal": false,
+   "summary": "Let the fork turn in the frame.",
+   "watch": "A notch at straight ahead, a clunk when braking.",
+   "service": "Checked and adjusted at services.",
+   "schedule": [
+    "steering_check"
+   ]
+  },
+  {
+   "id": "fork",
+   "name": "Front fork",
+   "system": "chassis",
+   "internal": false,
+   "summary": "Springs and dampers for the front wheel.",
+   "watch": "Oil on the shiny tubes: leaking oil can reach the brake.",
+   "service": "Wipe the tubes clean. Oil and seals are replaced on schedule."
+  },
+  {
+   "id": "shock",
+   "name": "Rear shock",
+   "system": "chassis",
+   "internal": false,
+   "summary": "Spring and damper for the rear wheel.",
+   "watch": "Oil on the damper, bouncing.",
+   "service": "Set the preload for your weight if it can be set."
+  },
+  {
+   "id": "stand",
+   "name": "Stands",
+   "system": "chassis",
+   "internal": false,
+   "summary": "Side stand, and a centre stand on some bikes.",
+   "learn": "A switch stops the engine if you ride off with the side stand down.",
+   "watch": "A weak spring, a worn pivot.",
+   "service": "Clean and grease the pivot."
+  },
+  {
+   "id": "wheel_front",
+   "name": "Front wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Steers and does most of the braking.",
+   "watch": "Cuts, cracks, low tread, loose spokes.",
+   "service": "Pressure cold, every week.",
+   "kb": [
+    "motorcycle-checks"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "wheel_rear",
+   "name": "Rear wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Drives the bike.",
+   "watch": "A flat centre strip, cuts, loose spokes.",
+   "service": "Pressure cold, every week. Rear tyres wear faster.",
+   "kb": [
+    "motorcycle-checks"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "brake_front",
+   "name": "Front brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Does most of the stopping.",
+   "watch": "Thin pads, a pulsing or spongy lever.",
+   "service": "Look at the pads from the front of the caliper.",
+   "schedule": [
+    "front_pads"
+   ]
+  },
+  {
+   "id": "brake_rear",
+   "name": "Rear brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Steadies the bike and helps it stop. A disc, or a drum on simpler bikes.",
+   "watch": "Thin pads or shoes, a pedal that sinks.",
+   "service": "A drum has a wear mark on its lever.",
+   "schedule": [
+    "rear_pads"
+   ]
+  },
+  {
+   "id": "brake_hydraulics",
+   "name": "Brake levers, hoses & fluid",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Turns your hand and foot into pressure at the pads.",
+   "watch": "A lever that comes back to the bar, dark fluid. Do not ride.",
+   "service": "Replace the fluid on time.",
+   "kb": [
+    "fluids"
+   ],
+   "schedule": [
+    "brake_fluid"
+   ]
+  },
+  {
+   "id": "battery",
+   "name": "12-volt battery",
+   "system": "electrical",
+   "internal": true,
+   "summary": "Starts the bike and feeds the lights.",
+   "watch": "Slow starting, a bike that stood for weeks.",
+   "service": "Use a small maintainer charger over winter.",
+   "schedule": [
+    "battery_check"
+   ]
+  },
+  {
+   "id": "charging",
+   "name": "Alternator & regulator",
+   "system": "electrical",
+   "internal": true,
+   "summary": "Charge the battery while riding.",
+   "watch": "A new battery that also goes flat.",
+   "service": "Measure the charging voltage before buying parts."
+  },
+  {
+   "id": "headlight",
+   "name": "Headlight",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Lets you see and be seen.",
+   "watch": "A dim or badly aimed beam.",
+   "service": "Check the aim with your usual load."
+  },
+  {
+   "id": "taillight",
+   "name": "Tail & brake light",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Shows you to traffic behind.",
+   "watch": "A brake lamp that only works with one of the two brakes.",
+   "service": "Test it with the lever and with the pedal."
+  },
+  {
+   "id": "indicators",
+   "name": "Indicators",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Show where you are going.",
+   "watch": "Fast blinking: a lamp has failed.",
+   "service": "None."
+  },
+  {
+   "id": "seat",
+   "name": "Seat",
+   "system": "body",
+   "internal": false,
+   "summary": "For rider and passenger.",
+   "watch": "A split cover that lets water in, a loose lock.",
+   "service": "None."
+  },
+  {
+   "id": "fender_front",
+   "name": "Front mudguard",
+   "system": "body",
+   "internal": false,
+   "summary": "Keeps water off the rider and engine.",
+   "watch": "Cracks at the mounts.",
+   "service": "None."
+  },
+  {
+   "id": "fender_rear",
+   "name": "Rear mudguard & plate",
+   "system": "body",
+   "internal": false,
+   "summary": "Holds the number plate and lamp.",
+   "watch": "Cracks from vibration.",
+   "service": "None."
+  },
+  {
+   "id": "bodywork",
+   "name": "Front shield & side panels",
+   "system": "body",
+   "internal": false,
+   "summary": "Leg shield, floor and covers.",
+   "watch": "Broken tabs, buzzing panels.",
+   "service": "None."
+  },
+  {
+   "id": "handlebar",
+   "name": "Handlebar & levers",
+   "system": "controls",
+   "internal": false,
+   "summary": "Steering, throttle, clutch and front brake.",
+   "watch": "Bent after a fall, a throttle that does not snap shut.",
+   "service": "Oil the lever pivots."
+  },
+  {
+   "id": "instruments",
+   "name": "Instruments",
+   "system": "controls",
+   "internal": false,
+   "summary": "Speed, warnings and fuel.",
+   "watch": "Condensation, a lamp that does not light at start-up.",
+   "service": "None.",
+   "kb": [
+    "warning-lights"
+   ]
+  },
+  {
+   "id": "mirrors",
+   "name": "Mirrors",
+   "system": "controls",
+   "internal": false,
+   "watch": "Loose stalks.",
+   "service": "None.",
+   "summary": "Show what is behind."
+  },
+  {
+   "id": "storage",
+   "name": "Under-seat storage",
+   "system": "body",
+   "internal": true,
+   "summary": "Room for a helmet, often above the engine.",
+   "watch": "Heat: keep food and spray cans out.",
+   "service": "None."
+  }
+ ]
+}

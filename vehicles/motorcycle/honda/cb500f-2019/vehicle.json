@@ -1,0 +1,97 @@
+{
+ "schema": 1,
+ "id": "motorcycle/honda/cb500f-2019",
+ "type": "motorcycle",
+ "version": "1.0.0",
+ "status": "starter",
+ "name": "Honda CB500F (2019 on)",
+ "make": "Honda",
+ "model": "CB500F",
+ "generation": "2019",
+ "years": {
+  "from": 2019,
+  "to": 2021
+ },
+ "markets": [
+  "Europe"
+ ],
+ "body": {
+  "style": "naked",
+  "seats": 2,
+  "shape_note": "A general naked motorcycle set to this wheelbase and wheel size, not a model of the CB500F."
+ },
+ "fuel": "petrol",
+ "engine": {
+  "arrangement": "parallel-twin",
+  "cooling": "liquid",
+  "aspiration": "natural",
+  "cylinders": 2,
+  "displacement_cc": 471,
+  "power_kw": 35,
+  "torque_nm": 43,
+  "description": "471 cc liquid-cooled parallel twin"
+ },
+ "drivetrain": {
+  "final_drive": "chain",
+  "transmission": "6-speed manual"
+ },
+ "dimensions": {
+  "length": 2080,
+  "width": 790,
+  "height": 1060,
+  "wheelbase": 1410,
+  "seat_height": 785,
+  "ground_clearance": 145,
+  "front_disc": 320,
+  "rear_disc": 240
+ },
+ "tyres": {
+  "front": "120/70 ZR17",
+  "rear": "160/60 ZR17"
+ },
+ "colours": [
+  {
+   "name": "Grand Prix Red",
+   "hex": "#b3141c"
+  },
+  {
+   "name": "Matt Gunpowder Black Metallic",
+   "hex": "#26282b"
+  },
+  {
+   "name": "Pearl Metalloid White",
+   "hex": "#e6e7e6"
+  },
+  {
+   "name": "Candy Energy Orange",
+   "hex": "#d2521a"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Honda Europe: 2019 Honda CB500F press release",
+   "url": "https://hondanews.eu/eu/en/motorcycles/media/pressreleases/155718/2019-honda-cb500f",
+   "read": "2026-12-25",
+   "for": "size, engine, tyres, brakes, oil quantity, colours"
+  },
+  {
+   "title": "maintenanceschedule.com: Honda CB500F (2019-2021)",
+   "url": "https://maintenanceschedule.com/?p=14771",
+   "read": "2026-12-25",
+   "for": "service intervals, tyre pressures, chain slack (not a Honda page)"
+  }
+ ],
+ "verify": [
+  "years.to",
+  "colours",
+  "schedule"
+ ],
+ "notes": "A starter pack: size and engine figures come from Honda. The service intervals come from an independent site that quotes the 2019 manual, so check them. Colour swatches are approximate.",
+ "contributors": [
+  {
+   "name": "OpenGarage contributors"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "updated": "2026-12-25"
+}

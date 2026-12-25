@@ -1,0 +1,119 @@
+{
+ "note": "Main items come from an independent site that quotes the 2019 owner's manual. ⚠ verify every interval in your own manual.",
+ "items": [
+  {
+   "id": "oil_service",
+   "name": "Engine oil (and filter)",
+   "part": "oil_system",
+   "interval_km": 12800,
+   "interval_months": 12,
+   "note": "The filter is listed at every second change. From an independent site that quotes the 2019 manual. ⚠ verify in your owner's manual."
+  },
+  {
+   "id": "general_check",
+   "name": "General inspection",
+   "part": "frame",
+   "interval_km": 12800,
+   "interval_months": 12,
+   "note": "From an independent site that quotes the 2019 manual. ⚠ verify in your owner's manual."
+  },
+  {
+   "id": "chain_clean",
+   "name": "Clean and oil the chain",
+   "part": "final_drive",
+   "interval_km": 1000,
+   "note": "Also after rain and washing. From an independent site that quotes the 2019 manual. ⚠ verify in your owner's manual."
+  },
+  {
+   "id": "chain_check",
+   "name": "Final drive check and adjustment",
+   "part": "final_drive",
+   "interval_km": 1000,
+   "note": "From an independent site that quotes the 2019 manual. ⚠ verify in your owner's manual."
+  },
+  {
+   "id": "valve_check",
+   "name": "Valve clearance check",
+   "part": "engine",
+   "interval_km": 25600,
+   "note": "From an independent site that quotes the 2019 manual. ⚠ verify in your owner's manual."
+  },
+  {
+   "id": "air_filter",
+   "name": "Air filter",
+   "part": "air_filter",
+   "interval_km": 19200,
+   "note": "Sooner in dust or rain. From an independent site that quotes the 2019 manual. ⚠ verify in your owner's manual."
+  },
+  {
+   "id": "spark_plugs",
+   "name": "Spark plugs",
+   "part": "ignition",
+   "interval_km": 25600,
+   "note": "From an independent site that quotes the 2019 manual. ⚠ verify in your owner's manual."
+  },
+  {
+   "id": "clutch_check",
+   "name": "Clutch free play",
+   "part": "clutch",
+   "interval_km": 6400,
+   "note": "From an independent site that quotes the 2019 manual. ⚠ verify in your owner's manual."
+  },
+  {
+   "id": "brake_fluid",
+   "name": "Brake fluid",
+   "part": "brake_hydraulics",
+   "interval_months": 24,
+   "note": "From an independent site that quotes the 2019 manual. ⚠ verify in your owner's manual."
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant",
+   "part": "radiator",
+   "interval_months": 36,
+   "note": "From an independent site that quotes the 2019 manual. ⚠ verify in your owner's manual."
+  },
+  {
+   "id": "fork_oil",
+   "name": "Fork oil and seals",
+   "part": "fork",
+   "interval_km": 24000,
+   "interval_months": 36,
+   "note": "General guidance, not from Honda. ⚠ verify"
+  },
+  {
+   "id": "steering_check",
+   "name": "Steering head and swingarm bearings",
+   "part": "steering_head",
+   "interval_km": 12800,
+   "note": "From an independent site that quotes the 2019 manual. ⚠ verify in your owner's manual."
+  },
+  {
+   "id": "front_pads",
+   "name": "Front brake pads",
+   "part": "brake_front",
+   "note": "By wear. Log each replacement."
+  },
+  {
+   "id": "rear_pads",
+   "name": "Rear brake pads or shoes",
+   "part": "brake_rear",
+   "note": "By wear. Log each replacement."
+  },
+  {
+   "id": "tyres_check",
+   "name": "Tyre tread, age and pressure",
+   "part": "wheel_front",
+   "interval_km": 1000,
+   "interval_months": 1,
+   "note": "General guidance, not from Honda. ⚠ verify"
+  },
+  {
+   "id": "battery_check",
+   "name": "Battery test",
+   "part": "battery",
+   "interval_months": 12,
+   "note": "Before winter if the bike will stand. General guidance, not from Honda. ⚠ verify"
+  }
+ ]
+}

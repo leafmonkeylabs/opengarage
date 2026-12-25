@@ -1,0 +1,29 @@
+{
+ "tours": [
+  {
+   "title": "Before you ride",
+   "steps": [
+    {
+     "part": "wheel_front",
+     "note": "Look for cuts and check the pressure cold."
+    },
+    {
+     "part": "brake_front",
+     "note": "The lever should be firm and the pads thick enough."
+    },
+    {
+     "part": "final_drive",
+     "note": "The chain should be clean, oiled and at the right slack."
+    },
+    {
+     "part": "taillight",
+     "note": "Test the brake light with the lever and with the pedal."
+    },
+    {
+     "part": "stand",
+     "note": "The stand should spring back fully."
+    }
+   ]
+  }
+ ]
+}

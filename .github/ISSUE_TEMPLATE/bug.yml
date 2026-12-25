@@ -1,0 +1,24 @@
+name: Something doesn't work
+description: Report a bug in the app
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out your plate, VIN and anything private. For a security problem, see SECURITY.md instead.
+  - type: textarea
+    id: what
+    attributes: { label: What happened, and what did you expect? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: How can we repeat it? }
+    validations: { required: true }
+  - type: input
+    id: pack
+    attributes: { label: Vehicle pack and version, placeholder: motorcycle/honda/cb500f-2019 1.0.0 }
+  - type: dropdown
+    id: how
+    attributes: { label: How do you run it?, options: [On my computer, Docker, Vercel, Something else] }
+  - type: input
+    id: browser
+    attributes: { label: Browser and Python version }

@@ -1,0 +1,168 @@
+{
+ "tours": [
+  {
+   "title": "Checks you can do yourself",
+   "steps": [
+    {
+     "part": "infotainment",
+     "note": "There is no dipstick. The oil level is measured by a sensor and shown here, under Vehicle status, with the engine warm and the car level."
+    },
+    {
+     "part": "oil_system",
+     "note": "If the level is low, oil goes in through the filler cap on top of the engine. Add a little at a time and re-measure."
+    },
+    {
+     "part": "coolant_tank",
+     "note": "Check the coolant level only when the engine is cold. Never open this cap hot."
+    },
+    {
+     "part": "washer_tank",
+     "note": "Screen wash goes in through the blue cap. Use washer additive rather than plain water."
+    },
+    {
+     "part": "brake_hydraulics",
+     "note": "The brake fluid reservoir. The level falls slowly as pads wear; a sudden drop means a leak."
+    },
+    {
+     "part": "wheel_fl",
+     "note": "Check tyre pressures monthly when cold, using the placard on the driver's door pillar, then reset the pressure monitor."
+    },
+    {
+     "part": "battery",
+     "note": "The battery lives here in the boot, not under the bonnet."
+    },
+    {
+     "part": "jump_terminals",
+     "note": "So jump-starting and charging are done from these posts under the bonnet."
+    }
+   ]
+  },
+  {
+   "title": "How power reaches the road",
+   "steps": [
+    {
+     "part": "intake",
+     "note": "Air comes in through the air box and its filter."
+    },
+    {
+     "part": "turbo",
+     "note": "The turbocharger, spun by exhaust gas, compresses that air."
+    },
+    {
+     "part": "charge_cooler",
+     "note": "Compressed air is hot, so it runs forward to this intercooler behind the bumper and is cooled before entering the cylinders."
+    },
+    {
+     "part": "fuel_hp",
+     "note": "Petrol is injected straight into the cylinders at very high pressure."
+    },
+    {
+     "part": "engine",
+     "note": "Three cylinders burn the mixture and turn the crankshaft: 100 kW and 220 Nm."
+    },
+    {
+     "part": "transmission",
+     "note": "The eight-speed automatic picks a ratio to suit the speed and your right foot."
+    },
+    {
+     "part": "propshaft",
+     "note": "The propshaft carries drive down the centre of the car."
+    },
+    {
+     "part": "differential",
+     "note": "The differential turns the drive 90 degrees and splits it between the rear wheels."
+    },
+    {
+     "part": "halfshaft_l",
+     "note": "An axle shaft takes it out to each wheel."
+    },
+    {
+     "part": "wheel_rl",
+     "note": "And the rear tyres put it on the road. This is a rear-wheel-drive car."
+    },
+    {
+     "part": "exhaust_cat",
+     "note": "Meanwhile the burnt gas leaves through the catalytic converter…"
+    },
+    {
+     "part": "exhaust_rear",
+     "note": "…and out through the rear silencer."
+    }
+   ]
+  },
+  {
+   "title": "Stopping and steering",
+   "steps": [
+    {
+     "part": "brake_hydraulics",
+     "note": "Your foot pushes the master cylinder through a booster, pressurising the brake fluid."
+    },
+    {
+     "part": "abs_unit",
+     "note": "The ABS/DSC unit sits between the pedal and the wheels and can brake any single wheel by itself."
+    },
+    {
+     "part": "brake_fl",
+     "note": "At each wheel a caliper clamps pads onto a disc. This corner has the front pad wear sensor."
+    },
+    {
+     "part": "brake_rr",
+     "note": "The rear wear sensor is on this corner."
+    },
+    {
+     "part": "handbrake",
+     "note": "The handbrake is a manual lever working small shoes inside the rear discs."
+    },
+    {
+     "part": "steering_wheel",
+     "note": "Steering starts here…"
+    },
+    {
+     "part": "steering_rack",
+     "note": "…and an electric motor on the rack adds assistance. There is no power-steering fluid."
+    },
+    {
+     "part": "arms_fl",
+     "note": "Two lower arms locate each front wheel. Their bushes are a common wear item."
+    },
+    {
+     "part": "strut_fl",
+     "note": "The spring carries the weight; the damper controls the movement."
+    }
+   ]
+  },
+  {
+   "title": "Electrics and diagnostics",
+   "steps": [
+    {
+     "part": "battery",
+     "note": "A 12-volt AGM battery in the boot. A new one has to be registered to the car."
+    },
+    {
+     "part": "fusebox_rear",
+     "note": "Main power distribution and the rear fuses are beside it."
+    },
+    {
+     "part": "belt_drive",
+     "note": "The alternator on the engine recharges the battery, mostly while you slow down."
+    },
+    {
+     "part": "fusebox_front",
+     "note": "The interior fuse box is behind the glovebox area."
+    },
+    {
+     "part": "ecu",
+     "note": "The engine computer. It stores a fault code whenever a sensor reads out of range."
+    },
+    {
+     "part": "obd_port",
+     "note": "A scan tool plugs in here to read those codes."
+    },
+    {
+     "part": "cluster",
+     "note": "Warnings and service reminders are shown in the instrument cluster."
+    }
+   ]
+  }
+ ]
+}

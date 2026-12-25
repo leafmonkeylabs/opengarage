@@ -1,0 +1,97 @@
+{
+ "schema": 1,
+ "id": "car/nissan/leaf-ze1-40kwh",
+ "type": "car",
+ "version": "1.0.0",
+ "status": "starter",
+ "name": "Nissan Leaf 40 kWh (ZE1)",
+ "make": "Nissan",
+ "model": "Leaf",
+ "generation": "ZE1",
+ "years": {
+  "from": 2018
+ },
+ "markets": [
+  "United States",
+  "New Zealand",
+  "Thailand"
+ ],
+ "body": {
+  "style": "hatch",
+  "doors": 5,
+  "seats": 5,
+  "grille": "closed",
+  "shape_note": "A general hatchback scaled to this size, not a model of the Leaf."
+ },
+ "steering": [
+  "left",
+  "right"
+ ],
+ "fuel": "electric",
+ "battery": {
+  "capacity_kwh": 40,
+  "range_km": 241,
+  "chemistry": "Laminated lithium-ion"
+ },
+ "drivetrain": {
+  "drive": "fwd",
+  "motors": [
+   "front"
+  ],
+  "transmission": "Single-speed reduction gear",
+  "power_kw": 110,
+  "torque_nm": 320
+ },
+ "layout": {
+  "charge_port": "front",
+  "battery_12v": "engine-bay"
+ },
+ "dimensions": {
+  "length": 4480,
+  "width": 1790,
+  "height": 1540,
+  "wheelbase": 2700,
+  "track_front": 1540,
+  "track_rear": 1555,
+  "ground_clearance": 150,
+  "front_disc": 283,
+  "rear_disc": 292
+ },
+ "tyres": {
+  "front": "205/55 R16",
+  "rear": "205/55 R16"
+ },
+ "sources": [
+  {
+   "title": "Nissan LEAF owner's manual, model ZE1 (Thailand, English)",
+   "url": "https://en.nissan.co.th/content/dam/Nissan/th/owners/OwnerManual-170612/Owner-Manual-Leaf-ZE1-EN_OM18E00ZE1G1T_WEB.pdf",
+   "read": "2026-12-25",
+   "for": "size, tyres, fluids and capacities, motor code"
+  },
+  {
+   "title": "Nissan USA: 2018 Nissan LEAF press kit",
+   "url": "https://usa.nissannews.com/en-US/releases/us-2018-nissan-leaf-press-kit",
+   "read": "2026-12-25",
+   "for": "battery, power, brakes, suspension, ground clearance"
+  },
+  {
+   "title": "Nissan New Zealand: capped price service, LEAF ZE1 (MY19)",
+   "url": "https://www.nissan.co.nz/content/dam/Nissan/new-zealand/files/Owners/Servicing/capped-price-service/ZE1%20-%20LEAF%20Capped%20Price%20Service.pdf",
+   "read": "2026-12-25",
+   "for": "service intervals"
+  }
+ ],
+ "verify": [
+  "dimensions.height",
+  "tyres.front",
+  "tyres.rear"
+ ],
+ "notes": "A starter pack: the main figures come from Nissan documents, but nobody has checked it against a car yet. Height differs between markets (1540 mm in the Thai manual, about 1560 mm in the US press kit). Some versions have 215/50 R17 tyres: read the placard. The range is the 150 miles of the US rating.",
+ "contributors": [
+  {
+   "name": "OpenGarage contributors"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "updated": "2026-12-25"
+}

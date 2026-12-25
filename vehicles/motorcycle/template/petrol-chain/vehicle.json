@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "motorcycle/template/petrol-chain",
+ "type": "motorcycle",
+ "version": "1.0.0",
+ "status": "template",
+ "name": "Petrol motorcycle, chain drive",
+ "make": "Template",
+ "model": "Petrol motorcycle",
+ "body": {
+  "style": "naked",
+  "seats": 2
+ },
+ "fuel": "petrol",
+ "engine": {
+  "arrangement": "single",
+  "aspiration": "natural",
+  "cylinders": 1
+ },
+ "drivetrain": {
+  "final_drive": "chain"
+ },
+ "notes": "A starting point for most petrol motorcycles.",
+ "contributors": [
+  {
+   "name": "OpenGarage contributors"
+  }
+ ],
+ "licence": "CC0-1.0",
+ "updated": "2026-12-25"
+}

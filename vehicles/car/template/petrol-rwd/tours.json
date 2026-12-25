@@ -1,0 +1,91 @@
+{
+ "tours": [
+  {
+   "title": "Checks you can do yourself",
+   "steps": [
+    {
+     "part": "oil_system",
+     "note": "Check the oil level monthly, by dipstick or on the display."
+    },
+    {
+     "part": "coolant_tank",
+     "note": "Check the coolant only when the engine is cold."
+    },
+    {
+     "part": "washer_tank",
+     "note": "Top up the washer fluid."
+    },
+    {
+     "part": "brake_hydraulics",
+     "note": "The brake fluid level falls slowly as the pads wear. A sudden drop means a leak."
+    },
+    {
+     "part": "wheel_fl",
+     "note": "Check tyre pressures cold, against the placard."
+    },
+    {
+     "part": "battery",
+     "note": "Weak starting often means an old battery."
+    }
+   ]
+  },
+  {
+   "title": "How power reaches the road",
+   "steps": [
+    {
+     "part": "intake",
+     "note": "Air comes in through the filter."
+    },
+    {
+     "part": "engine",
+     "note": "The engine burns fuel and turns the crankshaft."
+    },
+    {
+     "part": "transmission",
+     "note": "The gearbox picks a ratio to suit the speed."
+    },
+    {
+     "part": "propshaft",
+     "note": "A shaft carries it to the back."
+    },
+    {
+     "part": "differential",
+     "note": "The differential splits it between the wheels."
+    },
+    {
+     "part": "wheel_rl",
+     "note": "And the rear tyres push the car along."
+    }
+   ]
+  },
+  {
+   "title": "Stopping and steering",
+   "steps": [
+    {
+     "part": "brake_hydraulics",
+     "note": "Your foot builds pressure in the brake fluid."
+    },
+    {
+     "part": "abs_unit",
+     "note": "This unit can release or apply a single brake."
+    },
+    {
+     "part": "brake_fl",
+     "note": "Pads clamp the disc. The front brakes do most of the work."
+    },
+    {
+     "part": "brake_rl",
+     "note": "The rear brakes help and keep the car stable."
+    },
+    {
+     "part": "steering_rack",
+     "note": "The rack turns the front wheels."
+    },
+    {
+     "part": "strut_fl",
+     "note": "The spring carries the weight and the damper controls it."
+    }
+   ]
+  }
+ ]
+}

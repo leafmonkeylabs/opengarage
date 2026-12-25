@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13161b">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Service history, issues, costs and a 3D map of your vehicles.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Garage">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Garage</title>
+<link rel="stylesheet" href="/css/app.css">
+<script type="importmap">
+{"imports": {"three": "/vendor/three/three.module.js", "three/addons/": "/vendor/three/addons/", "marked": "/vendor/marked.esm.js"}}
+</script>
+</head>
+<body>
+<div id="app">
+  <aside class="nav" aria-label="Sections">
+    <button class="brand" id="brand" type="button" disabled>
+      <img class="mark" src="/icons/icon.svg" alt="" width="34" height="34">
+      <span class="brand-text"><strong id="brand-name">Garage</strong><span id="brand-sub"></span></span>
+    </button>
+    <nav id="nav"></nav>
+    <div class="nav-foot">
+      <button class="meter" id="meter-btn" title="Update the reading">
+        <span class="label" id="meter-label">Odometer</span>
+        <span class="value" id="meter-value">—</span>
+      </button>
+      <div class="sync" id="sync" title="Changes made from the command line or by an AI assistant appear here automatically"><i></i><span>Live</span></div>
+    </div>
+  </aside>
+  <main>
+    <button class="phone-brand" id="phone-brand" type="button" hidden></button>
+    <div class="notice" id="notice" hidden></div>
+    <section id="v-garage" class="view garage" hidden></section>
+    <section id="v-page" class="view page" hidden></section>
+  </main>
+</div>
+<div id="modal-root"></div>
+<div id="toast-root" aria-live="polite"></div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

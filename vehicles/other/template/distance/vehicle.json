@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "id": "other/template/distance",
+ "type": "other",
+ "version": "1.0.0",
+ "status": "template",
+ "name": "Any vehicle, measured by distance",
+ "make": "Template",
+ "model": "By distance",
+ "notes": "A plain parts list, with no 3D view.",
+ "contributors": [
+  {
+   "name": "OpenGarage contributors"
+  }
+ ],
+ "licence": "CC0-1.0",
+ "updated": "2026-12-25"
+}

@@ -1,0 +1,15 @@
+# Your garage: records, documents, sign-in. Never commit it.
+data/
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Files made by export, publish and the registry script
+/publish/
+/public/
+*.zip
+
+__pycache__/
+.DS_Store
+/pack-export/

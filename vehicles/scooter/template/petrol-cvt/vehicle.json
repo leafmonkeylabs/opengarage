@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "scooter/template/petrol-cvt",
+ "type": "scooter",
+ "version": "1.0.0",
+ "status": "template",
+ "name": "Petrol scooter",
+ "make": "Template",
+ "model": "Petrol scooter",
+ "body": {
+  "style": "scooter",
+  "seats": 2
+ },
+ "fuel": "petrol",
+ "engine": {
+  "arrangement": "single",
+  "aspiration": "natural",
+  "cooling": "air",
+  "cylinders": 1
+ },
+ "drivetrain": {
+  "final_drive": "cvt",
+  "transmission": "Automatic belt drive (CVT)"
+ },
+ "notes": "A starting point for petrol scooters with a belt drive.",
+ "contributors": [
+  {
+   "name": "OpenGarage contributors"
+  }
+ ],
+ "licence": "CC0-1.0",
+ "updated": "2026-12-25"
+}

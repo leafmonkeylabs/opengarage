@@ -1,0 +1,12 @@
+data/
+.git/
+.github/
+.vercel/
+.env*
+tests/
+docs/
+publish/
+public/
+**/__pycache__/
+.DS_Store
+pack-export/

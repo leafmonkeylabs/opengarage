@@ -1,0 +1,15 @@
+name: Wrong or missing vehicle data
+description: Correct a pack, or ask for one
+labels: [vehicle-pack]
+body:
+  - type: input
+    id: vehicle
+    attributes: { label: Vehicle, placeholder: "Make, model, years, engine, market" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What is wrong or missing? }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Where can we check it?, description: A link to a page with the right figure. Please don't paste copied text. }

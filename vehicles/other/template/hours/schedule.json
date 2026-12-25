@@ -1,0 +1,66 @@
+{
+ "note": "General guidance for this kind of vehicle, not figures from a maker. ⚠ verify every interval against the owner's handbook and set your own.",
+ "items": [
+  {
+   "id": "oil_service",
+   "name": "Engine oil and filter",
+   "part": "oil_system",
+   "interval_hours": 100,
+   "interval_months": 12
+  },
+  {
+   "id": "general_check",
+   "name": "General inspection",
+   "part": "frame",
+   "interval_hours": 200,
+   "interval_months": 12
+  },
+  {
+   "id": "air_filter",
+   "name": "Air filter",
+   "part": "air_filter",
+   "interval_hours": 200,
+   "interval_months": 24,
+   "note": "Sooner in dust."
+  },
+  {
+   "id": "fuel_filter",
+   "name": "Fuel filter",
+   "part": "fuel_system",
+   "interval_hours": 200,
+   "interval_months": 24
+  },
+  {
+   "id": "cooling_check",
+   "name": "Cooling system check",
+   "part": "cooling",
+   "interval_months": 12
+  },
+  {
+   "id": "drive_oil",
+   "name": "Gearbox and drive oil",
+   "part": "drive",
+   "interval_hours": 400,
+   "interval_months": 48
+  },
+  {
+   "id": "grease",
+   "name": "Grease points",
+   "part": "drive",
+   "interval_hours": 50,
+   "interval_months": 6
+  },
+  {
+   "id": "battery_check",
+   "name": "Battery test",
+   "part": "battery",
+   "interval_months": 12
+  },
+  {
+   "id": "safety_check",
+   "name": "Safety equipment check",
+   "part": "safety",
+   "interval_months": 12
+  }
+ ]
+}

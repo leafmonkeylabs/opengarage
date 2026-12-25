@@ -1,0 +1,355 @@
+{
+ "systems": [
+  {
+   "id": "motor",
+   "name": "Battery & motor"
+  },
+  {
+   "id": "drivetrain",
+   "name": "Drivetrain"
+  },
+  {
+   "id": "chassis",
+   "name": "Frame, fork & suspension"
+  },
+  {
+   "id": "brakes",
+   "name": "Brakes, wheels & tyres"
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical & lighting"
+  },
+  {
+   "id": "body",
+   "name": "Seat & bodywork"
+  },
+  {
+   "id": "controls",
+   "name": "Controls & instruments"
+  }
+ ],
+ "parts": [
+  {
+   "id": "traction_battery",
+   "name": "Drive battery",
+   "system": "motor",
+   "internal": false,
+   "summary": "Stores the energy to ride.",
+   "watch": "Range that drops suddenly, a swollen or damaged case.",
+   "service": "Store it part charged and out of the frost. Never open it.",
+   "kb": [
+    "ev-basics"
+   ],
+   "schedule": [
+    "hv_check"
+   ]
+  },
+  {
+   "id": "drive_unit",
+   "name": "Electric motor",
+   "system": "motor",
+   "internal": false,
+   "summary": "Drives the rear wheel through a belt, chain or gear.",
+   "watch": "New noises, heat, loss of power.",
+   "service": "None."
+  },
+  {
+   "id": "hub_motor",
+   "name": "Hub motor",
+   "system": "motor",
+   "internal": false,
+   "summary": "An electric motor inside the rear wheel.",
+   "watch": "Grinding, a cable rubbing at the axle.",
+   "service": "Check the axle nuts and cable."
+  },
+  {
+   "id": "controller",
+   "name": "Motor controller",
+   "system": "motor",
+   "internal": true,
+   "summary": "Shapes the current for the motor.",
+   "watch": "Cutting out when hot, a drive warning.",
+   "service": "Keep its cooling fins clean."
+  },
+  {
+   "id": "charger",
+   "name": "Charger",
+   "system": "motor",
+   "internal": true,
+   "summary": "Turns mains current into battery current. It may be a separate box.",
+   "watch": "A plug that gets hot.",
+   "service": "Do not cover it while charging."
+  },
+  {
+   "id": "charge_port",
+   "name": "Charge port",
+   "system": "motor",
+   "internal": false,
+   "summary": "Where the cable plugs in.",
+   "watch": "Bent pins, water.",
+   "service": "Keep it dry and closed."
+  },
+  {
+   "id": "final_drive",
+   "name": "Drive chain & sprockets",
+   "system": "drivetrain",
+   "internal": false,
+   "summary": "Takes the drive to the rear wheel.",
+   "learn": "A chain is light and efficient, but it is open to dirt and needs care. A belt or shaft needs less.",
+   "watch": "Tight spots, a dry or rusty chain, hooked sprocket teeth.",
+   "service": "Clean, oil and adjust it often. Replace chain and sprockets together.",
+   "kb": [
+    "motorcycle-checks"
+   ],
+   "schedule": [
+    "chain_clean",
+    "chain_check"
+   ]
+  },
+  {
+   "id": "frame",
+   "name": "Frame",
+   "system": "chassis",
+   "internal": false,
+   "summary": "The backbone that holds everything in line.",
+   "watch": "Cracks near welds, damage after a fall.",
+   "service": "Touch up chips before they rust."
+  },
+  {
+   "id": "steering_head",
+   "name": "Steering head bearings",
+   "system": "chassis",
+   "internal": false,
+   "summary": "Let the fork turn in the frame.",
+   "watch": "A notch at straight ahead, a clunk when braking.",
+   "service": "Checked and adjusted at services.",
+   "schedule": [
+    "steering_check"
+   ]
+  },
+  {
+   "id": "fork",
+   "name": "Front fork",
+   "system": "chassis",
+   "internal": false,
+   "summary": "Springs and dampers for the front wheel.",
+   "watch": "Oil on the shiny tubes: leaking oil can reach the brake.",
+   "service": "Wipe the tubes clean. Oil and seals are replaced on schedule.",
+   "schedule": [
+    "fork_oil"
+   ]
+  },
+  {
+   "id": "swingarm",
+   "name": "Swingarm",
+   "system": "chassis",
+   "internal": false,
+   "summary": "Carries the rear wheel and lets it move.",
+   "watch": "Side play at the wheel.",
+   "service": "Bearings are greased at larger services.",
+   "schedule": [
+    "steering_check"
+   ]
+  },
+  {
+   "id": "shock",
+   "name": "Rear shock",
+   "system": "chassis",
+   "internal": false,
+   "summary": "Spring and damper for the rear wheel.",
+   "watch": "Oil on the damper, bouncing.",
+   "service": "Set the preload for your weight if it can be set."
+  },
+  {
+   "id": "stand",
+   "name": "Stands",
+   "system": "chassis",
+   "internal": false,
+   "summary": "Side stand, and a centre stand on some bikes.",
+   "learn": "A switch stops the engine if you ride off with the side stand down.",
+   "watch": "A weak spring, a worn pivot.",
+   "service": "Clean and grease the pivot."
+  },
+  {
+   "id": "wheel_front",
+   "name": "Front wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Steers and does most of the braking.",
+   "watch": "Cuts, cracks, low tread, loose spokes.",
+   "service": "Pressure cold, every week.",
+   "kb": [
+    "motorcycle-checks"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "wheel_rear",
+   "name": "Rear wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Drives the bike.",
+   "watch": "A flat centre strip, cuts, loose spokes.",
+   "service": "Pressure cold, every week. Rear tyres wear faster.",
+   "kb": [
+    "motorcycle-checks"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "brake_front",
+   "name": "Front brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Does most of the stopping.",
+   "watch": "Thin pads, a pulsing or spongy lever.",
+   "service": "Look at the pads from the front of the caliper.",
+   "schedule": [
+    "front_pads"
+   ]
+  },
+  {
+   "id": "brake_rear",
+   "name": "Rear brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Steadies the bike and helps it stop. A disc, or a drum on simpler bikes.",
+   "watch": "Thin pads or shoes, a pedal that sinks.",
+   "service": "A drum has a wear mark on its lever.",
+   "schedule": [
+    "rear_pads"
+   ]
+  },
+  {
+   "id": "brake_hydraulics",
+   "name": "Brake levers, hoses & fluid",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Turns your hand and foot into pressure at the pads.",
+   "watch": "A lever that comes back to the bar, dark fluid. Do not ride.",
+   "service": "Replace the fluid on time.",
+   "schedule": [
+    "brake_fluid"
+   ]
+  },
+  {
+   "id": "battery",
+   "name": "12-volt battery",
+   "system": "electrical",
+   "internal": true,
+   "summary": "Starts the bike and feeds the lights.",
+   "watch": "Slow starting, a bike that stood for weeks.",
+   "service": "Use a small maintainer charger over winter.",
+   "schedule": [
+    "battery_check"
+   ]
+  },
+  {
+   "id": "headlight",
+   "name": "Headlight",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Lets you see and be seen.",
+   "watch": "A dim or badly aimed beam.",
+   "service": "Check the aim with your usual load."
+  },
+  {
+   "id": "taillight",
+   "name": "Tail & brake light",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Shows you to traffic behind.",
+   "watch": "A brake lamp that only works with one of the two brakes.",
+   "service": "Test it with the lever and with the pedal."
+  },
+  {
+   "id": "indicators",
+   "name": "Indicators",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Show where you are going.",
+   "watch": "Fast blinking: a lamp has failed.",
+   "service": "None."
+  },
+  {
+   "id": "seat",
+   "name": "Seat",
+   "system": "body",
+   "internal": false,
+   "summary": "For rider and passenger.",
+   "watch": "A split cover that lets water in, a loose lock.",
+   "service": "None."
+  },
+  {
+   "id": "fender_front",
+   "name": "Front mudguard",
+   "system": "body",
+   "internal": false,
+   "summary": "Keeps water off the rider and engine.",
+   "watch": "Cracks at the mounts.",
+   "service": "None."
+  },
+  {
+   "id": "fender_rear",
+   "name": "Rear mudguard & plate",
+   "system": "body",
+   "internal": false,
+   "summary": "Holds the number plate and lamp.",
+   "watch": "Cracks from vibration.",
+   "service": "None."
+  },
+  {
+   "id": "bodywork",
+   "name": "Side panels & fairing",
+   "system": "body",
+   "internal": false,
+   "summary": "Cover the working parts and cut the wind.",
+   "watch": "Broken tabs, buzzing panels.",
+   "service": "None."
+  },
+  {
+   "id": "handlebar",
+   "name": "Handlebar & levers",
+   "system": "controls",
+   "internal": false,
+   "summary": "Steering, throttle, clutch and front brake.",
+   "watch": "Bent after a fall, a throttle that does not snap shut.",
+   "service": "Oil the lever pivots."
+  },
+  {
+   "id": "instruments",
+   "name": "Instruments",
+   "system": "controls",
+   "internal": false,
+   "summary": "Speed, warnings and fuel.",
+   "watch": "Condensation, a lamp that does not light at start-up.",
+   "service": "None.",
+   "kb": [
+    "warning-lights"
+   ]
+  },
+  {
+   "id": "footpegs",
+   "name": "Footpegs & pedals",
+   "system": "controls",
+   "internal": false,
+   "summary": "Gear and rear brake pedals.",
+   "watch": "Worn rubbers, a bent pedal after a fall.",
+   "service": "Oil the pivots."
+  },
+  {
+   "id": "mirrors",
+   "name": "Mirrors",
+   "system": "controls",
+   "internal": false,
+   "watch": "Loose stalks.",
+   "service": "None.",
+   "summary": "Show what is behind."
+  }
+ ]
+}

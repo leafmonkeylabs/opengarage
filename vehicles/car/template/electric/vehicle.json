@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "id": "car/template/electric",
+ "type": "car",
+ "version": "1.0.0",
+ "status": "template",
+ "name": "Battery electric",
+ "make": "Template",
+ "model": "Battery electric",
+ "body": {
+  "style": "hatch",
+  "doors": 5,
+  "seats": 5,
+  "grille": "closed"
+ },
+ "steering": [
+  "left",
+  "right"
+ ],
+ "fuel": "electric",
+ "battery": {},
+ "drivetrain": {
+  "drive": "awd",
+  "motors": [
+   "front",
+   "rear"
+  ],
+  "transmission": "Single-speed reduction gear"
+ },
+ "layout": {
+  "charge_port": "front-left",
+  "battery_12v": "engine-bay"
+ },
+ "dimensions": {
+  "length": 4500,
+  "width": 1800,
+  "height": 1470,
+  "wheelbase": 2670
+ },
+ "notes": "A starting point. The size is only an example.",
+ "contributors": [
+  {
+   "name": "OpenGarage contributors"
+  }
+ ],
+ "licence": "CC0-1.0",
+ "updated": "2026-12-25"
+}

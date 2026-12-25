@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "id": "car/template/diesel-fwd",
+ "type": "car",
+ "version": "1.0.0",
+ "status": "template",
+ "name": "Diesel, engine across the car",
+ "make": "Template",
+ "model": "Diesel, engine across the car",
+ "body": {
+  "style": "sedan",
+  "doors": 4,
+  "seats": 5,
+  "grille": "single"
+ },
+ "steering": [
+  "left",
+  "right"
+ ],
+ "fuel": "diesel",
+ "engine": {
+  "layout": "transverse",
+  "aspiration": "turbo",
+  "cylinders": 4
+ },
+ "drivetrain": {
+  "drive": "fwd"
+ },
+ "layout": {
+  "battery_12v": "engine-bay"
+ },
+ "dimensions": {
+  "length": 4500,
+  "width": 1800,
+  "height": 1470,
+  "wheelbase": 2670
+ },
+ "notes": "A starting point. The size is only an example.",
+ "contributors": [
+  {
+   "name": "OpenGarage contributors"
+  }
+ ],
+ "licence": "CC0-1.0",
+ "updated": "2026-12-25"
+}

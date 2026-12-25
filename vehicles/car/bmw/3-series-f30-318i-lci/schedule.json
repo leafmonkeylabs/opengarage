@@ -1,0 +1,139 @@
+{
+ "note": "Default intervals for the 2015–2018 BMW 318i (F30 LCI, B38). The car's own Condition Based Service (CBS) display is the authority for CBS items; the distance and month figures here are a conservative independent-workshop schedule so the dashboard can warn early. Set your own intervals on the Schedule page.",
+ "items": [
+  {
+   "id": "oil_service",
+   "name": "Engine oil and filter",
+   "part": "oil_system",
+   "interval_km": 15000,
+   "interval_months": 12,
+   "cbs": true,
+   "note": "CBS may allow longer; yearly changes are kinder to a small turbo engine used on short trips."
+  },
+  {
+   "id": "vehicle_check",
+   "name": "Vehicle check (general inspection)",
+   "interval_km": 30000,
+   "interval_months": 24,
+   "cbs": true,
+   "note": "BMW's standard inspection, normally with every second oil service."
+  },
+  {
+   "id": "brake_fluid",
+   "name": "Brake fluid change",
+   "part": "brake_hydraulics",
+   "interval_months": 24,
+   "cbs": true,
+   "note": "Time based: brake fluid absorbs moisture whether or not the car is driven."
+  },
+  {
+   "id": "cabin_filter",
+   "name": "Cabin microfilter",
+   "part": "cabin_filter",
+   "interval_km": 30000,
+   "interval_months": 24,
+   "cbs": true,
+   "note": "Sooner in dusty or smoky conditions."
+  },
+  {
+   "id": "air_filter",
+   "name": "Engine air filter",
+   "part": "intake",
+   "interval_km": 45000,
+   "interval_months": 36,
+   "cbs": true,
+   "note": "Sooner if driven on unsealed roads."
+  },
+  {
+   "id": "spark_plugs",
+   "name": "Spark plugs",
+   "part": "ignition",
+   "interval_km": 60000,
+   "interval_months": 72,
+   "cbs": true,
+   "note": "Direct-injection turbo engines are hard on plugs; worn plugs cause misfires under boost."
+  },
+  {
+   "id": "front_pads",
+   "name": "Front brake pads (and discs if worn)",
+   "part": "brake_fl",
+   "cbs": true,
+   "note": "Wear based: the pad sensor and CBS estimate remaining distance. Log each replacement."
+  },
+  {
+   "id": "rear_pads",
+   "name": "Rear brake pads (and discs if worn)",
+   "part": "brake_rr",
+   "cbs": true,
+   "note": "Wear based. Log each replacement."
+  },
+  {
+   "id": "trans_fluid",
+   "name": "Automatic transmission fluid and filter pan",
+   "part": "transmission",
+   "interval_km": 100000,
+   "interval_months": 96,
+   "note": "BMW calls it lifetime fill; ZF, who make the gearbox, recommend servicing it."
+  },
+  {
+   "id": "diff_oil",
+   "name": "Rear differential oil",
+   "part": "differential",
+   "interval_km": 100000,
+   "interval_months": 96,
+   "note": "Not on BMW's schedule; cheap insurance at high kilometres."
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant renewal",
+   "part": "cooling",
+   "interval_months": 60,
+   "note": "Not on BMW's schedule; corrosion inhibitors age."
+  },
+  {
+   "id": "drive_belt",
+   "name": "Auxiliary drive belt and tensioner check",
+   "part": "belt_drive",
+   "interval_km": 100000,
+   "interval_months": 96,
+   "note": "Inspect for cracks and noise; replace on condition."
+  },
+  {
+   "id": "wipers",
+   "name": "Wiper blades",
+   "part": "wipers",
+   "interval_months": 12,
+   "note": "Strong sun hardens the rubber quickly."
+  },
+  {
+   "id": "battery_check",
+   "name": "Battery test",
+   "part": "battery",
+   "interval_months": 12,
+   "note": "AGM batteries usually last 5–7 years. A new one must be registered to the car."
+  },
+  {
+   "id": "tyres_check",
+   "name": "Tyre tread, age and pressure check",
+   "part": "wheel_fl",
+   "interval_km": 10000,
+   "interval_months": 6,
+   "note": "Staggered sizes cannot be rotated front to rear, so rears usually wear first."
+  },
+  {
+   "id": "alignment",
+   "name": "Wheel alignment",
+   "part": "arms_fl",
+   "interval_km": 30000,
+   "interval_months": 24,
+   "note": "Also after new tyres, suspension work or a hard kerb strike."
+  },
+  {
+   "id": "ac_service",
+   "name": "Air-conditioning check",
+   "part": "ac_compressor",
+   "interval_months": 36,
+   "note": "Performance check and re-gas only if cooling has dropped."
+  }
+ ]
+}

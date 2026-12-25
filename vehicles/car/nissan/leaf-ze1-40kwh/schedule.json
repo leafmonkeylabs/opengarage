@@ -1,0 +1,94 @@
+{
+ "note": "Main items follow a Nissan New Zealand schedule for the 2019 ZE1. ⚠ verify against the booklet for your market. Items without a source say so.",
+ "items": [
+  {
+   "id": "vehicle_check",
+   "name": "General inspection",
+   "part": "underbody",
+   "interval_km": 20000,
+   "interval_months": 12,
+   "note": "From Nissan New Zealand, model year 2019, normal driving. ⚠ verify for your market."
+  },
+  {
+   "id": "hv_check",
+   "name": "Drive battery and high-voltage check",
+   "part": "traction_battery",
+   "interval_km": 20000,
+   "interval_months": 12,
+   "note": "Battery usage report and computer check. From Nissan New Zealand, model year 2019, normal driving. ⚠ verify for your market."
+  },
+  {
+   "id": "brake_fluid",
+   "name": "Brake fluid",
+   "part": "brake_hydraulics",
+   "interval_months": 24,
+   "note": "Every 20,000 km or 12 months in severe use. From Nissan New Zealand, model year 2019, normal driving. ⚠ verify for your market.",
+   "interval_km": 40000
+  },
+  {
+   "id": "cabin_filter",
+   "name": "Cabin filter",
+   "part": "cabin_filter",
+   "interval_km": 20000,
+   "interval_months": 12,
+   "note": "From Nissan New Zealand, model year 2019, normal driving. ⚠ verify for your market."
+  },
+  {
+   "id": "front_pads",
+   "name": "Front brake pads (and discs if worn)",
+   "part": "brake_fl",
+   "note": "By wear. Log each replacement."
+  },
+  {
+   "id": "rear_pads",
+   "name": "Rear brake pads or shoes",
+   "part": "brake_rl",
+   "note": "By wear. Log each replacement."
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant",
+   "part": "cooling",
+   "interval_months": 180,
+   "note": "The factory fill. Use Nissan blue long-life coolant. From Nissan New Zealand, model year 2019, normal driving. ⚠ verify for your market.",
+   "interval_km": 200000
+  },
+  {
+   "id": "wipers",
+   "name": "Wiper blades",
+   "part": "wipers",
+   "interval_months": 12,
+   "note": "General guidance, not from Nissan. ⚠ verify"
+  },
+  {
+   "id": "battery_check",
+   "name": "12-volt battery test",
+   "part": "battery",
+   "interval_months": 12,
+   "note": "General guidance, not from Nissan. ⚠ verify"
+  },
+  {
+   "id": "tyres_check",
+   "name": "Tyre tread, age and pressure",
+   "part": "wheel_fl",
+   "interval_km": 10000,
+   "interval_months": 6,
+   "note": "Rotate front to rear if the sizes are the same. General guidance, not from Nissan. ⚠ verify"
+  },
+  {
+   "id": "alignment",
+   "name": "Wheel alignment",
+   "part": "arms_fl",
+   "interval_km": 20000,
+   "interval_months": 12,
+   "note": "Checked at each service. From Nissan New Zealand, model year 2019, normal driving. ⚠ verify for your market."
+  },
+  {
+   "id": "ac_service",
+   "name": "Air-conditioning check",
+   "part": "hvac",
+   "interval_months": 36,
+   "note": "Only if cooling has dropped. General guidance, not from Nissan. ⚠ verify"
+  }
+ ]
+}

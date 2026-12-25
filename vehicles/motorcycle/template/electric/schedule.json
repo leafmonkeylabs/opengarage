@@ -1,0 +1,82 @@
+{
+ "note": "General guidance for this kind of vehicle, not figures from a maker. ⚠ verify every interval against the owner's handbook and set your own.",
+ "items": [
+  {
+   "id": "hv_check",
+   "name": "Drive battery and wiring check",
+   "part": "traction_battery",
+   "interval_km": 10000,
+   "interval_months": 12
+  },
+  {
+   "id": "general_check",
+   "name": "General inspection",
+   "part": "frame",
+   "interval_km": 10000,
+   "interval_months": 12,
+   "note": "Bolts, cables, bearings, lights."
+  },
+  {
+   "id": "chain_clean",
+   "name": "Clean and oil the chain",
+   "part": "final_drive",
+   "interval_km": 500,
+   "interval_months": 1,
+   "note": "Also after rain."
+  },
+  {
+   "id": "chain_check",
+   "name": "Final drive check and adjustment",
+   "part": "final_drive",
+   "interval_km": 1000,
+   "interval_months": 3
+  },
+  {
+   "id": "brake_fluid",
+   "name": "Brake fluid",
+   "part": "brake_hydraulics",
+   "interval_months": 24,
+   "note": "By age, not distance."
+  },
+  {
+   "id": "fork_oil",
+   "name": "Fork oil and seals",
+   "part": "fork",
+   "interval_km": 24000,
+   "interval_months": 36
+  },
+  {
+   "id": "steering_check",
+   "name": "Steering head and swingarm bearings",
+   "part": "steering_head",
+   "interval_km": 12000,
+   "interval_months": 24
+  },
+  {
+   "id": "front_pads",
+   "name": "Front brake pads",
+   "part": "brake_front",
+   "note": "By wear. Log each replacement."
+  },
+  {
+   "id": "rear_pads",
+   "name": "Rear brake pads or shoes",
+   "part": "brake_rear",
+   "note": "By wear. Log each replacement."
+  },
+  {
+   "id": "tyres_check",
+   "name": "Tyre tread, age and pressure",
+   "part": "wheel_front",
+   "interval_km": 1000,
+   "interval_months": 1
+  },
+  {
+   "id": "battery_check",
+   "name": "Battery test",
+   "part": "battery",
+   "interval_months": 12,
+   "note": "Before winter if the bike will stand."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "id": "motorcycle/template/electric",
+ "type": "motorcycle",
+ "version": "1.0.0",
+ "status": "template",
+ "name": "Electric motorcycle or scooter",
+ "make": "Template",
+ "model": "Electric motorcycle",
+ "body": {
+  "style": "naked",
+  "seats": 2
+ },
+ "fuel": "electric",
+ "battery": {},
+ "drivetrain": {
+  "final_drive": "belt"
+ },
+ "notes": "A starting point for electric motorcycles and scooters.",
+ "contributors": [
+  {
+   "name": "OpenGarage contributors"
+  }
+ ],
+ "licence": "CC0-1.0",
+ "updated": "2026-12-25"
+}

@@ -1,0 +1,1393 @@
+{
+ "systems": [
+  {
+   "id": "engine",
+   "name": "Engine & cooling"
+  },
+  {
+   "id": "fuel",
+   "name": "Fuel & exhaust"
+  },
+  {
+   "id": "drivetrain",
+   "name": "Drivetrain"
+  },
+  {
+   "id": "suspension",
+   "name": "Suspension & steering"
+  },
+  {
+   "id": "brakes",
+   "name": "Brakes, wheels & tyres"
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical & lighting"
+  },
+  {
+   "id": "body",
+   "name": "Body & glass"
+  },
+  {
+   "id": "interior",
+   "name": "Interior & controls"
+  }
+ ],
+ "parts": [
+  {
+   "id": "engine",
+   "name": "Engine (B38 1.5 L three-cylinder)",
+   "system": "engine",
+   "internal": true,
+   "summary": "The B38B15: a 1.5-litre turbocharged three-cylinder petrol engine making 100 kW and 220 Nm, mounted lengthways and driving the rear wheels.",
+   "learn": "Three cylinders fire in turn while a balance shaft spinning opposite to the crankshaft cancels the rocking that an odd cylinder count creates. Fuel is injected straight into the cylinders, Valvetronic varies how far the intake valves open (so there is almost no throttle loss) and double VANOS shifts the timing of both camshafts. The timing chain sits at the back of the engine, against the gearbox. It shares most of its design with BMW's four-cylinder B48.",
+   "watch": "Rough idle or misfire, oil or coolant smells, a rattle on cold start, the yellow engine lamp, or a 'Drivetrain malfunction' message.",
+   "service": "Oil and filter at least yearly. There is no dipstick: check the level in the instrument cluster or iDrive.",
+   "kb": [
+    "engine-b38-explained",
+    "fluids-and-capacities",
+    "known-issues-and-recalls"
+   ],
+   "schedule": [
+    "oil_service"
+   ]
+  },
+  {
+   "id": "turbo",
+   "name": "Turbocharger",
+   "system": "engine",
+   "internal": true,
+   "summary": "An exhaust-driven compressor bolted to the exhaust manifold that pushes extra air into the engine, which is how 1.5 litres makes 220 Nm from low revs.",
+   "learn": "Exhaust gas spins a turbine; on the same shaft a compressor wheel pressurises intake air. A wastegate bleeds exhaust past the turbine to limit boost. The shaft runs on a film of engine oil at very high speed, so clean oil and a short gentle drive before switching off after hard use both extend its life.",
+   "watch": "Loss of power, a whistle or siren noise that rises with revs, blue smoke, oil in the intake pipes, or boost-pressure fault codes.",
+   "service": "No scheduled service. Its health follows oil quality and change interval.",
+   "kb": [
+    "engine-b38-explained",
+    "known-issues-and-recalls"
+   ]
+  },
+  {
+   "id": "intake",
+   "name": "Air box, ducting & intake manifold",
+   "system": "engine",
+   "internal": true,
+   "summary": "Draws outside air through the paper air filter to the turbocharger, and after the charge-air cooler shares the boosted air out to the three cylinders through the plastic intake manifold.",
+   "learn": "Air enters behind the grille through a snorkel into the air box, which sits across the front of the engine bay ahead of the engine, towards the car's right. It passes the paper filter, then goes back through a short duct to the turbo's compressor. After it has been compressed and cooled it comes back through the throttle into the intake manifold on the left side of the cylinder head. A blocked filter makes the turbo work harder for the same power.",
+   "watch": "Split or loose ducting (hissing, hesitation, lean-mixture codes) and a dirty filter.",
+   "service": "Replace the air filter element on schedule; sooner if you drive on dusty roads.",
+   "kb": [
+    "engine-b38-explained",
+    "diy-checks-and-basic-jobs",
+    "parts-and-torque-reference"
+   ],
+   "schedule": [
+    "air_filter"
+   ]
+  },
+  {
+   "id": "charge_cooler",
+   "name": "Charge-air cooler (intercooler) & pipes",
+   "system": "engine",
+   "internal": true,
+   "summary": "An air-to-air cooler mounted low at the front of the car that cools the air the turbo has just compressed before it reaches the engine.",
+   "learn": "Compressing air heats it, and hot air is thin air. Boost air leaves the turbo, runs forward through a charge pipe to the cooler behind the lower bumper intake, gives up its heat to the airflow, then returns through a second pipe to the throttle and intake manifold. Cooler air carries more oxygen and makes the engine less prone to knock. On the 318i the cooler is air-to-air; the six-cylinder cars use a water-cooled one inside the manifold instead.",
+   "watch": "Boost leaks (a hiss under load, loss of power, under-boost fault codes), a charge pipe that has popped off or split, oil mist at the pipe joints, fins blocked or bent by road debris.",
+   "service": "No scheduled service.",
+   "kb": [
+    "engine-b38-explained"
+   ]
+  },
+  {
+   "id": "cooling",
+   "name": "Radiator, condenser & fan pack",
+   "system": "engine",
+   "internal": true,
+   "summary": "The stack of heat exchangers behind the grille: A/C condenser, engine radiator and the electric fan that pulls air through them.",
+   "learn": "Coolant carries heat from the engine to the radiator, where airflow removes it. A heat-management module decides where coolant goes so the engine warms up quickly and then holds a steady temperature. The condenser in front does the same job for the air-conditioning refrigerant.",
+   "watch": "Coolant level warning, sweet smell, pink or white crusty residue, the fan running flat out, or the temperature warning. Stop if the red temperature warning appears.",
+   "service": "Check the coolant level cold. Keep the fins clear of leaves and insects. Renew coolant every few years.",
+   "kb": [
+    "engine-b38-explained",
+    "fluids-and-capacities",
+    "warning-lights-and-messages"
+   ],
+   "schedule": [
+    "coolant"
+   ]
+  },
+  {
+   "id": "coolant_tank",
+   "name": "Coolant expansion tank",
+   "system": "engine",
+   "internal": true,
+   "summary": "The translucent reservoir where coolant expands when hot, and where you check and top up the level. On this car it is on the car's left (passenger side), at the front of the engine bay beside the engine.",
+   "learn": "The cooling system is sealed and pressurised by the cap, which raises the boiling point. The tank gives the coolant room to expand. Never open the cap on a hot engine: it can release scalding coolant.",
+   "watch": "Level dropping between checks, cracks or staining on the tank, a perished cap seal.",
+   "service": "Check the level with the engine cold. Top up only with BMW-approved coolant mixed with distilled water.",
+   "kb": [
+    "diy-checks-and-basic-jobs",
+    "fluids-and-capacities"
+   ],
+   "schedule": [
+    "coolant"
+   ]
+  },
+  {
+   "id": "oil_system",
+   "name": "Oil filter housing & sump",
+   "system": "engine",
+   "internal": true,
+   "summary": "Stores, pumps, filters and cools the engine oil. The cartridge filter sits in a housing on top of the engine; the sump underneath holds the oil.",
+   "learn": "A variable (map-controlled) pump sends only as much oil pressure as the engine needs. Oil lubricates the bearings and turbo, cools the pistons and works the VANOS units. A sensor in the sump measures the level electronically, which is why there is no dipstick.",
+   "watch": "Oil seeping at the filter housing or sump gasket, oil on the undertray, a low-level message, or the red oil-pressure lamp (stop the engine immediately).",
+   "service": "Oil and filter change with a BMW Longlife-approved oil. Capacity and approved grades are in the knowledge base.",
+   "kb": [
+    "fluids-and-capacities",
+    "diy-checks-and-basic-jobs",
+    "parts-and-torque-reference"
+   ],
+   "schedule": [
+    "oil_service"
+   ]
+  },
+  {
+   "id": "ignition",
+   "name": "Ignition coils & spark plugs",
+   "system": "engine",
+   "internal": true,
+   "summary": "One coil sits on top of each spark plug; together they ignite the mixture in each of the three cylinders.",
+   "learn": "The engine computer fires each coil at exactly the right moment; the coil steps 12 volts up to tens of thousands so a spark can jump the plug gap inside a pressurised cylinder. Turbo engines need a strong spark, so worn plugs show up first under hard acceleration.",
+   "watch": "Stumbling under load, a shaking idle, a flashing engine lamp (stop driving hard: unburnt fuel damages the catalytic converter), misfire fault codes for one cylinder.",
+   "service": "Replace all three plugs on schedule. A coil that fails is replaced individually.",
+   "kb": [
+    "engine-b38-explained",
+    "diagnostics-and-fault-codes",
+    "parts-and-torque-reference"
+   ],
+   "schedule": [
+    "spark_plugs"
+   ]
+  },
+  {
+   "id": "fuel_hp",
+   "name": "High-pressure fuel pump & injectors",
+   "system": "engine",
+   "internal": true,
+   "summary": "A camshaft-driven pump raises fuel to very high pressure and a rail feeds the three injectors that spray directly into the cylinders.",
+   "learn": "Direct injection cools the charge and allows a higher compression ratio, which helps both power and economy. The trade-off is that fuel no longer washes the intake valves, so carbon can build up on them over many kilometres.",
+   "watch": "Long cranking, fuel smell, rough cold running, fuel-pressure or mixture fault codes.",
+   "service": "No scheduled service. Use 95 RON or better from busy stations.",
+   "kb": [
+    "engine-b38-explained",
+    "known-issues-and-recalls"
+   ]
+  },
+  {
+   "id": "belt_drive",
+   "name": "Auxiliary belt, alternator & tensioner",
+   "system": "engine",
+   "internal": true,
+   "summary": "A ribbed belt on the front of the engine drives the alternator and air-conditioning compressor.",
+   "learn": "The alternator charges the battery and powers the car's electrics. BMW's energy management makes it charge hardest when you lift off or brake, so that energy is not taken from fuel. A spring tensioner keeps the belt tight.",
+   "watch": "Chirping or squealing, visible cracks in the belt, a battery/charging warning.",
+   "service": "Inspect the belt and tensioner at higher kilometres; replace on condition.",
+   "kb": [
+    "electrical-and-electronics-explained",
+    "engine-b38-explained"
+   ],
+   "schedule": [
+    "drive_belt"
+   ]
+  },
+  {
+   "id": "ac_compressor",
+   "name": "Air-conditioning compressor",
+   "system": "engine",
+   "internal": true,
+   "summary": "Belt-driven pump that compresses the refrigerant so the cabin can be cooled.",
+   "learn": "The compressor pressurises refrigerant gas, the condenser at the front turns it to liquid and sheds heat, and the evaporator inside the dash absorbs heat from cabin air as the liquid boils off.",
+   "watch": "Weak cooling, noise when the A/C is on, oily residue at pipe joints (refrigerant carries oil).",
+   "service": "Have performance checked every few years. Re-gas only when cooling has dropped.",
+   "kb": [
+    "fluids-and-capacities",
+    "known-issues-and-recalls"
+   ],
+   "schedule": [
+    "ac_service"
+   ]
+  },
+  {
+   "id": "engine_mounts",
+   "name": "Engine mounts",
+   "system": "engine",
+   "internal": true,
+   "summary": "Rubber-and-fluid mounts that hold the engine to the front subframe and absorb its vibration.",
+   "learn": "A three-cylinder shakes more than a four or six, so the mounts do a lot of work. When they soften or leak, the vibration comes through the seat and steering wheel.",
+   "watch": "More vibration at idle (especially in Drive with the A/C on), a thump when pulling away or shifting, dark fluid on the mount.",
+   "service": "Replace on condition.",
+   "kb": [
+    "engine-b38-explained",
+    "known-issues-and-recalls"
+   ]
+  },
+  {
+   "id": "ecu",
+   "name": "Engine computer (DME)",
+   "system": "engine",
+   "internal": true,
+   "summary": "Digital Motor Electronics: the computer that runs fuelling, ignition, boost, valve timing and emissions control.",
+   "learn": "The DME reads dozens of sensors many times a second and stores a fault code when something is out of range. Those codes, read through the OBD port, are the starting point for almost any engine diagnosis.",
+   "watch": "Engine lamp, limp mode, stored fault codes.",
+   "service": "No service. Software updates are done by a dealer or specialist.",
+   "kb": [
+    "diagnostics-and-fault-codes",
+    "electrical-and-electronics-explained",
+    "glossary"
+   ]
+  },
+  {
+   "id": "fuel_tank",
+   "name": "Fuel tank & pump",
+   "system": "fuel",
+   "internal": true,
+   "summary": "A plastic saddle tank under the rear seat, with an electric pump inside that feeds the engine.",
+   "learn": "The tank straddles the propshaft and exhaust, so it has two lobes; a jet pump moves fuel from one side to the other. The in-tank pump supplies low-pressure fuel to the high-pressure pump on the engine. Running very low regularly makes the pump run hotter.",
+   "watch": "Fuel smell, a whining pump, hesitation when low on fuel, long cranking.",
+   "service": "No scheduled service. Capacity and fuel grade are in the knowledge base.",
+   "kb": [
+    "fluids-and-capacities",
+    "specs-dimensions-performance",
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "fuel_filler",
+   "name": "Fuel filler",
+   "system": "fuel",
+   "internal": false,
+   "summary": "The filler flap is on the right-hand rear quarter panel and locks with the central locking.",
+   "learn": "Press the rear edge of the flap to open it with the car unlocked. The label inside the flap states the minimum octane. Click the cap until it ratchets; a loose cap can trigger an evaporative-emissions fault.",
+   "watch": "A flap that will not open (there is an emergency release), a missing or cracked cap seal.",
+   "service": "None.",
+   "kb": [
+    "owner-quick-guide",
+    "fluids-and-capacities"
+   ]
+  },
+  {
+   "id": "evap",
+   "name": "Evaporative emissions canister",
+   "system": "fuel",
+   "internal": true,
+   "summary": "A charcoal canister that traps petrol vapour from the tank so it is burnt by the engine instead of escaping.",
+   "learn": "Vapour is stored in activated charcoal and purged into the intake through a valve when the engine is running. Topping the tank past the first click can flood the canister with liquid fuel.",
+   "watch": "Fuel smell, evaporative-system fault codes, difficulty filling.",
+   "service": "None scheduled.",
+   "kb": [
+    "diagnostics-and-fault-codes"
+   ]
+  },
+  {
+   "id": "exhaust_cat",
+   "name": "Catalytic converter & downpipe",
+   "system": "fuel",
+   "internal": true,
+   "summary": "Mounted right after the turbo so it heats up fast, the catalytic converter turns harmful exhaust gases into less harmful ones.",
+   "learn": "Oxygen sensors before and after the converter let the engine computer trim the mixture and check that the converter is working. Misfires send raw fuel into it and can overheat and destroy it.",
+   "watch": "Rattling from the converter, a rotten-egg smell, catalyst-efficiency fault codes, exhaust leaks ticking when cold.",
+   "service": "None scheduled.",
+   "kb": [
+    "engine-b38-explained",
+    "diagnostics-and-fault-codes"
+   ]
+  },
+  {
+   "id": "exhaust_mid",
+   "name": "Centre exhaust & resonator",
+   "system": "fuel",
+   "internal": true,
+   "summary": "The pipe and resonator that carry exhaust gas along the tunnel under the cabin.",
+   "learn": "Rubber hangers let the system move with the engine. Heat shields above it protect the floor and propshaft.",
+   "watch": "Blowing or droning noises, rattling heat shields, perished hangers.",
+   "service": "Inspect when the car is on a hoist.",
+   "kb": [
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "exhaust_rear",
+   "name": "Rear silencer & tailpipe",
+   "system": "fuel",
+   "internal": true,
+   "summary": "The large silencer behind the rear axle and the single tailpipe on the left.",
+   "learn": "The silencer cancels exhaust pulses; short trips leave acidic condensation inside it, which is why back boxes usually rust first.",
+   "watch": "Rust holes, louder exhaust note, soot marks at joints, water dripping is normal when cold.",
+   "service": "Inspect when the car is on a hoist.",
+   "kb": [
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "transmission",
+   "name": "Automatic transmission (ZF 8-speed)",
+   "system": "drivetrain",
+   "internal": true,
+   "summary": "An eight-speed torque-converter automatic made by ZF, bolted directly behind the engine.",
+   "learn": "A torque converter couples the engine to four planetary gear sets; five clutches and brakes pick the ratio. The converter locks up early, so it feels direct. The mechatronic unit (valve body plus computer) in the sump does the shifting and adapts to how you drive.",
+   "watch": "Harsh or flaring shifts, a thump into Drive or Reverse, shudder at light throttle, fluid on the sump pan, a transmission warning.",
+   "service": "BMW lists the fluid as lifetime; ZF recommends a fluid and filter-pan service. See the knowledge base before deciding.",
+   "kb": [
+    "drivetrain-explained",
+    "fluids-and-capacities",
+    "known-issues-and-recalls"
+   ],
+   "schedule": [
+    "trans_fluid"
+   ]
+  },
+  {
+   "id": "propshaft",
+   "name": "Propshaft",
+   "system": "drivetrain",
+   "internal": true,
+   "summary": "The two-piece shaft that carries drive from the gearbox down the tunnel to the rear differential.",
+   "learn": "A rubber flex disc at the gearbox end absorbs shock, and a centre bearing supports the join between the two halves.",
+   "watch": "Vibration under acceleration at a particular speed, a clunk taking up drive, cracks in the flex disc, a perished centre bearing.",
+   "service": "Inspect the flex disc and centre bearing when on a hoist.",
+   "kb": [
+    "drivetrain-explained",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "differential",
+   "name": "Rear differential",
+   "system": "drivetrain",
+   "internal": true,
+   "summary": "Turns the drive through 90 degrees, gears it down and lets the two rear wheels turn at different speeds in corners.",
+   "learn": "It is an open differential; the stability system brakes a spinning wheel to send drive to the other. It is bolted to the rear subframe through rubber mounts.",
+   "watch": "A whine that changes with throttle, a clunk on and off the power, oil misting at the seals.",
+   "service": "Oil change is not on BMW's schedule but worthwhile at high kilometres.",
+   "kb": [
+    "drivetrain-explained",
+    "fluids-and-capacities"
+   ],
+   "schedule": [
+    "diff_oil"
+   ]
+  },
+  {
+   "id": "halfshaft_l",
+   "name": "Left rear axle shaft",
+   "system": "drivetrain",
+   "internal": true,
+   "summary": "Carries drive from the differential to the left rear wheel.",
+   "learn": "Constant-velocity joints at each end let it follow suspension movement; rubber boots keep the grease in and grit out.",
+   "watch": "Split boots throwing grease, clicking or vibration under load.",
+   "service": "Inspect the boots when on a hoist.",
+   "kb": [
+    "drivetrain-explained",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "halfshaft_r",
+   "name": "Right rear axle shaft",
+   "system": "drivetrain",
+   "internal": true,
+   "summary": "Carries drive from the differential to the right rear wheel.",
+   "learn": "Constant-velocity joints at each end let it follow suspension movement; rubber boots keep the grease in and grit out.",
+   "watch": "Split boots throwing grease, clicking or vibration under load.",
+   "service": "Inspect the boots when on a hoist.",
+   "kb": [
+    "drivetrain-explained",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "strut_fl",
+   "name": "Front left spring strut",
+   "system": "suspension",
+   "internal": true,
+   "summary": "The front left damper and coil spring in one unit, which also forms the steering pivot.",
+   "learn": "The spring carries the car's weight and the damper controls how fast the spring moves. The top mount bolts to the strut tower and contains a bearing so the strut can turn with the steering. M Sport suspension uses firmer, slightly shorter springs and matched dampers.",
+   "watch": "Oil misting down the damper body, bouncing after bumps, knocking over small bumps (top mount), uneven tyre wear.",
+   "service": "Replace dampers in axle pairs. Wheel alignment afterwards.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "strut_fr",
+   "name": "Front right spring strut",
+   "system": "suspension",
+   "internal": true,
+   "summary": "The front right damper and coil spring in one unit, which also forms the steering pivot.",
+   "learn": "The spring carries the car's weight and the damper controls how fast the spring moves. The top mount bolts to the strut tower and contains a bearing so the strut can turn with the steering.",
+   "watch": "Oil misting down the damper body, bouncing after bumps, knocking over small bumps (top mount), uneven tyre wear.",
+   "service": "Replace dampers in axle pairs. Wheel alignment afterwards.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "arms_fl",
+   "name": "Front left control arms",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Two lower links (a wishbone and a tension strut) that locate the front left wheel.",
+   "learn": "BMW's double-joint front axle uses two separate lower arms instead of one, which gives a virtual pivot point and better steering feel. Each arm has a ball joint at the wheel end and a rubber or fluid-filled bush at the body end; the tension-strut bush is the usual first wear item.",
+   "watch": "Steering shimmer under braking, vague turn-in, a knock over bumps, cracked or leaking bushes, inner-edge tyre wear.",
+   "service": "Replace on condition, then align.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "known-issues-and-recalls",
+    "inspection-guide"
+   ],
+   "schedule": [
+    "alignment"
+   ]
+  },
+  {
+   "id": "arms_fr",
+   "name": "Front right control arms",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Two lower links (a wishbone and a tension strut) that locate the front right wheel.",
+   "learn": "Each arm has a ball joint at the wheel end and a rubber or fluid-filled bush at the body end; the tension-strut bush is the usual first wear item.",
+   "watch": "Steering shimmer under braking, vague turn-in, a knock over bumps, cracked or leaking bushes, inner-edge tyre wear.",
+   "service": "Replace on condition, then align.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "known-issues-and-recalls",
+    "inspection-guide"
+   ],
+   "schedule": [
+    "alignment"
+   ]
+  },
+  {
+   "id": "arb_front",
+   "name": "Front anti-roll bar",
+   "system": "suspension",
+   "internal": true,
+   "summary": "A torsion bar linking the two front struts to reduce body roll in corners.",
+   "learn": "When one side compresses more than the other, the bar twists and resists. Drop links connect its ends to the struts; rubber bushes hold it to the subframe.",
+   "watch": "A light rattle or knock over uneven surfaces (drop links), squeaks (bushes).",
+   "service": "Replace links and bushes on condition.",
+   "kb": [
+    "chassis-brakes-steering-explained"
+   ]
+  },
+  {
+   "id": "steering_rack",
+   "name": "Electric power steering rack",
+   "system": "suspension",
+   "internal": true,
+   "summary": "Turns steering-wheel rotation into sideways movement of the front wheels, with an electric motor providing the assistance.",
+   "learn": "There is no hydraulic pump or fluid: an electric motor on the rack adds assistance only when needed, which saves fuel. Tie rods with ball joints connect the rack to each wheel hub and set the toe alignment.",
+   "watch": "A steering warning, heavy or notchy steering, knocking from the rack, play at the tie-rod ends, torn rack boots.",
+   "service": "No fluid to change. Check boots and tie-rod ends at inspections.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "warning-lights-and-messages"
+   ]
+  },
+  {
+   "id": "subframe_front",
+   "name": "Front subframe",
+   "system": "suspension",
+   "internal": true,
+   "summary": "The cradle bolted under the front of the body that carries the engine mounts, steering rack and control arms.",
+   "learn": "It spreads suspension and engine loads into the body shell and keeps the suspension pick-up points precisely located.",
+   "watch": "Impact damage, corrosion, loose bolts after accident repair.",
+   "service": "Inspect on a hoist.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "damper_rl",
+   "name": "Rear left spring & damper",
+   "system": "suspension",
+   "internal": true,
+   "summary": "At the rear the coil spring and the damper are separate; these are the left pair.",
+   "learn": "The spring sits on a lower arm and the damper mounts beside it up into the body. The rear damper top mounts are a known rattle source as they age.",
+   "watch": "Oil misting on the damper, a knock from the rear over bumps (top mount), a sagging corner (broken spring).",
+   "service": "Replace in axle pairs.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "known-issues-and-recalls"
+   ]
+  },
+  {
+   "id": "damper_rr",
+   "name": "Rear right spring & damper",
+   "system": "suspension",
+   "internal": true,
+   "summary": "At the rear the coil spring and the damper are separate; these are the right pair.",
+   "learn": "The spring sits on a lower arm and the damper mounts beside it up into the body. The rear damper top mounts are a known rattle source as they age.",
+   "watch": "Oil misting on the damper, a knock from the rear over bumps (top mount), a sagging corner (broken spring).",
+   "service": "Replace in axle pairs.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "known-issues-and-recalls"
+   ]
+  },
+  {
+   "id": "arms_rl",
+   "name": "Rear left suspension links",
+   "system": "suspension",
+   "internal": true,
+   "summary": "The five links that locate the left rear wheel.",
+   "learn": "Five separate arms control the wheel precisely in every direction, which lets BMW tune ride and handling independently. Each has bushes or ball joints that wear with age.",
+   "watch": "Rear-end wander, clunks, uneven rear tyre wear.",
+   "service": "Replace worn links on condition, then align.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "inspection-guide"
+   ],
+   "schedule": [
+    "alignment"
+   ]
+  },
+  {
+   "id": "arms_rr",
+   "name": "Rear right suspension links",
+   "system": "suspension",
+   "internal": true,
+   "summary": "The five links that locate the right rear wheel.",
+   "learn": "Five separate arms control the wheel precisely in every direction. Each has bushes or ball joints that wear with age.",
+   "watch": "Rear-end wander, clunks, uneven rear tyre wear.",
+   "service": "Replace worn links on condition, then align.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "inspection-guide"
+   ],
+   "schedule": [
+    "alignment"
+   ]
+  },
+  {
+   "id": "arb_rear",
+   "name": "Rear anti-roll bar",
+   "system": "suspension",
+   "internal": true,
+   "summary": "A torsion bar linking the two sides of the rear suspension to reduce body roll.",
+   "learn": "Works like the front bar; the balance between front and rear bar stiffness helps set how the car handles at the limit.",
+   "watch": "Rattles over bumps from worn drop links or bushes.",
+   "service": "Replace links and bushes on condition.",
+   "kb": [
+    "chassis-brakes-steering-explained"
+   ]
+  },
+  {
+   "id": "subframe_rear",
+   "name": "Rear subframe",
+   "system": "suspension",
+   "internal": true,
+   "summary": "The steel carrier bolted to the body through large rubber bushes; it holds the differential and all the rear suspension links.",
+   "learn": "Its bushes isolate drivetrain noise from the cabin. When they soften, the whole rear axle can shift slightly under power.",
+   "watch": "A clunk from the rear when taking up drive, split subframe or differential bushes.",
+   "service": "Inspect bushes on a hoist.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "brake_fl",
+   "name": "Front left brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Vented disc, sliding caliper and pads at the front left wheel. This corner carries the front pad wear sensor.",
+   "learn": "Pressing the pedal pushes fluid to the caliper piston, which clamps the pads on the disc. The front brakes do most of the stopping. A small sensor embedded in the pad is ground through as the pad wears, which triggers the brake-pad warning.",
+   "watch": "Pad thickness near the wear limit, a lip on the disc edge, vibration under braking, squeal, pulling to one side, a brake-pad warning.",
+   "service": "Pads are wear items; discs are usually replaced with every second set of pads, or when under minimum thickness. Replace the wear sensor with the pads.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "wheels-tyres-brakes-specs",
+    "inspection-guide"
+   ],
+   "schedule": [
+    "front_pads"
+   ]
+  },
+  {
+   "id": "brake_fr",
+   "name": "Front right brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Vented disc, sliding caliper and pads at the front right wheel.",
+   "learn": "Pads and discs are always replaced as an axle pair so both sides brake equally.",
+   "watch": "Pad thickness near the wear limit, a lip on the disc edge, vibration under braking, squeal, pulling to one side.",
+   "service": "Replace with the front left as a pair.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "wheels-tyres-brakes-specs",
+    "inspection-guide"
+   ],
+   "schedule": [
+    "front_pads"
+   ]
+  },
+  {
+   "id": "brake_rl",
+   "name": "Rear left brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Disc, caliper and pads at the rear left wheel, with the handbrake shoes inside the centre of the disc.",
+   "learn": "The rear brakes do less work but the stability system uses them constantly to steady the car, so rear pads can wear faster than you expect.",
+   "watch": "Pad thickness, disc lip and corrosion on the disc face, squeal.",
+   "service": "Replace with the rear right as a pair.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "wheels-tyres-brakes-specs",
+    "inspection-guide"
+   ],
+   "schedule": [
+    "rear_pads"
+   ]
+  },
+  {
+   "id": "brake_rr",
+   "name": "Rear right brake",
+   "system": "brakes",
+   "internal": false,
+   "summary": "Disc, caliper and pads at the rear right wheel. This corner carries the rear pad wear sensor.",
+   "learn": "The stability system uses the rear brakes constantly to steady the car. The handbrake works on small shoes inside the disc's centre drum.",
+   "watch": "Pad thickness, disc lip and corrosion on the disc face, squeal, a brake-pad warning.",
+   "service": "Replace with the rear left as a pair, with a new wear sensor.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "wheels-tyres-brakes-specs",
+    "inspection-guide"
+   ],
+   "schedule": [
+    "rear_pads"
+   ]
+  },
+  {
+   "id": "wheel_fl",
+   "name": "Front left wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "18-inch M light-alloy wheel with a run-flat tyre. Fronts are narrower than rears on the M Sport's staggered set-up.",
+   "learn": "Run-flat tyres have reinforced sidewalls that hold the car up with no air, so there is no spare wheel. A tyre-pressure monitor warns of pressure loss. The tyre placard on the driver's door pillar gives the correct cold pressures.",
+   "watch": "Tread near the wear bars, inner-edge wear (alignment), sidewall bulges or cracks, kerb damage to the rim, tyre age over about six years, a pressure warning.",
+   "service": "Check pressures monthly when cold and reset the monitor after adjusting. Front and rear sizes differ, so they cannot be swapped front to rear.",
+   "kb": [
+    "wheels-tyres-brakes-specs",
+    "diy-checks-and-basic-jobs",
+    "owner-quick-guide"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "wheel_fr",
+   "name": "Front right wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "18-inch M light-alloy wheel with a run-flat tyre.",
+   "learn": "Run-flat tyres have reinforced sidewalls that hold the car up with no air, so there is no spare wheel.",
+   "watch": "Tread near the wear bars, inner-edge wear, sidewall bulges or cracks, kerb damage, tyre age, a pressure warning.",
+   "service": "Check pressures monthly when cold.",
+   "kb": [
+    "wheels-tyres-brakes-specs",
+    "diy-checks-and-basic-jobs"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "wheel_rl",
+   "name": "Rear left wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "18-inch M light-alloy wheel with the wider rear run-flat tyre.",
+   "learn": "The rear tyres put the engine's power down, so on a rear-wheel-drive car they normally wear faster than the fronts.",
+   "watch": "Tread near the wear bars (centre wear suggests over-inflation), sidewall damage, tyre age, a pressure warning.",
+   "service": "Check pressures monthly when cold. Replace rears as a pair.",
+   "kb": [
+    "wheels-tyres-brakes-specs",
+    "diy-checks-and-basic-jobs"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "wheel_rr",
+   "name": "Rear right wheel & tyre",
+   "system": "brakes",
+   "internal": false,
+   "summary": "18-inch M light-alloy wheel with the wider rear run-flat tyre.",
+   "learn": "The rear tyres put the engine's power down, so on a rear-wheel-drive car they normally wear faster than the fronts.",
+   "watch": "Tread near the wear bars, sidewall damage, tyre age, a pressure warning.",
+   "service": "Check pressures monthly when cold. Replace rears as a pair.",
+   "kb": [
+    "wheels-tyres-brakes-specs",
+    "diy-checks-and-basic-jobs"
+   ],
+   "schedule": [
+    "tyres_check"
+   ]
+  },
+  {
+   "id": "handbrake",
+   "name": "Handbrake",
+   "system": "brakes",
+   "internal": true,
+   "summary": "A manual lever on the centre console that applies small drum brakes inside the rear discs through cables.",
+   "learn": "Because it uses its own shoes rather than the main pads, it can lose bite if rarely used firmly. Cables stretch slowly with age.",
+   "watch": "Lever travel getting longer, the car creeping on a slope, a binding rear wheel after parking in the wet.",
+   "service": "Adjust on condition.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "brake_hydraulics",
+   "name": "Brake booster, master cylinder & fluid",
+   "system": "brakes",
+   "internal": true,
+   "summary": "The pedal pushes the master cylinder through a vacuum booster; the reservoir on top holds the brake fluid.",
+   "learn": "Brake fluid transmits pedal force to the calipers. It absorbs moisture over time, which lowers its boiling point and corrodes the system from inside, so it is changed on time rather than distance. The level drops slowly as pads wear; a sudden drop means a leak.",
+   "watch": "A spongy or sinking pedal, a red brake warning, fluid below MIN, dark fluid.",
+   "service": "Change the fluid every two years.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "fluids-and-capacities"
+   ],
+   "schedule": [
+    "brake_fluid"
+   ]
+  },
+  {
+   "id": "abs_unit",
+   "name": "ABS / DSC unit",
+   "system": "brakes",
+   "internal": true,
+   "summary": "The hydraulic block and computer that provide anti-lock braking, traction control and stability control.",
+   "learn": "It can brake any single wheel faster than a driver could, using wheel-speed, steering-angle and yaw sensors to work out whether the car is going where the driver is pointing it. DTC mode allows a little more slip for snow or spirited driving.",
+   "watch": "ABS or DSC warning lamps, usually from a wheel-speed sensor rather than the unit itself.",
+   "service": "No service beyond brake fluid changes.",
+   "kb": [
+    "chassis-brakes-steering-explained",
+    "warning-lights-and-messages"
+   ]
+  },
+  {
+   "id": "battery",
+   "name": "Battery (in the boot)",
+   "system": "electrical",
+   "internal": true,
+   "summary": "A 12-volt AGM battery in the boot on the right-hand side, behind the trim.",
+   "learn": "AGM batteries tolerate the repeated restarts of Auto Start-Stop. A sensor on the negative terminal (IBS) reports the battery's state to the car, which adjusts charging to its age. After fitting a new battery the car must be told (battery registration), otherwise it charges the new one as if it were the old one.",
+   "watch": "Slow cranking, Auto Start-Stop no longer working, 'Increased battery discharge' messages, a battery older than about six years.",
+   "service": "Test yearly. If the car sits unused, connect a maintainer to the under-bonnet terminals.",
+   "kb": [
+    "electrical-and-electronics-explained",
+    "diy-checks-and-basic-jobs",
+    "parts-and-torque-reference"
+   ],
+   "schedule": [
+    "battery_check"
+   ]
+  },
+  {
+   "id": "jump_terminals",
+   "name": "Jump-start terminals",
+   "system": "electrical",
+   "internal": true,
+   "summary": "Positive and earth points under the bonnet, so the car can be jump-started or charged without reaching the battery in the boot.",
+   "learn": "The positive post sits under a red cap marked + at the back of the engine bay on the car's right (driver's side), near the bulkhead, beside the blue washer cap (seen on right-hand-drive 318i cars; check on yours). A marked earth stud or nut on the body nearby is the negative point. Always connect and disconnect in the order given in the owner's guide.",
+   "watch": "Corrosion on the posts.",
+   "service": "None.",
+   "kb": [
+    "owner-quick-guide",
+    "diy-checks-and-basic-jobs"
+   ]
+  },
+  {
+   "id": "fusebox_front",
+   "name": "Front fuse box",
+   "system": "electrical",
+   "internal": true,
+   "summary": "The interior fuse carrier behind the glovebox area on the passenger side.",
+   "learn": "A folded card clipped near the fuses shows which fuse protects which circuit for your exact car. A blown fuse is a symptom: if a replacement blows again, the circuit has a fault.",
+   "watch": "A dead accessory or socket. Water in the passenger footwell.",
+   "service": "None.",
+   "kb": [
+    "electrical-and-electronics-explained"
+   ]
+  },
+  {
+   "id": "fusebox_rear",
+   "name": "Rear fuse box & power distribution",
+   "system": "electrical",
+   "internal": true,
+   "summary": "The fuse carrier and main power distribution in the boot on the right, near the battery.",
+   "learn": "High-current feeds leave the battery here. The rear electronic module (REM) nearby controls much of the rear lighting and boot functions.",
+   "watch": "Dampness in the boot well, corrosion on connectors.",
+   "service": "Keep the boot well dry.",
+   "kb": [
+    "electrical-and-electronics-explained"
+   ]
+  },
+  {
+   "id": "obd_port",
+   "name": "OBD-II diagnostic port",
+   "system": "electrical",
+   "internal": true,
+   "summary": "The 16-pin socket in the driver's footwell, in the right-hand side trim, where a scan tool plugs in to read fault codes and live data.",
+   "learn": "A generic reader shows emissions-related codes; BMW-aware apps and workshop tools read every control unit in the car.",
+   "watch": "Nothing to wear. Do not leave cheap adapters plugged in permanently: they can drain the battery.",
+   "service": "None.",
+   "kb": [
+    "diagnostics-and-fault-codes",
+    "electrical-and-electronics-explained"
+   ]
+  },
+  {
+   "id": "headlight_l",
+   "name": "Left headlight",
+   "system": "electrical",
+   "internal": false,
+   "summary": "The left headlight unit with low beam, high beam, daytime running light and indicator.",
+   "learn": "The LCI brought LED lighting; LED units are sealed and are replaced or repaired as modules rather than by changing a bulb.",
+   "watch": "Condensation that does not clear, yellowed or stone-chipped lenses, a failed DRL ring, a lamp fault message.",
+   "service": "Keep the lens clean; protect it from UV with a sealant.",
+   "kb": [
+    "electrical-and-electronics-explained",
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "headlight_r",
+   "name": "Right headlight",
+   "system": "electrical",
+   "internal": false,
+   "summary": "The right headlight unit with low beam, high beam, daytime running light and indicator.",
+   "learn": "LED units are sealed and are replaced or repaired as modules rather than by changing a bulb.",
+   "watch": "Condensation that does not clear, yellowed or stone-chipped lenses, a failed DRL ring, a lamp fault message.",
+   "service": "Keep the lens clean; protect it from UV with a sealant.",
+   "kb": [
+    "electrical-and-electronics-explained",
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "foglight_l",
+   "name": "Left front fog light",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Low-mounted lamp in the left of the front bumper.",
+   "learn": "Sits low so the beam cuts under fog. Being low, it collects stone chips.",
+   "watch": "Cracked lens, water inside, not working.",
+   "service": "None.",
+   "kb": [
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "foglight_r",
+   "name": "Right front fog light",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Low-mounted lamp in the right of the front bumper.",
+   "learn": "Sits low so the beam cuts under fog. Being low, it collects stone chips.",
+   "watch": "Cracked lens, water inside, not working.",
+   "service": "None.",
+   "kb": [
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "taillight_l",
+   "name": "Left tail light",
+   "system": "electrical",
+   "internal": false,
+   "summary": "The left rear lamp cluster: tail, brake, indicator and reversing lights.",
+   "learn": "The cluster is split between the body and the boot lid. On the LCI everything is LED except the reversing light, which is still a bulb (H21W). The car monitors lamp circuits and reports a failure on the dash.",
+   "watch": "Dim or dead segments, moisture inside, lamp fault messages, heat marks at the connector.",
+   "service": "None.",
+   "kb": [
+    "electrical-and-electronics-explained",
+    "known-issues-and-recalls"
+   ]
+  },
+  {
+   "id": "taillight_r",
+   "name": "Right tail light",
+   "system": "electrical",
+   "internal": false,
+   "summary": "The right rear lamp cluster: tail, brake, indicator and reversing lights.",
+   "learn": "The cluster is split between the body and the boot lid. On the LCI everything is LED except the reversing light, which is still a bulb (H21W). The car monitors lamp circuits and reports a failure on the dash.",
+   "watch": "Dim or dead segments, moisture inside, lamp fault messages, heat marks at the connector.",
+   "service": "None.",
+   "kb": [
+    "electrical-and-electronics-explained",
+    "known-issues-and-recalls"
+   ]
+  },
+  {
+   "id": "parking_sensors",
+   "name": "Parking sensors & camera",
+   "system": "electrical",
+   "internal": false,
+   "summary": "Ultrasonic sensors in the bumpers and the reversing camera above the number plate.",
+   "learn": "Each sensor sends an ultrasonic pulse and times the echo. One failed sensor usually disables the whole system with a warning.",
+   "watch": "A constant tone or 'PDC failure' message, a sensor pushed into the bumper, a foggy or flickering camera image.",
+   "service": "Keep them clean.",
+   "kb": [
+    "owner-quick-guide",
+    "electrical-and-electronics-explained"
+   ]
+  },
+  {
+   "id": "bonnet",
+   "name": "Bonnet",
+   "system": "body",
+   "internal": false,
+   "summary": "The engine cover panel, hinged at the windscreen end.",
+   "learn": "Pull the release lever in the driver's footwell twice: the first pull releases the main catch and the second releases the safety catch. Gas struts hold it open.",
+   "watch": "Stone chips on the leading edge, uneven panel gaps (a sign of past repair), weak gas struts.",
+   "service": "Lubricate the catches occasionally.",
+   "kb": [
+    "owner-quick-guide",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "boot",
+   "name": "Boot lid",
+   "system": "body",
+   "internal": false,
+   "summary": "The luggage compartment lid, carrying the inner tail lights, number plate lights and reversing camera.",
+   "learn": "Opens from the key, the button above the number plate or the button in the driver's door. The wiring loom flexes every time it opens, which can fatigue wires in older cars.",
+   "watch": "Water in the boot well, a lid that will not latch or open, intermittent camera or plate lights (loom).",
+   "service": "Keep the seal and drain channels clean.",
+   "kb": [
+    "owner-quick-guide",
+    "known-issues-and-recalls"
+   ]
+  },
+  {
+   "id": "door_fl",
+   "name": "Front left door",
+   "system": "body",
+   "internal": false,
+   "summary": "The front left door, with its window, lock, speaker and mirror.",
+   "learn": "Each door has an electric lock actuator and a window regulator behind the inner trim; a vapour barrier keeps water that runs down the glass out of the cabin.",
+   "watch": "A lock that does not follow the central locking, a slow or noisy window, wind noise, a damp carpet edge.",
+   "service": "Clean and lubricate seals; keep the drain holes at the bottom of the door clear.",
+   "kb": [
+    "known-issues-and-recalls",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "door_fr",
+   "name": "Front right door",
+   "system": "body",
+   "internal": false,
+   "summary": "The front right door, with its window, lock, speaker and mirror.",
+   "learn": "The driver's door lock and window are the most used on the car and so the first to wear. The door also holds the mechanical key slot under the handle cap.",
+   "watch": "A lock that does not follow the central locking, a slow or noisy window, wind noise, a damp carpet edge.",
+   "service": "Clean and lubricate seals; keep the drain holes at the bottom of the door clear.",
+   "kb": [
+    "known-issues-and-recalls",
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "door_rl",
+   "name": "Rear left door",
+   "system": "body",
+   "internal": false,
+   "summary": "The rear left passenger door with its window, lock and child lock.",
+   "learn": "The child-safety lock is a small switch on the door's edge.",
+   "watch": "Lock or window faults, kerb-side parking dents and scratches.",
+   "service": "Clean and lubricate seals.",
+   "kb": [
+    "known-issues-and-recalls",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "door_rr",
+   "name": "Rear right door",
+   "system": "body",
+   "internal": false,
+   "summary": "The rear right passenger door with its window, lock and child lock.",
+   "learn": "The child-safety lock is a small switch on the door's edge.",
+   "watch": "Lock or window faults, dents and scratches.",
+   "service": "Clean and lubricate seals.",
+   "kb": [
+    "known-issues-and-recalls",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "fender_l",
+   "name": "Left front guard",
+   "system": "body",
+   "internal": false,
+   "summary": "The bolt-on panel over the left front wheel.",
+   "learn": "Front guards bolt on, so they are easy to replace after a knock. Mismatched paint shade or uneven gaps to the bonnet and door suggest a previous repair.",
+   "watch": "Stone chips, parking scrapes, paint mismatch, a loose arch liner.",
+   "service": "None.",
+   "kb": [
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "fender_r",
+   "name": "Right front guard",
+   "system": "body",
+   "internal": false,
+   "summary": "The bolt-on panel over the right front wheel.",
+   "learn": "Front guards bolt on, so they are easy to replace after a knock. Mismatched paint shade or uneven gaps suggest a previous repair.",
+   "watch": "Stone chips, parking scrapes, paint mismatch, a loose arch liner.",
+   "service": "None.",
+   "kb": [
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "quarter_l",
+   "name": "Left rear quarter panel",
+   "system": "body",
+   "internal": false,
+   "summary": "The welded body panel around the left rear wheel, running up into the roof pillar.",
+   "learn": "Unlike the front guards this panel is part of the body structure, so damage here is a bigger repair.",
+   "watch": "Dents, filler or paint texture changes, rust starting at the arch lip.",
+   "service": "None.",
+   "kb": [
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "quarter_r",
+   "name": "Right rear quarter panel",
+   "system": "body",
+   "internal": false,
+   "summary": "The welded body panel around the right rear wheel; it carries the fuel filler flap.",
+   "learn": "Unlike the front guards this panel is part of the body structure, so damage here is a bigger repair.",
+   "watch": "Dents, filler or paint texture changes, rust starting at the arch lip.",
+   "service": "None.",
+   "kb": [
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "roof",
+   "name": "Roof",
+   "system": "body",
+   "internal": false,
+   "summary": "The roof panel, with the shark-fin aerial at the rear and a glass sunroof if fitted.",
+   "learn": "If the car has a sunroof, four drain tubes carry water from its tray down the pillars. Blocked drains are the usual cause of a wet headlining or footwell.",
+   "watch": "Hail dents, clear-coat fading, sunroof rattles or wind noise, damp headlining.",
+   "service": "Clean sunroof drains and lubricate the rails yearly if fitted.",
+   "kb": [
+    "known-issues-and-recalls",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "windscreen",
+   "name": "Windscreen",
+   "system": "body",
+   "internal": false,
+   "summary": "The laminated front screen; it carries the rain and light sensor and the camera housing behind the mirror.",
+   "learn": "The screen is bonded in and is part of the body's stiffness. A replacement must suit the car's sensors, and camera-based driver aids need recalibrating afterwards.",
+   "watch": "Chips (repairable when small), cracks spreading from the edge, wiper haze, delamination at the edges.",
+   "service": "Repair chips early.",
+   "kb": [
+    "inspection-guide",
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "rear_window",
+   "name": "Rear window",
+   "system": "body",
+   "internal": false,
+   "summary": "The heated rear screen, which also contains radio aerial elements.",
+   "learn": "The fine lines are the demister element and aerial; scraping or harsh cleaners can break them.",
+   "watch": "Demister lines not clearing, poor radio reception.",
+   "service": "Clean gently along the lines.",
+   "kb": [
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "bumper_front",
+   "name": "Front bumper (M aerodynamic)",
+   "system": "body",
+   "internal": false,
+   "summary": "The M Sport front bumper cover with its larger air intakes, in front of the crash bar and radiators.",
+   "learn": "The plastic cover is cosmetic; the aluminium crash beam and foam absorber behind it do the work. The M bumper sits lower than the standard one, so the lip is easier to scrape on kerbs and driveways.",
+   "watch": "Scrapes under the lip, cracked grilles, misaligned gaps to the guards, loose undertray.",
+   "service": "None.",
+   "kb": [
+    "vehicle-identity",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "bumper_rear",
+   "name": "Rear bumper (M aerodynamic)",
+   "system": "body",
+   "internal": false,
+   "summary": "The M Sport rear bumper cover with its diffuser insert and parking sensors.",
+   "learn": "As at the front, the cover hides a crash beam. Parking sensors clip in from behind.",
+   "watch": "Parking scuffs, cracked paint from light impacts, a sagging corner (broken clips).",
+   "service": "None.",
+   "kb": [
+    "vehicle-identity",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "grille",
+   "name": "Kidney grille",
+   "system": "body",
+   "internal": false,
+   "summary": "BMW's twin grille, feeding air to the radiator pack.",
+   "learn": "Behind the grille some cars have active air flaps that close when cooling is not needed, to reduce drag and help the engine warm up.",
+   "watch": "Broken slats, a fault message relating to the air flap system.",
+   "service": "None.",
+   "kb": [
+    "engine-b38-explained"
+   ]
+  },
+  {
+   "id": "mirror_l",
+   "name": "Left door mirror",
+   "system": "body",
+   "internal": false,
+   "summary": "The passenger-side mirror: heated, electrically adjusted, with an indicator repeater.",
+   "learn": "The mirror glass clips onto a motorised carrier. Folding motors are fitted only if the car has the folding-mirror option.",
+   "watch": "Cracked glass, a mirror that will not adjust, a loose cap.",
+   "service": "None.",
+   "kb": [
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "mirror_r",
+   "name": "Right door mirror",
+   "system": "body",
+   "internal": false,
+   "summary": "The driver-side mirror: heated, electrically adjusted, with an indicator repeater.",
+   "learn": "The mirror glass clips onto a motorised carrier.",
+   "watch": "Cracked glass, a mirror that will not adjust, a loose cap.",
+   "service": "None.",
+   "kb": [
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "wipers",
+   "name": "Wipers",
+   "system": "body",
+   "internal": false,
+   "summary": "Two flat-blade wipers with a rain sensor behind the mirror.",
+   "learn": "The arms park under the bonnet edge, so they must be put into the service position before lifting them. The knowledge base explains how.",
+   "watch": "Streaks, judder, split rubber, noise.",
+   "service": "Replace the blades about once a year.",
+   "kb": [
+    "diy-checks-and-basic-jobs",
+    "parts-and-torque-reference"
+   ],
+   "schedule": [
+    "wipers"
+   ]
+  },
+  {
+   "id": "washer_tank",
+   "name": "Washer fluid reservoir",
+   "system": "body",
+   "internal": true,
+   "summary": "The screen-wash tank, hidden low behind the front bumper on the car's right, with its blue filler cap at the back of the engine bay on the right, next to the red jump-start cap.",
+   "learn": "A pump at the bottom of the tank feeds the windscreen jets. A level sensor triggers the low-washer message.",
+   "watch": "Level dropping quickly (cracked tank or split hose), weak or blocked jets.",
+   "service": "Top up with screen wash, not plain water.",
+   "kb": [
+    "diy-checks-and-basic-jobs",
+    "fluids-and-capacities"
+   ]
+  },
+  {
+   "id": "underbody",
+   "name": "Underbody, sills & undertrays",
+   "system": "body",
+   "internal": false,
+   "summary": "The floor, sills and the plastic undertrays that smooth airflow and shield the engine.",
+   "learn": "The jacking points are four reinforced pads on the sills. Undertrays catch oil leaks, so a wet undertray is often the first sign of one.",
+   "watch": "Missing fasteners or a dragging undertray, crushed sills from bad jacking, oil-soaked trays, corrosion.",
+   "service": "Inspect on a hoist at every service.",
+   "kb": [
+    "inspection-guide"
+   ],
+   "schedule": [
+    "vehicle_check"
+   ]
+  },
+  {
+   "id": "cluster",
+   "name": "Instrument cluster",
+   "system": "interior",
+   "internal": true,
+   "summary": "The dials and display in front of the driver: speed, revs, fuel, temperature, warnings and service information.",
+   "learn": "The display between the dials shows Check Control messages and the Condition Based Service items with remaining distance or date. Service items can be read and reset from here.",
+   "watch": "Warning lamps that stay on after start-up, pixel faults.",
+   "service": "None.",
+   "kb": [
+    "warning-lights-and-messages",
+    "service-schedule",
+    "diy-checks-and-basic-jobs"
+   ]
+  },
+  {
+   "id": "infotainment",
+   "name": "iDrive screen & controller",
+   "system": "interior",
+   "internal": true,
+   "summary": "The centre display and the rotary controller on the console that run navigation, media, phone and vehicle settings.",
+   "learn": "Vehicle status pages here show the oil level measurement, tyre pressure monitor, service requirements and Check Control messages.",
+   "watch": "Rebooting, a frozen screen, Bluetooth dropouts, a worn controller.",
+   "service": "Software updates through a dealer or specialist.",
+   "kb": [
+    "owner-quick-guide",
+    "diy-checks-and-basic-jobs"
+   ]
+  },
+  {
+   "id": "steering_wheel",
+   "name": "Steering wheel",
+   "system": "interior",
+   "internal": true,
+   "summary": "The M leather steering wheel with cruise, audio and phone buttons and the driver's airbag.",
+   "learn": "A clock spring behind the wheel keeps the airbag and buttons connected while the wheel turns.",
+   "watch": "Buttons not responding, an airbag lamp, leather wear, the wheel off-centre when driving straight (alignment).",
+   "service": "Clean the leather with a pH-neutral cleaner.",
+   "kb": [
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "gear_selector",
+   "name": "Gear selector",
+   "system": "interior",
+   "internal": true,
+   "summary": "The electronic shift lever: it sends signals to the gearbox rather than moving a cable.",
+   "learn": "Tap forward for Reverse and back for Drive, press the top button for Park. Move the lever sideways into the M/S gate for Sport and manual shifting. Park engages automatically when the engine is switched off.",
+   "watch": "A selector fault message, a sticky unlock button.",
+   "service": "None.",
+   "kb": [
+    "owner-quick-guide",
+    "drivetrain-explained"
+   ]
+  },
+  {
+   "id": "seat_driver",
+   "name": "Driver's seat",
+   "system": "interior",
+   "internal": true,
+   "summary": "The front right sport seat with its side airbag, belt and occupancy sensors.",
+   "learn": "Sport seats have adjustable side bolsters and thigh support. The outer bolster of the driver's seat takes the most wear from getting in and out.",
+   "watch": "Bolster wear or cracking, a rocking seat base, an airbag lamp after moving the seat (connector under the seat).",
+   "service": "Clean and condition the upholstery.",
+   "kb": [
+    "owner-quick-guide",
+    "inspection-guide"
+   ]
+  },
+  {
+   "id": "seat_passenger",
+   "name": "Front passenger seat",
+   "system": "interior",
+   "internal": true,
+   "summary": "The front left sport seat, with a mat sensor that tells the airbag system whether someone is sitting there.",
+   "learn": "The occupancy mat in the cushion decides whether the passenger airbag is armed.",
+   "watch": "A passenger airbag or restraint warning (the mat sensor is a known cause on many BMWs).",
+   "service": "Clean and condition the upholstery.",
+   "kb": [
+    "known-issues-and-recalls",
+    "warning-lights-and-messages"
+   ]
+  },
+  {
+   "id": "seat_rear",
+   "name": "Rear seat",
+   "system": "interior",
+   "internal": true,
+   "summary": "The rear bench, with ISOFIX child-seat anchor points on the two outer positions.",
+   "learn": "The fuel tank and its pump access sit beneath the cushion. Top-tether anchor points for child seats are behind the seat.",
+   "watch": "Belt buckles that do not latch cleanly, damp carpets.",
+   "service": "None.",
+   "kb": [
+    "owner-quick-guide"
+   ]
+  },
+  {
+   "id": "hvac",
+   "name": "Heating & air-conditioning unit",
+   "system": "interior",
+   "internal": true,
+   "summary": "The box behind the dashboard holding the blower fan, the evaporator that cools the air and the heater core that warms it.",
+   "learn": "Flaps driven by small motors blend hot and cold air and send it to the chosen vents. Condensation from the evaporator drains under the car, so a puddle of clear water after using the A/C is normal.",
+   "watch": "Weak airflow, a musty smell, a whistling or chirping blower, wet carpet (blocked evaporator drain), different temperatures left and right.",
+   "service": "Replace the cabin microfilter on schedule; run the A/C regularly, even in winter.",
+   "kb": [
+    "known-issues-and-recalls",
+    "diy-checks-and-basic-jobs"
+   ],
+   "schedule": [
+    "cabin_filter",
+    "ac_service"
+   ]
+  },
+  {
+   "id": "cabin_filter",
+   "name": "Cabin microfilter",
+   "system": "interior",
+   "internal": true,
+   "summary": "The filter that cleans air entering the cabin of dust, pollen and smoke.",
+   "learn": "All ventilation air passes through it, so a clogged filter cuts airflow and makes the blower work harder. Sources disagree on access for this car (from inside, under the glovebox on the passenger side, is the more likely); the DIY article covers both and how to change it.",
+   "watch": "Weak airflow, windows slow to demist, a stale smell.",
+   "service": "Replace on schedule; sooner after bushfire smoke or dusty trips.",
+   "kb": [
+    "diy-checks-and-basic-jobs",
+    "parts-and-torque-reference"
+   ],
+   "schedule": [
+    "cabin_filter"
+   ]
+  },
+  {
+   "id": "airbags",
+   "name": "Airbags & restraints",
+   "system": "interior",
+   "internal": true,
+   "summary": "Front, side and curtain airbags with belt pretensioners, controlled by the crash safety module.",
+   "learn": "Sensors around the car detect an impact and fire only the airbags that help in that kind of crash. The system tests itself at every start; the airbag lamp staying on means part of it is switched off.",
+   "watch": "An airbag or restraint warning lamp. Have it read with a scan tool rather than ignored.",
+   "service": "No service. Check for open safety recalls by VIN.",
+   "kb": [
+    "warning-lights-and-messages",
+    "known-issues-and-recalls"
+   ]
+  }
+ ]
+}
