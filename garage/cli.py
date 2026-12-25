@@ -824,6 +824,35 @@ def cmd_push(args):
         raise store.GarageError(str(exc)) from None
 
 
+def cmd_mcp(args):
+    from . import mcp, remote
+    mcp.serve_stdio(None if LOCAL else remote.settings())
+
+
+def cmd_connect(args):
+    from . import connect
+    if not args.app:
+        rows = [{"app": k, "name": v[0], "file": str(v[1]()) if v[1] else None} for k, v in connect.APPS.items()]
+        return out(args, rows, lambda: (
+            print("Which AI app do you want to connect?\n"), [print(f"  {CLI} connect {r['app']:<16}{r['name']}") for r in rows]))
+    name, file, then = connect.APPS[args.app]
+    if args.write:
+        done = connect.write(args.app)
+        return out(args, done, lambda: (print(f"Added to {done['file']}"),
+                                        print(f"  The old file is kept as {done['backup']}") if done["backup"] else None, print(done["then"])))
+    if args.app in ("claude-code", "codex"):
+        line = connect.command(args.app)
+        return out(args, {"app": name, "command": line}, lambda: (print(line), print("\n" + then)))
+    data = connect.config(args.app)
+
+    def human():
+        if file:
+            print(f"{name} keeps its settings in\n  {file()}\n\nTo add the garage there for you: {CLI} connect {args.app} --write\nOr add this by hand:\n")
+        print(json.dumps(data, indent=2, ensure_ascii=False))
+        print("\n" + then)
+    return out(args, {"app": name, "file": str(file()) if file else None, "config": data}, human)
+
+
 def cmd_open(args):
     import webbrowser
     from . import server
@@ -1063,6 +1092,11 @@ def build_parser():
     s.add_argument("--yes", action="store_true", help="replace what the hosted garage already has")
     s.set_defaults(fn=cmd_push)
     sub.add_parser("open", help="open the dashboard in the browser").set_defaults(fn=cmd_open)
+    s = sub.add_parser("connect", help="connect an AI app on this computer (Claude, Codex, Cursor, Gemini, VS Code …)")
+    s.add_argument("app", nargs="?", choices=("claude-desktop", "claude-code", "codex", "cursor", "gemini-cli", "vscode", "other"))
+    s.add_argument("--write", action="store_true", help="add it to the app's settings file for you; the old file is kept as a copy")
+    s.set_defaults(fn=cmd_connect)
+    sub.add_parser("mcp", help="talk to an AI app that starts this command itself (see connect)").set_defaults(fn=cmd_mcp)
     return p
 
 
@@ -1079,7 +1113,7 @@ def own_path(path) -> Path:
     return Path(path).expanduser()
 
 
-LOCAL_ONLY = {"serve", "open", "login", "logout", "remote", "auth", "push"}
+LOCAL_ONLY = {"serve", "open", "connect", "mcp", "login", "logout", "remote", "auth", "push"}
 _RUN_LOCK = __import__("threading").Lock()
 
 
@@ -1201,7 +1235,7 @@ def run_captured(argv, colour=False, via="cli", vehicle=None, as_json=False, lit
     return code, out.getvalue(), err.getvalue()
 
 
-ALWAYS_LOCAL = {"serve", "auth", "login", "logout", "remote", "push"}
+ALWAYS_LOCAL = {"serve", "connect", "mcp", "auth", "login", "logout", "remote", "push"}
 
 
 def main(argv=None):

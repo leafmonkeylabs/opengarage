@@ -5,6 +5,9 @@ import sys
 
 if sys.version_info < (3, 10):
     sys.exit("This needs Python 3.10 or newer (you have %d.%d)." % sys.version_info[:2])
+for stream in (sys.stdout, sys.stderr):          # Windows terminals and pipes may not be UTF-8
+    if hasattr(stream, "reconfigure"):
+        stream.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 from garage.cli import main  # noqa: E402
 
