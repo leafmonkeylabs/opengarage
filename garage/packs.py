@@ -138,7 +138,10 @@ def read_folder(folder: Path) -> dict:
             _check_size(rel, info.st_size)
             if len(files) >= LIMITS["files"]:
                 raise PackError(f"Too many files (the limit is {LIMITS['files']}).")
-            files[rel] = path.read_bytes()
+            data = path.read_bytes()
+            if path.suffix in (".md", ".json"):       # Windows editors change line endings and may add a byte-order mark
+                data = data.removeprefix(b"\xef\xbb\xbf").replace(b"\r\n", b"\n")
+            files[rel] = data
     return _tidy(files)
 
 
