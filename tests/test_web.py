@@ -183,7 +183,8 @@ class WebFiles(unittest.TestCase):
         for path in sorted((ROOT / "web").rglob("*.js")):
             if "vendor" not in path.parts:
                 with self.subTest(path.name):
-                    done = subprocess.run(["node", "--input-type=module", "--check"], input=path.read_text(), capture_output=True, text=True)
+                    done = subprocess.run(["node", "--input-type=module", "--check"], input=path.read_text(encoding="utf-8"),
+                                          capture_output=True, encoding="utf-8")
                     self.assertEqual(done.returncode, 0, done.stderr)
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
