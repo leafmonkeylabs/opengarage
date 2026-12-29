@@ -24,7 +24,13 @@ export function createView(container, options) {
     port: info.layout?.charge_port || '',
   };
   const y = height * 0.45;
+  const anchors = {};                          // points on the finished shape that modifications hang from; build.js fills them in
   const view = createViewer(container, options, {
+    grounded: /^(wheel|brake)_(front|rear)$/,
+    place: {
+      bike: true, style, width, height, length, nose: length / 2, tail: -length / 2, floor: spec.clearance, anchors,
+      wheels: [{ part: 'wheel_front', x: base / 2, z: 0, side: 1, front: true, ...front }, { part: 'wheel_rear', x: -base / 2, z: 0, side: 1, front: false, ...rear }],
+    },
     noun: scooter ? 'scooter' : 'motorcycle', parts: PARTS, spares: Object.keys(PARTS), xrayOnly: [], fading: /^(headlight|taillight|indicators|mirrors|instruments)$/,
     size: { length, width, height, middle: 0 },
     presets: {
@@ -35,7 +41,7 @@ export function createView(container, options) {
       right: { pos: [0.001, y + 0.1, 3.4], target: [0, y, 0] },
       top: { pos: [-0.01, 4.2, 0.001], target: [0, 0.4, 0] },
     },
-    context: { spec },
+    context: { spec, anchors },
     build: async (ctx) => build(ctx),
   });
   view.note = info.body?.shape_note || `A general ${scooter ? 'scooter' : 'motorcycle'} shape set to this size, not an exact model.`;

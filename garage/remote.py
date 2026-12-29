@@ -320,6 +320,9 @@ def run_remote(argv: list) -> int:
                 for d in docs:
                     print(f"  attached {d['id']} {d['name']}")
             return 0
+        if cmd == "mod":
+            from . import cli_mods
+            clean = cli_mods.inline_files(clean)
         if vid and not args.vehicle and cmd not in WHOLE_GARAGE:
             clean = ["--vehicle", vid, *clean]
         elif args.vehicle:

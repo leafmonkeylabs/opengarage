@@ -28,7 +28,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlparse
 
-from . import (auth, backend, brand, finance, fleet, kb, kinds, makepack, mcp, packops, packs, registry, store,
+from . import (auth, backend, brand, finance, fleet, kb, kinds, makepack, mcp, mods, packops, packs, registry, store,
                units)
 
 WEB = store.ROOT / "web"
@@ -89,6 +89,10 @@ def _create(db, collection, body):
         return finance.add_payment(db, body.get("loan"), body.get("amount"), body.get("date"),
                                    body.get("kind") or "instalment", body.get("method", ""),
                                    body.get("reference", ""), body.get("notes", ""))
+    if collection == "mods":
+        return mods.add_mod(db, body)
+    if collection == "builds":
+        return mods.add_build(db, body.get("name"), body.get("mods"), body.get("colours"), body.get("notes", ""))
     raise store.GarageError(f"Can't create in '{collection}'.")
 
 
@@ -102,7 +106,7 @@ _UPDATERS = {
     "fuel": store.update_fuel, "reminders": store.update_reminder,
     "documents": store.update_document,
     "loans": lambda db, i, body: finance.update_loan(db, i, {k: body[k] for k in _LOAN_FIELDS if k in body}),
-    "payments": finance.update_payment,
+    "payments": finance.update_payment, "mods": mods.update_mod, "builds": mods.update_build,
 }
 
 
@@ -401,7 +405,7 @@ class Handler(BaseHTTPRequestHandler):
                                "shape": kinds.kind(pack.type)["shape"] if pack else None,
                                "parts": store.parts_catalog(), "schedule": store.schedule_catalog(),
                                "schedule_note": pack.schedule.get("note", "") if pack else "",
-                               "tours": pack.tours if pack else []})
+                               "tours": pack.tours if pack else [], "modding": mods.catalog(store.load())})
         if path == "/api/setup":
             return self._json({"types": kinds.listing(), "countries": units.country_list(), "templates": packops.templates(),
                                "choices": {"fuel": packs.FUELS, "drive": packs.DRIVES, "engine_layout": packs.ENGINE_LAYOUTS,
@@ -817,6 +821,10 @@ class Handler(BaseHTTPRequestHandler):
             elif res == "schedule" and len(parts) == 3 and method == "DELETE":
                 store.reset_schedule_override(db, parts[2])
                 out = {"ok": True}
+            elif res == "fitted" and len(parts) == 3 and method in ("PUT", "PATCH"):
+                out = mods.set_fitted(db, parts[2], body.get("mod"), body.get("colour"))
+            elif res == "standard" and len(parts) == 2 and method in ("PUT", "PATCH"):
+                out = mods.set_standard(db, body)
             elif res in store.COLLECTIONS and len(parts) == 2 and method == "POST":
                 out = _create(db, res, body)
             elif res in store.COLLECTIONS and len(parts) == 3 and method in ("PATCH", "PUT"):

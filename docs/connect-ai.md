@@ -1,6 +1,6 @@
 # Connect your AI
 
-Once connected, you can say "log an oil change at 48,200", "what is due this month?" or "show me where the cabin filter is" in your AI app. It reads and updates your garage through MCP, a standard way for AI apps to use other programs.
+Once connected, you can say "log an oil change at 48,200", "what is due this month?", "show me where the cabin filter is" or "find darker wheels that fit and show them on my car" in your AI app. It reads and updates your garage through MCP, a standard way for AI apps to use other programs.
 
 There are two ways, depending on where your AI runs:
 
@@ -120,7 +120,7 @@ Run `login https://your-garage.example` once, then `connect` as in way A. The ap
 | opengarage isn't in the app | Quit the app completely, not only its window, and open it again. |
 | The app says it failed to start | Run `connect` again: it writes the full paths, which change if you move the folder or update Python. |
 | It asks which vehicle | You have several. Name the one you mean. |
-| The 3D view doesn't move | Start `serve` and keep that vehicle's **Garage** page open. |
+| The 3D view doesn't move | Start `serve` and keep that vehicle's **Garage** or **Mods** page open. |
 | A website can't connect | The address must start with `https://`, end with `/mcp`, and open from a phone that is not on your Wi-Fi. |
 
 Checked in December 2026. Only Claude Code and Codex were connected for real; the other steps follow each maker's own guide, linked above. AI apps change their menus often: if a step is out of date, please [tell us](https://github.com/leafmonkeylabs/opengarage/issues) or fix this page.

@@ -2,7 +2,8 @@
 import { h, $, fmt, api, toast, icon, fill, idle, closeModals } from './ui.js';
 import { U } from './units.js';
 import { S, openVehicle, closeVehicle, stay, loadGarage, reload, onData, route, link, go, openIssues, dueItems } from './state.js';
-import { buildGarage, dropGarage, renderGarage, showPart, startTour, onShow } from './garage.js';
+import { buildGarage, dropGarage, renderGarage, showPart, showMods, startTour, onShow } from './garage.js';
+import { takeShowroom } from './mods.js';
 import { issuesPage, historyPage, fuelPage, schedulePage, documentsPage, knowledgePage, resetPages } from './pages.js';
 import { vehiclePage } from './vehicle.js';
 import { setupPage, resetSetup } from './setup.js';
@@ -14,9 +15,10 @@ import { initPwa } from './pwa.js';
 
 const NAV = () => [
   ['garage', 'Garage', { car: 'car', motorcycle: 'bike' }[S.shape] || 'box'], ['issues', 'Issues', 'alert'], ['history', 'History', 'wrench'], U.electric ? ['fuel', 'Charging', 'bolt'] : ['fuel', 'Fuel', 'fuel'],
-  ['schedule', 'Schedule', 'calendar'], ['finance', 'Finance', 'money'], ['documents', 'Documents', 'file'], ['knowledge', 'Knowledge', 'book'], ['vehicle', 'Vehicle', 'id'],
+  ['schedule', 'Schedule', 'calendar'], ['mods', 'Mods', 'mods'], ['finance', 'Finance', 'money'], ['documents', 'Documents', 'file'], ['knowledge', 'Knowledge', 'book'], ['vehicle', 'Vehicle', 'id'],
 ];
 const PAGES = { issues: issuesPage, history: historyPage, fuel: fuelPage, schedule: schedulePage, documents: documentsPage, knowledge: knowledgePage, vehicle: vehiclePage, finance: financePage, setup: setupPage };
+const isPage = (view) => !!PAGES[view] || view === 'mods';      // Mods is drawn on the 3D view, so it has no page of its own
 let current = { view: null, arg: null };
 let built = null;                // the vehicle and pack the garage view was built for
 const ready = () => !!S.data?.pack && !S.data.pack.error;
@@ -79,7 +81,7 @@ function renderNotice(card) {
 let closeMenu = null;
 function openSwitcher(button) {
   if (closeMenu) return closeMenu();
-  const view = S.vid && PAGES[route().view] && route().view !== 'setup' ? route().view : 'garage';
+  const view = S.vid && isPage(route().view) && route().view !== 'setup' ? route().view : 'garage';
   const item = (href, ico, name, note, on) => h('a', { href, class: on ? 'on' : '', 'aria-current': on ? 'true' : null }, icon(ico),
     h('span', { class: 'row-main' }, h('strong', {}, name), note ? h('span', { class: 'muted' }, note) : null));
   const menu = h('nav', { class: 'switch-menu', 'aria-label': 'Vehicles' },
@@ -117,7 +119,7 @@ async function navigate() {
   let r = route();
   if (r.view === 'home' || r.view === 'go') {
     const only = S.garage.vehicles.length === 1 ? S.garage.vehicles[0].id : null;
-    const page = PAGES[r.arg] ? r.arg : 'garage';
+    const page = isPage(r.arg) ? r.arg : 'garage';
     if (only) history.replaceState(null, '', link(r.view === 'go' ? page : 'garage', null, only));
     else if (!everyone().length && !S.garage.removed.length) history.replaceState(null, '', '#/add');
     r = { ...route(), arg: r.view === 'go' && !only ? page : route().arg };
@@ -147,7 +149,7 @@ async function navigate() {
   }
   if (!r.vid && r.view !== 'add') loadGarage().then(() => { if (mine === trip && !S.vid) render(true); }).catch(() => {});
   render(false, r);
-  if (S.vid) maybePlayFocus(true);
+  if (S.vid && !pageFor(true)) maybePlayFocus(true);
 }
 
 function notFound(vid, err) {
@@ -174,8 +176,10 @@ function render(force = false, r = null) {
     const pack = `${S.vid}/${S.data.pack.id}@${S.data.pack.version}/${S.data.settings.steering}`;
     if (built !== pack) { buildGarage(garage); built = pack; }
     if (changed) onShow();
+    const mods = r.view === 'mods';
+    showMods(mods, r.arg);
     renderGarage();
-    showPart(r.arg);
+    if (!mods) showPart(r.arg);
   } else {
     garage.hidden = true;
     page.hidden = false;
@@ -192,6 +196,9 @@ function render(force = false, r = null) {
 }
 
 // ---------------------------------------------------------------- pointer from the CLI or an assistant
+
+/** A build someone asked to see here opens the Mods page. */
+const pageFor = (initial = false) => ready() && takeShowroom(initial);
 
 const AGE = 10;                   // minutes a pointer stays worth following
 const age = (f) => (Date.now() - Date.parse(f.time)) / 60000;
@@ -270,7 +277,7 @@ async function boot() {
   try {
     S.me = await fetch('/auth/me', { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
     if (S.me && S.me.login && !S.me.user) return location.replace('/login.html?next=' + encodeURIComponent(location.pathname + location.hash));
-    onData(() => { render(true); maybePlayFocus(); });
+    onData(() => { if (!pageFor()) { render(true); maybePlayFocus(); } });
     await loadGarage();
   } catch (err) {
     fill(document.body, h('div', { class: 'fatal' }, h('h1', {}, 'The garage could not start'), h('p', {}, err.message)));

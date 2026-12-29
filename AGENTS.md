@@ -37,12 +37,15 @@ OPENGARAGE_DATA=/tmp/try ./opengarage serve --port 3999
 | `garage/registry.py` | optional online index of packs |
 | `garage/fleet.py` | the list of vehicles, shared settings, archive and removal, overview |
 | `garage/store.py` | one vehicle's record, the owner's overrides, due dates |
+| `garage/mods.py`, `modslots.py` | modifications: checks on parts, looks and builds, and the guide for agents; the slots and sample shapes per type |
+| `garage/perf.py` | the estimate of what parts do |
 | `garage/finance.py`, `notify.py`, `kb.py` | loan, reminders, article search |
 | `garage/backend.py` | storage: files, or Upstash and Vercel Blob |
 | `garage/server.py`, `auth.py`, `mcp.py` | HTTP, sign-in and OAuth, MCP tools |
 | `garage/cli*.py`, `remote.py` | commands, and running them on a hosted garage |
 | `web/js/` | pages; `app.js` addresses and switching, `overview.js` all vehicles, `setup.js` adding one, `vehicle.js` its pack, units and publishing |
 | `web/js/view3d.js` | the viewer; `car3d/` and `moto3d/` build the shapes |
+| `web/js/mods.js`, `mods3d.js`, `perf.js` | the Mods page, its shapes on the 3D view, and the same estimate as `perf.py` |
 | `vehicles/<type>/<make>/<name>/` | packs; make `template` is for templates |
 | `scripts/build_index.py` | builds a registry from `vehicles/` |
 | `tests/` | `support.py` gives each test an empty garage |
@@ -67,4 +70,7 @@ With Upstash and Vercel Blob the names are the same, except that record numbers 
 - The owner's changes to intervals and part texts are overrides in their data. They must survive a pack update.
 - The MCP tools and the remote command line both run commands through `cli.run_captured()`.
 - If you change the import map in `web/index.html`, update the policy hash in `vercel.json`. A test compares them.
+- `garage/perf.py` and `web/js/perf.js` are the same sum. Change both together; a test compares them. A figure that can't be worked out is `None`, never a guess.
+- A part's `look` is untrusted data: `mods.check_look()` limits every key and number, and `mods3d.js` only draws from what it lets through. A new shape needs a line in both.
+- Sample parts (`try-…`) are plain shapes without brands, prices or performance figures. Keep them that way.
 - 3D: metres, X forward, Y up, Z to the vehicle's right, ground at Y = 0, origin midway between the axles. One reference car is stretched to the pack's size in `car3d/fit.js`.

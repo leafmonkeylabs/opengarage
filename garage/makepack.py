@@ -261,6 +261,7 @@ def create(library, fields: dict, existing=None) -> dict:
     info["tyres"] = _prune({**(old.get("tyres") or {}), **_prune({
         "front": _clean(fields.get("tyres_front"), 40),
         "rear": _clean(fields.get("tyres_rear") or (fields.get("tyres_front") if car else ""), 40)})})
+    info["performance"] = old.get("performance") if existing else None      # another model has other figures
     info["colours"] = old.get("colours") or [{"name": n, "hex": h} for n, h in DEFAULT_COLOURS]
     who = _clean(fields.get("contributor"), 80)
     info["contributors"] = list(old.get("contributors") or [])

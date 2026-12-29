@@ -3,6 +3,7 @@
 import { h, $, fmt, api, at, toast, chip, icon, LABELS, SEVERITY_STATUS, emptyState, fill } from './ui.js';
 import { S, reload, partName, go, showAt, openIssues, dueItems } from './state.js';
 import { U } from './units.js';
+import { renderMods, setModding, modding, modsReady, syncMods, pickSlot, dropMods } from './mods.js';
 import { issueForm, recordForm, fuelForm, meterForm, issueDetail, partTextForm, uploadFiles, guessCategory } from './forms.js';
 
 const G = {
@@ -20,6 +21,7 @@ const PRESETS = {
 
 export function buildGarage(root) {
   G.car?.dispose?.();
+  dropMods();
   Object.assign(G, { root, car: null, ready: false, carError: null, selected: null, filter: '', tour: null, pendingTour: null, paint: null, mode: 'exterior',
     hiddenSystems: new Set(), openGroups: new Set(), escape: G.escape });
   const flat = !S.shape;
@@ -43,6 +45,8 @@ export function buildGarage(root) {
       flat ? null : h('p', { class: 'stage-note', id: 'g-note' }),
       flat ? null : h('div', { class: 'stage-legend', 'aria-hidden': 'true' },
         ['critical', 'attention', 'advisory'].map((s) => h('span', {}, h('i', { class: `dot dot-${s}` }), LABELS.status[s]))),
+      h('div', { class: 'hud', id: 'g-hud', hidden: true }),
+      h('div', { class: 'dock', id: 'g-dock', hidden: true }),
       h('div', { class: 'tour', id: 'g-tour', hidden: true })),
     h('div', { class: 'g-right panel', id: 'g-detail' }));
   if (!flat) initModel();
@@ -57,6 +61,7 @@ export function buildGarage(root) {
 /** Let go of the 3D view, its memory and its listeners: another vehicle, or none, is on screen now. */
 export function dropGarage() {
   G.car?.dispose?.();
+  dropMods();
   Object.assign(G, { car: null, ready: false, selected: null, tour: null, pendingTour: null });
   if (G.root) fill(G.root);
   G.root = null;
@@ -75,9 +80,9 @@ async function initModel() {
       mode: 'exterior',
     });
     $('#g-note').textContent = G.car.note || '';
-    G.car.on('select', (id) => { if (G.tour) endTour(false); go('garage', id || undefined); });
+    G.car.on('select', (id) => { if (modding()) return pickSlot(id); if (G.tour) endTour(false); go('garage', id || undefined); });
     G.car.on('mode', (mode) => { G.mode = mode; syncMode(); });
-    G.car.on('ready', () => { G.ready = true; renderDetail(); });
+    G.car.on('ready', () => { G.ready = true; if (!modding()) renderDetail(); modsReady(G.car); });
     G.mode = G.car.getMode();
     syncMode();
     pushStates();
@@ -115,6 +120,8 @@ function pushStates() {
 export function renderGarage() {
   if (!G.root) return;
   pushStates();
+  syncMods(G.car);
+  if (modding()) return renderMods();
   renderTree();
   renderBoard();
   renderDetail();
@@ -306,6 +313,14 @@ function partDetail(id) {
 }
 
 // ---------------------------------------------------------------- selection & tours
+
+/** The Mods page shares this view: `on` turns it on, `slot` says what is being changed. */
+export function showMods(on, slot) {
+  if (on && !modding()) { if (G.tour) endTour(); G.selected = null; }
+  const was = modding();
+  setModding(on, slot);
+  if (was && !on) $('#g-detail').dataset.slot = '';
+}
 
 export function showPart(id) {
   const valid = id && S.partsById[id] ? id : null;
