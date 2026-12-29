@@ -196,6 +196,7 @@ export function createViewer(container, options, kit) {
   const hiddenSystems = new Set();
   const states = {};
   let plain = false;           // true while modifications are being tried: no status colours or pins
+  let warnings = true;         // the owner can switch the status colours and pins off
 
   function adopt(obj, partId, shell) {
     obj.traverse((m) => {
@@ -327,7 +328,7 @@ export function createViewer(container, options, kit) {
 
   function tintFor(rec, time) {
     if (rec.id === selected) return { colour: ACCENT, amount: 0.34 };
-    const status = plain ? null : states[rec.id];
+    const status = plain || !warnings ? null : states[rec.id];
     if (FLAGGED.has(status)) {
       const pulse = status === 'advisory' ? 0 : 0.5 + 0.5 * Math.sin(time * (status === 'critical' ? 5.2 : 3.6));
       const baseAmount = { advisory: 0.3, attention: 0.26, critical: 0.3 }[status];
@@ -424,10 +425,10 @@ export function createViewer(container, options, kit) {
 
   function syncPins() {
     for (const [id, pin] of pins) {
-      if (plain || !FLAGGED.has(states[id]) || !parts.has(id)) { pin.remove(); pins.delete(id); }
+      if (plain || !warnings || !FLAGGED.has(states[id]) || !parts.has(id)) { pin.remove(); pins.delete(id); }
     }
     for (const [id, status] of Object.entries(states)) {
-      if (plain || !FLAGGED.has(status) || !parts.has(id)) continue;
+      if (plain || !warnings || !FLAGGED.has(status) || !parts.has(id)) continue;
       let pin = pins.get(id);
       if (!pin) {
         pin = el('button', 'c3d-pin', layer);
@@ -746,6 +747,14 @@ export function createViewer(container, options, kit) {
     /** No status colours or pins: the vehicle as it would really look. */
     setPlain(on) {
       plain = !!on;
+      if (isReady) syncPins();
+      for (const rec of parts.values()) rec.key = '';
+      dirty = true;
+    },
+    /** Show or hide the status colours and pins. */
+    setWarnings(on) {
+      if (warnings === !!on) return;
+      warnings = !!on;
       if (isReady) syncPins();
       for (const rec of parts.values()) rec.key = '';
       dirty = true;

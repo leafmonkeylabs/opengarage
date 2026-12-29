@@ -2,7 +2,7 @@
 
 A private logbook and guide for the vehicles in your garage: cars, motorcycles, scooters, vans, pickups, boats or anything else you look after. You run it yourself, and your records stay with you.
 
-- **Garage**: a 3D view of your vehicle. Click a part to see what it is, how it works and what to watch for. Parts with open issues light up, and X-ray mode shows what is under the skin.
+- **Garage**: a 3D view of your vehicle. Click a part to see what it is, how it works and what to watch for. Parts with open issues light up (one button turns the colours off), and X-ray mode shows what is under the skin.
 - **Issues, history, fuel, schedule**: what is wrong, what was done, what it cost and what is due next, by distance, engine hours or date.
 - **Mods**: try wheels, colours, spoilers, luggage and other parts on the 3D view, save them as builds, and compare an estimate of what they do.
 - **Documents**: inspection reports, invoices and photos.
