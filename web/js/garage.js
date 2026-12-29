@@ -6,7 +6,11 @@ import { U } from './units.js';
 import { renderMods, setModding, modding, modsReady, syncMods, pickSlot, dropMods } from './mods.js';
 import { issueForm, recordForm, fuelForm, meterForm, issueDetail, partTextForm, uploadFiles, guessCategory } from './forms.js';
 
+// The status colours and dots on the 3D view can be switched off. Kept in this browser; the parts list and the issues always show theirs.
+const WARNINGS = 'show-warnings';
+
 const G = {
+  warnings: (() => { try { return localStorage.getItem(WARNINGS) !== 'off'; } catch { return true; } })(),
   root: null, car: null, carError: null, selected: null, filter: '',
   hiddenSystems: new Set(), tour: null, mode: 'exterior', openGroups: new Set(),
 };
@@ -43,13 +47,12 @@ export function buildGarage(root) {
           h('option', { value: '' }, 'Camera view…'), (PRESETS[S.shape] || []).map(([v, l]) => h('option', { value: v }, l))),
         h('select', { class: 'ghost-select', 'aria-label': 'Guided tours', id: 'g-tours', onchange: (e) => { startBuiltInTour(e.target.value); e.target.value = ''; } })),
       flat ? null : h('p', { class: 'stage-note', id: 'g-note' }),
-      flat ? null : h('div', { class: 'stage-legend', 'aria-hidden': 'true' },
-        ['critical', 'attention', 'advisory'].map((s) => h('span', {}, h('i', { class: `dot dot-${s}` }), LABELS.status[s]))),
+      flat ? null : h('button', { class: 'stage-legend', type: 'button', role: 'switch', id: 'g-warnings', 'aria-label': 'Warning colours on the 3D view', onclick: () => setWarnings(!G.warnings) }),
       h('div', { class: 'hud', id: 'g-hud', hidden: true }),
       h('div', { class: 'dock', id: 'g-dock', hidden: true }),
       h('div', { class: 'tour', id: 'g-tour', hidden: true })),
     h('div', { class: 'g-right panel', id: 'g-detail' }));
-  if (!flat) initModel();
+  if (!flat) { syncWarnings(); initModel(); }
   if (G.escape) return;
   G.escape = true;
   document.addEventListener('keydown', (e) => {
@@ -85,6 +88,7 @@ async function initModel() {
     G.car.on('ready', () => { G.ready = true; if (!modding()) renderDetail(); modsReady(G.car); });
     G.mode = G.car.getMode();
     syncMode();
+    G.car.setWarnings(G.warnings);
     pushStates();
     if (G.selected) G.car.select(G.selected, { fly: true });
     if (G.pendingTour) { const t = G.pendingTour; G.pendingTour = null; startTour(t.title, t.steps, t.pointed); }
@@ -104,6 +108,23 @@ function setMode(mode) {
   G.mode = mode;
   if (G.car) G.car.setMode(mode);
   syncMode();
+}
+
+function setWarnings(on) {
+  G.warnings = on;
+  try { localStorage.setItem(WARNINGS, on ? 'on' : 'off'); } catch { /* private window */ }
+  if (G.car) G.car.setWarnings(on);
+  syncWarnings();
+}
+
+function syncWarnings() {
+  const b = $('#g-warnings');
+  if (!b) return;                                                                        // no 3D view for this vehicle
+  b.setAttribute('aria-checked', String(G.warnings));
+  b.title = `${G.warnings ? 'Hide' : 'Show'} the warning colours on the 3D view`;
+  fill(b, icon(G.warnings ? 'eye' : 'eyeoff'), G.warnings
+    ? ['critical', 'attention', 'advisory'].map((s) => h('span', {}, h('i', { class: `dot dot-${s}` }), LABELS.status[s]))
+    : h('span', {}, 'Warning colours off'));
 }
 
 function pushStates() {
