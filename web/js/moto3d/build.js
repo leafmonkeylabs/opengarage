@@ -12,7 +12,7 @@ export const PARTS = {
 };
 
 export function build(ctx) {
-  const { THREE, materials, has, spec } = ctx;
+  const { THREE, materials, has, spec, anchors } = ctx;
   const { V, M, std, ebox, cyl, disc, revolve, tube, sphere, torus, group, hull2, add } = kit(THREE);
   const { style, scooter, base, seat, clearance: gc, electric } = spec;
   const Z = V(0, 0, 1), F = V(base / 2, spec.front.tyreRadius, 0), R = V(-base / 2, spec.rear.tyreRadius, 0);
@@ -74,6 +74,9 @@ export function build(ctx) {
   function rearOver() { return style === 'cruiser' ? 0.12 : 0.24; }
   const forkZ = spec.front.tyreWidth / 2 + 0.045, armZ = spec.rear.tyreWidth / 2 + 0.035;
 
+  // For mods3d.js: where a windscreen, crash guards and luggage go. The exhaust adds where its silencer starts and ends.
+  const muffler = (g, a, b, profile, seg) => { revolve(g, M.steelDark(), a, b, profile, seg).material.name = 'silencer'; };
+
   // ---------------------------------------------------------------- wheels and brakes
   const wire = style === 'off-road' || style === 'adventure';
   function wheel(c, t) {
@@ -90,7 +93,8 @@ export function build(ctx) {
         const a = (i / n) * Math.PI * 2 + 0.3;
         for (const s of [-1, 1]) {
           const b = a + (wire ? s * 0.22 : s * 0.13);
-          cyl(g, wire ? M.steelBright() : M.aluDark(), V(c.x + Math.cos(a) * 0.03, c.y + Math.sin(a) * 0.03, wire ? s * hw * 0.7 : 0), V(c.x + Math.cos(b) * (q - 0.018), c.y + Math.sin(b) * (q - 0.018), 0), wire ? 0.002 : 0.012, wire ? 0.002 : 0.009, wire ? 5 : 12);
+          const spoke = cyl(g, wire ? M.steelBright() : M.aluDark(), V(c.x + Math.cos(a) * 0.03, c.y + Math.sin(a) * 0.03, wire ? s * hw * 0.7 : 0), V(c.x + Math.cos(b) * (q - 0.018), c.y + Math.sin(b) * (q - 0.018), 0), wire ? 0.002 : 0.012, wire ? 0.002 : 0.009, wire ? 5 : 12);
+          if (wire) spoke.material.name = 'spoke';
         }
       }
     };
@@ -159,6 +163,7 @@ export function build(ctx) {
 
   // ---------------------------------------------------------------- headlight and instruments
   const noseC = scooter ? V(headTop.x + 0.10, barY - 0.02, 0) : onFork(forkLen - 0.09).add(V(0.12, 0, 0));
+  anchors.nose = noseC;
   mk('headlight', (g) => {
     const c = noseC, big = scooter ? 0.062 : style === 'off-road' ? 0.06 : 0.082;
     if (style === 'sport' || style === 'touring' || style === 'adventure') {
@@ -253,7 +258,7 @@ export function build(ctx) {
           m.position.z = s * 0.185; m.rotation.y = s * 0.03; g.add(m);
         }
       }
-      if (style === 'touring') for (const s of [-1, 1]) ebox(g, materials.paint, [R.x - 0.24, R.x + 0.20], [seat - 0.32, seat - 0.05], [s * 0.18, s * 0.36], 0.04);
+      if (style === 'touring') for (const s of [-1, 1]) ebox(g, materials.paint, [R.x - 0.24, R.x + 0.20], [seat - 0.32, seat - 0.05], [s * 0.18, s * 0.36], 0.04).name = 'pannier';
     }, shell);
   } else {
     const floor = gc + 0.095, sx = headLow.x, mid = pivot.x + 0.10;
@@ -282,6 +287,8 @@ export function build(ctx) {
   };
   const tilt = kind === 'single' ? -0.2 : -0.38, seatOf = V(cx + 0.09, cy + 0.085, 0);
   const tipOf = (p, a, h) => p.clone().add(V(-Math.sin(a) * h, Math.cos(a) * h, 0));
+  anchors.guards = { x0: headLow.x - 0.05, y0: gc + 0.04, y1: scooter ? gc + 0.36 : headLow.y - 0.12, half: scooter ? 0.20 : electric ? 0.12 : half };
+  anchors.luggage = { x: tailX + 0.10, y: seat + (scooter ? 0.02 : 0.05), side: scooter ? 0.19 : 0.17, wheel: R.y };
   if (!electric && !scooter) {
     mk('engine', (g) => {
       ebox(g, M.aluDark(), [cx - 0.21, cx + 0.20], [cy - 0.10, cy + 0.10], [-half, half], 0.045);
@@ -311,7 +318,7 @@ export function build(ctx) {
       for (const z of zs) tube(g, M.steel(), [port(z), port(z).add(V(0.06, -0.02, 0)), V(cx + 0.27, cy + 0.02, z * 0.9 + 0.01), V(cx + 0.21, gc + 0.045, z * 0.7 + 0.02), join], 0.0165, 10);
       const a = V(pivot.x - 0.03, low ? gc + 0.10 : gc + 0.13, 0.15), b = low ? V(R.x - 0.10, R.y - 0.02, 0.19) : ['sport', 'adventure', 'off-road'].includes(style) ? V(R.x - 0.02, R.y + 0.27, 0.19) : V(R.x + 0.03, R.y + 0.09, 0.20), m = a.clone().lerp(b, 0.38);
       tube(g, M.steel(), [join, V(cx - 0.12, gc + 0.04, 0.09), V(pivot.x + 0.02, gc + 0.07, 0.14), a, m], 0.022, 12);
-      const L = m.distanceTo(b); revolve(g, M.steelDark(), m, b, [[0, 0.022], [0.04, 0.046], [L - 0.05, 0.05], [L, 0.038], [L, 0.018]], 32); revolve(g, M.steelBright(), m, b, [[L - 0.004, 0.024], [L + 0.012, 0.024], [L + 0.012, 0.018]], 24);
+      const L = m.distanceTo(b); anchors.silencer = [m, b]; muffler(g, m, b, [[0, 0.022], [0.04, 0.046], [L - 0.05, 0.05], [L, 0.038], [L, 0.018]], 32); muffler(g, m, b, [[L - 0.004, 0.024], [L + 0.012, 0.024], [L + 0.012, 0.018]], 24);
     });
     mk('ecu', (g) => { ebox(g, M.aluDark(), [pivot.x - 0.20, pivot.x - 0.08], [seat - 0.098, seat - 0.075], [0.02, 0.10], 0.005); });
     mk('battery', (g) => { ebox(g, M.plastic(), [pivot.x - 0.17, pivot.x - 0.055], [seat - 0.20, seat - 0.105], [-0.075, 0.075], 0.006); for (const s of [-1, 1]) ebox(g, s > 0 ? M.red() : M.steelDark(), [pivot.x - 0.075, pivot.x - 0.057], [seat - 0.106, seat - 0.096], [s * 0.045, s * 0.068], 0.002); });
@@ -329,7 +336,7 @@ export function build(ctx) {
     mk('air_filter', (g) => { ebox(g, M.plastic(), [R.x - 0.02, R.x + 0.24], [R.y + 0.10, R.y + 0.21], [zc - 0.045, zc + 0.03], 0.025); });
     mk('charging', (g) => { disc(g, M.copper(), V(e.x - 0.01, e.y, 0.088), Z, 0.06, 0.02, 32); });
     if (!air) { mk('radiator', (g) => { ebox(g, M.aluDark(), [e.x - 0.08, e.x + 0.06], [e.y - 0.07, e.y + 0.07], [0.134, 0.156], 0.004); disc(g, M.plastic(), V(e.x - 0.01, e.y, 0.16), Z, 0.055, 0.008); }); mk('coolant_tank', (g) => ebox(g, M.tank(), [headLow.x - 0.13, headLow.x - 0.07], [gc + 0.18, gc + 0.30], [0.05, 0.12], 0.012)); }
-    mk('exhaust', (g) => { const a = V(e.x - 0.06, R.y - 0.05, 0.15), b = V(R.x - 0.19, R.y + 0.05, 0.17), L = a.distanceTo(b); tube(g, M.steel(), [V(e.x + 0.18, e.y - 0.06, 0.02), V(e.x + 0.16, e.y - 0.12, 0.06), V(e.x + 0.04, e.y - 0.12, 0.13), a], 0.014, 10); revolve(g, M.steelDark(), a, b, [[0, 0.018], [0.05, 0.048], [L - 0.03, 0.055], [L, 0.035], [L, 0.012]], 32); });
+    mk('exhaust', (g) => { const a = V(e.x - 0.06, R.y - 0.05, 0.15), b = V(R.x - 0.19, R.y + 0.05, 0.17), L = a.distanceTo(b); anchors.silencer = [a, b]; tube(g, M.steel(), [V(e.x + 0.18, e.y - 0.06, 0.02), V(e.x + 0.16, e.y - 0.12, 0.06), V(e.x + 0.04, e.y - 0.12, 0.13), a], 0.014, 10); muffler(g, a, b, [[0, 0.018], [0.05, 0.048], [L - 0.03, 0.055], [L, 0.035], [L, 0.012]], 32); });
     mk('ecu', (g) => ebox(g, M.aluDark(), [headLow.x - 0.06, headLow.x - 0.045], [gc + 0.34, gc + 0.42], [-0.05, 0.05], 0.004));
     mk('battery', (g) => { ebox(g, M.plastic(), [pivot.x + 0.13, pivot.x + 0.24], [gc + 0.030, gc + 0.068], [-0.075, 0.075], 0.006); ebox(g, M.red(), [pivot.x + 0.215, pivot.x + 0.235], [gc + 0.067, gc + 0.071], [0.045, 0.07], 0.002); });
   }

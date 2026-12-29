@@ -367,7 +367,7 @@ def parse_tyre(text):
 
 
 INFO_FIELDS = {"schema", "type", "meter", "id", "version", "status", "name", "make", "model", "generation", "years", "markets", "body",
-              "steering", "fuel", "engine", "battery", "drivetrain", "layout", "dimensions", "tyres", "colours",
+              "steering", "fuel", "engine", "battery", "drivetrain", "layout", "dimensions", "tyres", "performance", "colours",
               "model_file", "contributors", "licence", "sources", "verify", "notes", "based_on", "updated"}
 
 
@@ -506,6 +506,14 @@ def check_info(rep: Report, info: dict) -> None:
         value = _string(rep, f"{w} tyres", tyres, key, 40)
         if value and not parse_tyre(value):
             rep.error(f"{w} tyres", f"'{key}' is '{value}'; write it like 205/55 R16 or 110/70-17")
+
+    perf = _section(rep, w, info, "performance")
+    if perf:
+        wp = f"{w} performance"
+        _unknown(rep, wp, perf, {"weight_kg", "zero_to_100", "top_speed"})
+        _number(rep, wp, perf, "weight_kg", 10, 100000)
+        _number(rep, wp, perf, "zero_to_100", 1, 120)
+        _number(rep, wp, perf, "top_speed", 5, 600)
 
     for c in _list(rep, w, info, "colours", 30):
         if not isinstance(c, dict) or not HEX_RE.match(_text(c.get("hex"))) or not 0 < len(_text(c.get("name"))) <= 60:

@@ -13,7 +13,7 @@ import base64
 import json
 import mimetypes
 
-from . import brand, cli, fleet, kb, kinds, packops, packs, store
+from . import brand, cli, fleet, kb, kinds, mods, packops, packs, store
 
 PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
 SERVER_INFO = {"name": brand.SLUG, "title": brand.NAME, "version": brand.VERSION}
@@ -72,6 +72,11 @@ Commands read and print the owner's units.
   figures and the interest split are estimates: the lender's statement rules.
 - Insurance and registration expiry: run_command `renewal` (list) or `renewal set insurance|licence YYYY-MM-DD
   --provider … --ref …`; renewing is the same command with the new expiry.
+- Modifications: read mod_guide, find the real part on the web (name, part number, price and page as stated there, never
+  invented), then add_mod with a look so it can be drawn. save_build keeps a set; show_build_on_vehicle puts it on the open
+  dashboard. Say how sure the fit is, that the shape is approximate and that performance figures are estimates. Whether a
+  change is legal and insured is the owner's to check. A part really fitted: run_command `mod fit <id>`, and add_record with
+  type modification.
 - run_command runs any other command-line command, with the same arguments. Archived vehicles are read-only. Removing a
   vehicle is only possible for the owner, outside this connection.
 """
@@ -112,6 +117,26 @@ def _flags(args: dict, mapping: dict) -> list:
 SEV = {"type": "string", "enum": store.SEVERITIES}
 RTYPE = {"type": "string", "enum": store.RECORD_TYPES}
 DCAT = {"type": "string", "enum": store.DOC_CATEGORIES}
+COLOURS = {"type": "object", "additionalProperties": STR,
+           "description": "slot -> '#rrggbb' or '#rrggbb:finish', e.g. {\"paint\": \"#174a9c:metallic\"}"}
+MOD_TEXT = dict(brand=STR, part_number=STR, price=NUM, currency=STR, url=STR, supplier=STR,
+                fit={"type": "string", "enum": mods.FITS}, fit_note=STR, notes=STR)
+MOD_DATA = dict(specs={"type": "object"}, look={"type": "object", "description": "How to draw it. Read mod_guide first."},
+                perf={"type": "object", "description": "What it changes: power_kw, torque_nm, weight_kg, grip, brake, fade, traction, basis, note. Read mod_guide first."})
+
+
+def _mod_flags(a: dict) -> list:
+    return _flags(a, {k: "--" + k.replace("_", "-") for k in ("name", "slot", *MOD_TEXT)}) + [
+        f"--{k}={json.dumps(a[k])}" for k in MOD_DATA if a.get(k) is not None]
+
+
+def _colour_flags(a: dict) -> list:
+    return [f"--colour={slot}={value}" for slot, value in (a.get("colours") or {}).items()]
+
+
+def _chosen(a: dict) -> list:
+    return [_word(x) for x in ([a["id"]] if a.get("id") else a.get("mods") or [])]
+
 
 # name: (description, input schema, argv builder or None for custom, read-only?)
 TOOLS = {
@@ -147,6 +172,28 @@ TOOLS = {
              lambda a: ["tour", *[_word(f"{s['part']}:{s.get('note', '')}") for s in a["steps"]]]
              + _flags(a, {"title": "--title"}), False),
     "clear_pointer": ("Clear the callout or tour on the dashboard.", S(), lambda a: ["point", "--clear"], False),
+    "mod_guide": ("Read this before adding a part: this vehicle's slots, what a part's figures mean, how its 3D look is written "
+                  "and where things are on the vehicle.", S(), lambda a: ["mod", "guide"], True),
+    "list_mods": ("Parts to try on the vehicle: the owner's own, with price, page and how sure the fit is, and plain samples "
+                  "(try-…, colour-…) that are not products. own=true leaves the samples out.", S(slot=STR, own=BOOL),
+                  lambda a: ["mod", "list"] + _flags(a, {"slot": "--slot", "own": "--own"}), True),
+    "show_mod": ("One part in full, with its 3D look.", _req(S(id=STR), "id"), lambda a: ["mod", "show", _word(a["id"])], True),
+    "add_mod": ("Add a real part. Take name, part number, price and url from a page you have read; leave out what it does not say.",
+                _req(S(name=STR, slot=STR, **MOD_TEXT, **MOD_DATA), "name", "slot"),
+                lambda a: ["mod", "add", _word(a["name"])] + _mod_flags({**a, "name": None}), False),
+    "update_mod": ("Change one of the owner's parts (MOD-…).", _req(S(id=STR, name=STR, slot=STR, **MOD_TEXT, **MOD_DATA), "id"),
+                   lambda a: ["mod", "update", _word(a["id"])] + _mod_flags(a), False),
+    "list_builds": ("Saved builds (sets of parts) and what they cost.", S(), lambda a: ["build", "list"], True),
+    "save_build": ("Save a build: part ids, one per slot, and colour changes. With id it changes that build: mods are put in, "
+                   "clear empties slots, the rest stays.", S(id=STR, name=STR, mods=LIST, colours=COLOURS, clear=LIST, notes=STR),
+                   lambda a: (["build", "update", _word(a["id"])] + _flags(a, {"name": "--name", "clear": "--clear"}) if a.get("id")
+                              else ["build", "add", _word(a.get("name") or "")])
+                   + _flags(a, {"mods": "--mods", "notes": "--notes"}) + _colour_flags(a), False),
+    "build_stats": ("The estimate for a saved build (id), for loose parts (mods), or for the vehicle as it is, beside the standard "
+                    "vehicle, which is 100 on every scale.", S(id=STR, mods=LIST), lambda a: ["build", "stats", *_chosen(a)], True),
+    "show_build_on_vehicle": ("Show a build (id) or loose parts (mods) on the owner's open dashboard. Nothing is saved. slot turns the view to one area.",
+                              S(id=STR, mods=LIST, colours=COLOURS, slot=STR, note=STR),
+                              lambda a: ["build", "display", *_chosen(a)] + _flags(a, {"slot": "--slot", "note": "--note"}) + _colour_flags(a), False),
     "vehicle_pack": ("The data pack behind the vehicle: which one, its version, and how many changes the owner has made.", S(),
                      lambda a: ["pack", "status"], True),
     "search_packs": ("Find ready-made vehicle packs by type, make, model, year or engine.",
@@ -329,7 +376,7 @@ def _text(text: str, error: bool = False, structured=None) -> dict:
     return res
 
 
-HUMAN = ("garage_status", "read_knowledge", "part_info", "run_command", "finance_status", "finance_plan")
+HUMAN = ("garage_status", "read_knowledge", "part_info", "run_command", "finance_status", "finance_plan", "mod_guide")
 
 
 def call_tool(name: str, args: dict) -> dict:

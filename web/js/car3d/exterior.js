@@ -593,7 +593,7 @@ export function build(ctx) {
   if (hasTip) {
     const sd = LAYOUT.tailpipeSide, tip = group();
     const tube = mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.16, 28, 1, true), chrome());
-    tube.material.side = THREE.DoubleSide; tube.rotation.z = Math.PI / 2;
+    tube.material.side = THREE.DoubleSide; tube.material.name = 'tailpipe'; tube.rotation.z = Math.PI / 2;
     const inner = mesh(new THREE.CircleGeometry(0.039, 24), std(0x050505, { roughness: 1 }));
     inner.rotation.y = -Math.PI / 2; inner.position.x = 0.05;
     tube.scale.y = 0.85; tip.add(tube, inner); tip.position.set(-2.378, 0.345, sd * 0.43);

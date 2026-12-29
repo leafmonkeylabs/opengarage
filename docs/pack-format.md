@@ -110,6 +110,7 @@ What is required depends on the 3D shape. Cars, vans and pickups have the car sh
 | `layout.charge_port` | `front`, `front-left`, `front-right`, `rear-left`, `rear-right` | same |
 | `layout.battery_12v` | `engine-bay`, `boot`, `under-seat` | same |
 | `tyres.front`, `tyres.rear` | like `205/55 R16` | like `110/70-17` or `3.50-10` |
+| `performance` | `weight_kg` (empty), `zero_to_100` (seconds), `top_speed` (km/h), each optional; used by the Mods page | same |
 | `colours` | list of `name` and `hex` | same |
 
 `dimensions` are in millimetres. A car shape needs `length`, `width`, `height` and `wheelbase`. Also possible: `track_front`, `track_rear`, `ground_clearance`, `front_overhang`, `front_disc`, `rear_disc`, `seat_height`. Width is without mirrors.

@@ -11,6 +11,7 @@ export const S = {
   catalog: null,     // parts.json
   info: null,        // the pack's vehicle.json
   shape: null,       // which 3D builder fits: 'car', 'motorcycle' or null for a plain parts list
+  modding: null,     // what can be changed on it: slots, sample parts, finishes
   tours: [],
   scheduleNote: '',  // what the pack says about where its intervals come from
   schedule: [],      // service items of this vehicle
@@ -33,6 +34,7 @@ async function readCatalog(vid) {
     S.info = res.info;
     S.shape = res.shape;
     S.model = res.model;
+    S.modding = res.modding;
     S.tours = res.tours || [];
     S.catalog = res.parts;
     S.schedule = res.schedule;

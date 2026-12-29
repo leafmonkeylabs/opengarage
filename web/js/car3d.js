@@ -21,7 +21,14 @@ export function createView(container, options) {
   const at = (x, y, z) => [x * L, y * H, z * W];
   const wheels = fit.wheels;
 
+  const corner = (part, w, side, front) => ({ part, side, front, ...w });
   const view = createViewer(container, options, {
+    grounded: /^(wheel|brake)_(fl|fr|rl|rr)$/,
+    place: {
+      bike: false, style: info.body?.style || 'sedan', width: fit.width, height: fit.height, length: fit.length, nose: fit.nose, tail: fit.tail, floor: fit.floor,
+      pipeSide: layoutFor(info, options.steering).tailpipeSide,
+      wheels: [corner('wheel_fl', wheels.front, -1, true), corner('wheel_fr', wheels.front, 1, true), corner('wheel_rl', wheels.rear, -1, false), corner('wheel_rr', wheels.rear, 1, false)],
+    },
     noun: 'car', parts: PARTS, spares: SPARES, xrayOnly: XRAY_ONLY, fading: /^(headlight|foglight|taillight)_/,
     size: { length: fit.length, width: fit.width, height: fit.height, middle: (fit.nose + fit.tail) / 2 },
     presets: {

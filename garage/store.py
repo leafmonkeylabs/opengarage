@@ -40,14 +40,14 @@ PART_STATUS = ["ok", "advisory", "attention", "critical"]
 RECORD_TYPES = ["service", "repair", "inspection", "tyres", "modification",
                 "registration", "insurance", "purchase", "detailing", "other"]
 DOC_CATEGORIES = ["inspection", "invoice", "service", "registration", "insurance",
-                  "manual", "photo", "purchase", "finance", "other"]
+                  "manual", "photo", "purchase", "finance", "model", "other"]
 SEVERITY_TO_STATUS = {"low": "advisory", "medium": "attention", "high": "critical"}
 STATUS_RANK = {None: -1, "ok": 0, "advisory": 1, "attention": 2, "critical": 3}
 
 COLLECTIONS = {
     "issues": "ISS", "records": "REC", "fuel": "FUEL",
     "reminders": "REM", "documents": "DOC", "notes": "NOTE",
-    "loans": "LN", "payments": "PAY",
+    "loans": "LN", "payments": "PAY", "mods": "MOD", "builds": "BLD",
 }
 LINKABLE = ("records", "issues", "loans", "payments")
 
@@ -251,6 +251,17 @@ def to_number(value, name="value", integer=False):
     return int(round(num)) if integer else round(num, 2)
 
 
+def check_number(value, name, lo, hi):
+    """A number between two limits, which may be negative. For figures that are not money or meter readings."""
+    try:
+        num = float("nan" if isinstance(value, bool) else value)
+    except (TypeError, ValueError):
+        num = float("nan")
+    if not lo <= num <= hi:
+        raise GarageError(f"{name} must be a number from {lo} to {hi}.")
+    return int(num) if num == int(num) else num
+
+
 def as_list(value) -> list:
     if value in (None, ""):
         return []
@@ -282,6 +293,10 @@ def default_db() -> dict:
         "issues": [], "records": [], "fuel": [], "reminders": [],
         "documents": [], "notes": [],
         "loans": [], "payments": [], "settings": {},
+        "mods": [], "builds": [],              # parts to try on the vehicle, and sets of them
+        "fitted": {"mods": {}, "colours": {}}, # the ones that are really on it
+        "standard": {},           # figures of the standard vehicle that its pack doesn't have
+        "showroom": None,         # a build an assistant asked the dashboard to show
         "part_status": {},
         "schedule_overrides": {}, # the owner's own intervals and items, kept through pack updates
         "part_overrides": {},     # the owner's own wording for parts, likewise
@@ -1099,6 +1114,9 @@ def delete(db: dict, item_id) -> dict:
             for other in db[coll]:
                 if item["id"] in other.get("attachments", []):
                     other["attachments"].remove(item["id"])
+    if collection in ("documents", "mods", "builds"):
+        from . import mods
+        mods.forget(db, collection, item["id"])
     elif collection == "records":
         for issue in db["issues"]:
             if issue.get("resolved_by") == item["id"]:
@@ -1314,6 +1332,7 @@ def finance_snapshot(db: dict) -> dict:
 
 def snapshot(db: dict) -> dict:
     """Everything the dashboard needs, including derived values."""
+    from . import mods
     status = pack_status(db)
     if status and status.get("error"):         # enough to say what is wrong and choose another pack
         return {"id": db["id"], "name": name_of(db), "rev": db["rev"], "today": today(), "vehicle": db["vehicle"],
@@ -1340,6 +1359,7 @@ def snapshot(db: dict) -> dict:
         "schedule": schedule_status(db),
         "part_states": states,
         "focus": db.get("focus"),
+        "modding": mods.snapshot(db),
         "fuel_stats": fuel_stats(db),
         "spend": spend(db),
         "finance": finance_snapshot(db),

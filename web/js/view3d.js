@@ -10,8 +10,11 @@
 //   aim       optional (part, centre) => direction to look from, or null
 //   context   extra fields for the builders         build    async (ctx) => void
 //   fit       optional (THREE, object) => object, applied to everything not already at its real size
+//   grounded  RegExp of parts that stay put when the body is lowered: wheels and brakes
+//   place     sizes and points mods3d.js needs to put modifications in the right spot
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createMods } from './mods3d.js';
 
 const STATUS = { ok: '#3ecf8e', advisory: '#f5c542', attention: '#ff8a3d', critical: '#ff4d4f' };
 const FLAGGED = new Set(['advisory', 'attention', 'critical']);
@@ -173,9 +176,18 @@ export function createViewer(container, options, kit) {
   };
   const paintColor = new THREE.Color(options.paint || '#e9ebee');
   const paintMats = [];
+  let ownPaint = options.paint || '#e9ebee', triedPaint = null;      // the vehicle's own colour, and one being tried on
+  function repaint() {
+    paintColor.set(triedPaint || ownPaint);
+    materials.paint.color.copy(paintColor);
+    for (const mat of paintMats) if (mat.userData.c3d.role === 'paint') mat.color.copy(paintColor);
+    for (const rec of parts.values()) rec.key = '';
+    dirty = true;
+  }
 
   // ------------------------------------------------------------ registry
-  const car = new THREE.Group();
+  const car = new THREE.Group(), body = new THREE.Group();      // `body` is everything that moves when it is lowered
+  car.add(body);
   scene.add(car);
   const parts = new Map();   // id -> part record
   const trims = [];
@@ -183,6 +195,7 @@ export function createViewer(container, options, kit) {
   let selected = null, hovered = null, focus = null, isReady = false;
   const hiddenSystems = new Set();
   const states = {};
+  let plain = false;           // true while modifications are being tried: no status colours or pins
 
   function adopt(obj, partId, shell) {
     obj.traverse((m) => {
@@ -224,7 +237,7 @@ export function createViewer(container, options, kit) {
           rec = { id, group: new THREE.Group(), system: systems[id], internal: !!known?.internal, shell: false,
                   center: new THREE.Vector3(), top: new THREE.Vector3(), radius: 0.3, key: '' };
           rec.group.name = id;
-          car.add(rec.group);
+          (kit.grounded.test(id) ? car : body).add(rec.group);
           parts.set(id, rec);
         }
         rec.shell = rec.shell || shell;
@@ -234,7 +247,7 @@ export function createViewer(container, options, kit) {
         if (!obj || !obj.isObject3D) return;
         obj = shape(obj, opts);
         adopt(obj, null, opts.shell);
-        car.add(obj);
+        body.add(obj);
         trims.push({ obj, shell: !!opts.shell, system: opts.system || (opts.shell ? 'body' : null) });
       },
     };
@@ -314,7 +327,7 @@ export function createViewer(container, options, kit) {
 
   function tintFor(rec, time) {
     if (rec.id === selected) return { colour: ACCENT, amount: 0.34 };
-    const status = states[rec.id];
+    const status = plain ? null : states[rec.id];
     if (FLAGGED.has(status)) {
       const pulse = status === 'advisory' ? 0 : 0.5 + 0.5 * Math.sin(time * (status === 'critical' ? 5.2 : 3.6));
       const baseAmount = { advisory: 0.3, attention: 0.26, critical: 0.3 }[status];
@@ -411,10 +424,10 @@ export function createViewer(container, options, kit) {
 
   function syncPins() {
     for (const [id, pin] of pins) {
-      if (!FLAGGED.has(states[id]) || !parts.has(id)) { pin.remove(); pins.delete(id); }
+      if (plain || !FLAGGED.has(states[id]) || !parts.has(id)) { pin.remove(); pins.delete(id); }
     }
     for (const [id, status] of Object.entries(states)) {
-      if (!FLAGGED.has(status) || !parts.has(id)) continue;
+      if (plain || !FLAGGED.has(status) || !parts.has(id)) continue;
       let pin = pins.get(id);
       if (!pin) {
         pin = el('button', 'c3d-pin', layer);
@@ -596,6 +609,8 @@ export function createViewer(container, options, kit) {
   dom.addEventListener('wheel', () => { userMoved = true; fly = null; }, { passive: true });
 
   // ------------------------------------------------------------ loop
+  let covered = 0;                                              // pixels on the left that something lies over
+  const freeAspect = () => (root.clientWidth - (root.clientWidth > 700 ? covered : 0)) / Math.max(1, root.clientHeight);
   let frame = 0, disposed = false, needsRender = true, userMoved = false, lastPreset = 'three_quarter';
   controls.addEventListener('change', () => { needsRender = true; });
 
@@ -604,6 +619,7 @@ export function createViewer(container, options, kit) {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    if (covered && w > 700) camera.setViewOffset(w, h, -covered / 2, 0, w, h); else camera.clearViewOffset();
     camera.fov = w / h < 0.8 ? 46 : 34;   // narrow panes: widen the lens so the vehicle stays a useful size
     camera.updateProjectionMatrix();
     needsRender = true;
@@ -615,7 +631,7 @@ export function createViewer(container, options, kit) {
     const target = new THREE.Vector3(...p.target);
     const offset = new THREE.Vector3(...p.pos).sub(target);
     if (!p.close) {
-      const aspect = root.clientWidth / Math.max(1, root.clientHeight);
+      const aspect = freeAspect();
       const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const { length: L, width: W, height: H } = SIZE;
       const ends = name === 'front' || name === 'rear', sides = name === 'left' || name === 'right';
@@ -716,12 +732,43 @@ export function createViewer(container, options, kit) {
       leader.style.display = beacon.style.display = callout.style.display = 'none';
       dirty = true;
     },
-    setPaint(hex) {
-      paintColor.set(hex);
-      materials.paint.color.copy(paintColor);
-      for (const mat of paintMats) mat.color.copy(paintColor);
+    setPaint(hex) { ownPaint = hex; repaint(); },
+    /** Show these modifications ([{ slot, name, look, colour }]) and nothing else. Resolves to the ones that could not be shown. */
+    async setMods(items) {
+      await api.ready;
+      if (disposed) return null;
+      const failed = await mods.apply(items);
+      if (failed && !disposed) applyMode();
+      return failed;
+    },
+    /** Something covers this much of the left side: centre the view in what is left. */
+    setCovered(pixels) { if (pixels !== covered) { covered = pixels; resize(); } },
+    /** No status colours or pins: the vehicle as it would really look. */
+    setPlain(on) {
+      plain = !!on;
+      if (isReady) syncPins();
       for (const rec of parts.values()) rec.key = '';
       dirty = true;
+    },
+    /** Look at the first of these parts the vehicle has, from a direction. `room` steps back. False when it has none. */
+    lookAt(ids, dir, room = 1, ms = 900) {
+      const rec = ids.map((id) => parts.get(id)).find(Boolean);
+      if (!rec) return false;
+      const d = new THREE.Vector3(...dir).normalize(), aspect = freeAspect();
+      const dist = (rec.radius * 2.2 + 1.5 * unit) * room * Math.max(1, 1.25 / aspect);
+      userMoved = true;
+      controls.maxPolarAngle = d.y < 0 ? Math.PI * 0.985 : Math.PI * 0.497;
+      flyTo(rec.center.clone().addScaledVector(d, dist), rec.center, ms);
+      return true;
+    },
+    /** The view as a picture, on a plain background. */
+    picture() {
+      renderer.setClearColor(0x141920, 1);
+      renderer.render(scene, camera);
+      const url = renderer.domElement.toDataURL('image/jpeg', 0.92);
+      renderer.setClearColor(0x000000, 0);
+      dirty = true;
+      return url;
     },
     preset(name) {
       const view = presetView(name);
@@ -760,6 +807,8 @@ export function createViewer(container, options, kit) {
       root.remove();
     },
   };
+
+  const mods = createMods({ THREE, car, body, parts, trims, materials, paintMats, adopt, place: kit.place, paint(hex) { triedPaint = hex; repaint(); } });
 
   // ------------------------------------------------------------ build the geometry
   api.ready = (async () => {

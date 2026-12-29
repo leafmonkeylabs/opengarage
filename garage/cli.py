@@ -1060,6 +1060,8 @@ def build_parser():
     s.set_defaults(fn=cmd_export)
     from . import cli_finance
     cli_finance.register(sub)
+    from . import cli_mods
+    cli_mods.register(sub)
 
     s = sub.add_parser("serve", help="run the dashboard server")
     s.add_argument("--port", type=int)

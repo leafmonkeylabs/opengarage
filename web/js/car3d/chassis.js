@@ -20,7 +20,7 @@ export function build(ctx) {
     alloy: () => std(0x9da1a6, 0.38, 0.8),           // bare cast aluminium
     iron: () => std(0x6f7276, 0.5, 0.85),            // disc friction face
     ironDark: () => std(0x2a2b2d, 0.8, 0.5),
-    caliper: () => std(0xc1231e, 0.38, 0.25),        // red calipers
+    caliper: () => std(0xc1231e, 0.38, 0.25, { name: 'caliper' }),        // red calipers
     steel: () => std(0x17181a, 0.6, 0.55),           // black e-coated steel
     steelBare: () => std(0x8a8d91, 0.35, 0.9),
     chrome: () => std(0xd8dadd, 0.12, 1.0),

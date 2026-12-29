@@ -4,6 +4,7 @@ A private logbook and guide for the vehicles in your garage: cars, motorcycles, 
 
 - **Garage**: a 3D view of your vehicle. Click a part to see what it is, how it works and what to watch for. Parts with open issues light up, and X-ray mode shows what is under the skin.
 - **Issues, history, fuel, schedule**: what is wrong, what was done, what it cost and what is due next, by distance, engine hours or date.
+- **Mods**: try wheels, colours, spoilers, luggage and other parts on the 3D view, save them as builds, and compare an estimate of what they do.
 - **Documents**: inspection reports, invoices and photos.
 - **Finance**: an optional loan tracker, for equal instalments or an interest-only revolving loan.
 - **Knowledge**: searchable articles about your vehicle.
@@ -161,13 +162,33 @@ Country, currency and units are asked during setup and can be changed later. The
 
 **Packs from other people.** The app doesn't contact any online service for packs unless you set `OPENGARAGE_REGISTRY_URL` to an index made with [`scripts/build_index.py`](scripts/build_index.py). Downloads are checked against the index and fully validated before use. You can always install a pack from a zip file.
 
+## Try modifications
+
+The **Mods** page starts with plain sample shapes and colours for your type of vehicle. They are there to get an idea, and are not products. Add a real part with its price, web page and how sure you are that it fits, or ask your AI to look it up and draw it. Keep a set as a **build**, compare it with the vehicle as it is now, and mark a part as fitted when it is really on.
+
+![A blue car with gold wheels on the Mods page, with an estimate beside it and the parts of the build on the right](docs/images/mods.jpg)
+
+*A made-up car with made-up parts and figures.*
+
+```bash
+./opengarage mod list --slot wheels
+./opengarage mod guide                     # how to add and draw a real part
+./opengarage build add "Weekend" --mods try-lip,try-wheel-mesh --colour paint=#0f4c9c:metallic
+./opengarage build stats BLD-001
+```
+
+- **The figures are estimates.** The standard vehicle is 100 on every scale, and the rest is worked out from what the maker or seller of each part says. Give the standard power, weight, 0-100 km/h time and top speed to see real units. What isn't known is left out, not guessed.
+- **The shapes are approximate.** They show the idea, not whether a part fits. You can also upload a `.glb` file.
+- Prices in different currencies are listed side by side, not added up.
+- Whether a change is legal, and whether your insurer accepts it, is for you to check.
+
 ## What the 3D view can and can't do
 
 Shapes are drawn from the size, layout and engine in the pack. They are not exact models, and the app says so under the picture.
 
 - Cars: sedan, hatch, SUV and pickup shapes. A coupe is drawn as a sedan; a wagon, MPV or van as an SUV. Every car shares one style of nose, lamps and wheels.
 - Motorcycles and scooters: eight styles, with chain, belt, shaft, CVT or hub drive.
-- Three-wheelers, trucks, boats, tractors and other types: a plain parts list, no 3D yet.
+- Three-wheelers, trucks, boats, tractors and other types: a plain parts list, no 3D yet. The Mods page still keeps their parts, colours and builds.
 
 A car pack can bring its own 3D body. See [the pack format](docs/pack-format.md#a-3d-model-of-your-own).
 

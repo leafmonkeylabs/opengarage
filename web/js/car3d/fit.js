@@ -22,7 +22,9 @@ export function tyre(text) {
 
 export function fitFor(info, layout, shape) {
   const d = info.dimensions || {};
-  const length = mm(d.length), width = mm(d.width), height = mm(d.height), base = mm(d.wheelbase);
+  // A pack that doesn't know its size yet gets the reference car's, so there is still something to look at.
+  const length = mm(d.length) ?? DIM.length, width = mm(d.width) ?? DIM.width, base = mm(d.wheelbase) ?? length * (DIM.wheelbase / DIM.length);
+  const height = mm(d.height) ?? { suv: 1.68, pickup: 1.78, van: 1.9, mpv: 1.68 }[info.body?.style] ?? DIM.height;
   const usual = { tyreRadius: Math.min(0.37, Math.max(0.28, height * 0.222)), tyreWidth: 0.205, rimRadius: 0.2032 };
   const tf = tyre(info.tyres?.front) || usual, tr = tyre(info.tyres?.rear) || tf;
   const a = base / 2, spare = length - base;

@@ -94,7 +94,7 @@ export const LABELS = {
   type: { service: 'Service', repair: 'Repair', inspection: 'Inspection', tyres: 'Tyres', modification: 'Modification',
           registration: 'Registration', insurance: 'Insurance', purchase: 'Purchase', detailing: 'Detailing', other: 'Other' },
   category: { inspection: 'Inspection report', invoice: 'Invoice', service: 'Service record', registration: 'Registration',
-              insurance: 'Insurance', manual: 'Manual', photo: 'Photo', purchase: 'Purchase', finance: 'Finance', other: 'Other' },
+              insurance: 'Insurance', manual: 'Manual', photo: 'Photo', purchase: 'Purchase', finance: 'Finance', model: '3D model', other: 'Other' },
 };
 export const SEVERITY_STATUS = { low: 'advisory', medium: 'attention', high: 'critical' };
 
@@ -123,6 +123,7 @@ export function icon(name) {
     box: 'M12 2l9 4.500v11L12 22l-9-4.500v-11L12 2zm0 2.300L6.500 7 12 9.800 17.500 7 12 4.300zM5 8.700v7.500l6 3v-7.500l-6-3zm8 10.500l6-3V8.700l-6 3v7.500z',
     bolt: 'M13 2L5 13.500h5.500L10 22l9-12.500h-6L13 2z',
     id: 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm4 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 7h6a3 3 0 0 0-6 0zm9-7v2h6V9h-6zm0 4v2h4v-2h-4z',
+    mods: 'M4 6h8.200a3 3 0 0 1 5.600 0H20v2h-2.200a3 3 0 0 1-5.600 0H4V6zm11-.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM4 16h2.200a3 3 0 0 1 5.600 0H20v2h-8.200a3 3 0 0 1-5.600 0H4v-2zm5-.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z',
     plus: 'M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4z',
     money: 'M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm1 2v8h16V8H4zm8 1a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM5.5 10.5h2v3h-2v-3zm11 0h2v3h-2v-3z',
     close: 'M6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4 6.4 5z',

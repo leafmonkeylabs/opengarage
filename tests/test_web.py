@@ -155,6 +155,11 @@ class Mcp(GarageCase):
             "update_document": {"id": "DOC-001", "link": "REC-001"}, "add_note": {"text": "n"},
             "add_vehicle": None, "add_loan": {"lender": "Bank", "principal": 1000, "term_months": 12, "rate_pa": 5, "first_due": "2026-01-31",
                          "structure": "revolving"},
+            "add_mod": {"name": "Alloys", "slot": "wheels", "price": 900, "currency": "EUR",
+                        "look": {"generator": "wheel", "style": "mesh", "spokes": 10}, "perf": {"weight_kg": -4, "basis": "estimate"}},
+            "show_mod": {"id": "MOD-001"}, "update_mod": {"id": "MOD-001", "fit": "likely"},
+            "save_build": {"name": "Track", "mods": ["MOD-001", "try-lip"], "colours": {"paint": "#0f4c9c:metallic"}},
+            "build_stats": {"id": "BLD-001"}, "show_build_on_vehicle": {"id": "BLD-001", "slot": "wheels", "note": "look"},
             "record_payment": {"amount": 100, "date": "2026-02-01"}, "finance_plan": {"months": 12},
             "tick_closing_step": None, "run_command": {"args": ["schedule", "set", "oil_service", "--every", "9000"]},
         }
@@ -178,7 +183,8 @@ class WebFiles(unittest.TestCase):
         for path in sorted((ROOT / "web").rglob("*.js")):
             if "vendor" not in path.parts:
                 with self.subTest(path.name):
-                    done = subprocess.run(["node", "--input-type=module", "--check"], input=path.read_text(), capture_output=True, text=True)
+                    done = subprocess.run(["node", "--input-type=module", "--check"], input=path.read_text(encoding="utf-8"),
+                                          capture_output=True, encoding="utf-8")
                     self.assertEqual(done.returncode, 0, done.stderr)
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
